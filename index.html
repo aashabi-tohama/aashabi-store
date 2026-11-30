@@ -1098,7 +1098,7 @@
             <div class="p-3 rounded-xl border border-emerald-200 bg-emerald-50 text-xs leading-6 text-emerald-900">
               <strong>🔐 Gemini API — اتصال آمن</strong>
               <div>يُدار المفتاح على خادم Supabase ولا يُحفظ في المتصفح أو ملفات الموقع.</div>
-              <div class="font-bold">النصوص: Gemini 3.8 Flash · الصور: Nano Banana 2 · الفيديو: Gemini Omni 1.2</div>
+              <div class="font-bold">النصوص: Gemini عبر خادم Supabase · الصور والفيديو: Google Flow</div>
             </div>
             <div>
               <label class="block text-xs font-bold mb-1">حساب Flow / رابط Webhook التوليد:</label>
@@ -1177,8 +1177,8 @@
               <select id="aiVideoAspectRatio" class="w-full p-2 text-xs border rounded-lg bg-white"><option value="9:16">عمودي 9:16 — ريلز</option><option value="16:9">أفقي 16:9 — إعلان</option><option value="1:1">مربع 1:1</option></select>
               <label class="block text-[11px] font-bold">دقة الفيديو</label>
               <select id="aiVideoResolution" class="w-full p-2 text-xs border rounded-lg bg-white"><option value="360p">360p — معاينة اقتصادية</option><option value="720p" selected>720p — موصى بها</option><option value="1080p">1080p — بيانات موثقة</option></select>
-              <button type="button" id="aiGenerateNativeVideoButton" onclick="generateAiVideoWithGemini()" class="w-full py-2.5 btn-hala-primary text-xs">🎥 توليد فيديو مباشرة عبر Gemini Omni</button>
-              <button type="button" id="aiResumeVideoButton" onclick="resumeAiVideoJob()" class="w-full py-2 rounded-lg border border-[#12B8C7] text-xs font-bold">↻ استكمال مهمة فيديو سابقة</button>
+              <button type="button" id="aiGenerateNativeVideoButton" onclick="generateAiVideoWithGemini()" class="w-full py-2.5 btn-hala-primary text-xs">🎥 تجهيز برومبت الفيديو وفتح Flow</button>
+              <button type="button" id="aiResumeVideoButton" onclick="resumeAiVideoJob()" class="w-full py-2 rounded-lg border border-[#12B8C7] text-xs font-bold">↻ فتح Flow لمتابعة فيديو سابق</button>
             </div>
           </div>
           <div id="aiStudioGeneratedImageBox" class="hidden p-3 rounded-xl border border-[#D4E5EA] bg-white space-y-2">
