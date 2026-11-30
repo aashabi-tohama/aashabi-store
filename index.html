@@ -170,7 +170,7 @@
   <div id="halaLoadingScreen" role="status" aria-live="polite" aria-label="جارٍ تحميل متجر أعشابي">
     <div class="loading-card">
       <img id="loadingSplashImg" class="loading-splash" src="image_001.png" alt="صورة شاشة بداية أعشابي" fetchpriority="high" onerror="this.style.display='none'" onload="this.style.display='block'" />
-      <div class="loading-subtitle">لحظات حلوة تبدأ من هنا</div>
+      <div id="loadingSubtitleText" class="loading-subtitle">صحة من الطبيعة</div>
       <div class="loading-progress" role="progressbar" aria-label="نسبة تحميل المتجر" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div class="loading-progress-track"><div id="halaLoadingProgressFill" class="loading-progress-fill"></div></div>
         <div class="loading-progress-meta"><span id="halaLoadingProgressLabel">جارٍ تجهيز المتجر...</span><span id="halaLoadingProgressPercent" class="loading-progress-percent">0%</span></div>
@@ -644,8 +644,8 @@
       <img id="footerBannerImg" alt="بانر أعشابي أسفل الصفحة" class="w-full h-auto max-h-[300px] object-cover block" />
     </div>
     <div class="max-w-7xl mx-auto mt-8 pt-5 border-t border-white/20 text-center text-xs leading-7 text-white/85">
-      <strong class="text-white">تهامة للصناعات الدوائية والمستلزمات الطبية</strong><br />
-      TAHAMA Pharmaceutical Industries &amp; Medical Supplies<br />
+      <strong id="footerManufacturerArabic" class="text-white">تهامة للصناعات الدوائية والمستلزمات الطبية</strong><br />
+      <span id="footerManufacturerEnglish">TAHAMA Pharmaceutical Industries &amp; Medical Supplies</span><br />
       بلد التصنيع: جمهورية مصر العربية
     </div>
   </footer>
@@ -888,7 +888,9 @@
          <label class="text-xs font-bold">عنوان البداية<input id="identityHeroTitle" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
          <label class="text-xs font-bold">النص التعريفي في البداية<input id="identityHeroSubtitle" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
          <label class="text-xs font-bold">نص شاشة التحميل<input id="identityLoadingText" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
-         <label class="text-xs font-bold">النص الثانوي للتحميل<input id="identityLoadingSubtext" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
+         <label class="text-xs font-bold">النص الثانوي لشاشة التحميل (بدلاً من «لحظات حلوة تبدأ من هنا»)<input id="identityLoadingSubtext" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
+          <label class="text-xs font-bold">اسم الشركة بالعربية في التذييل<input id="identityManufacturerArabic" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
+          <label class="text-xs font-bold">اسم الشركة بالإنجليزية في التذييل<input id="identityManufacturerEnglish" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
         </div>
         <h4 class="font-black text-[#073B78] pt-2">ألوان الهوية</h4>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
@@ -4071,6 +4073,7 @@
       heroTitle: 'أعشابي',
       heroSubtitle: 'صحة من الطبيعة | منتجات عشبية ومكملات غذائية من تهامة للصناعات الدوائية والمستلزمات الطبية',
       loadingText: 'جارٍ تحميل متجر أعشابي', loadingSubtext: 'صحة من الطبيعة',
+      manufacturerArabic: 'تهامة للصناعات الدوائية والمستلزمات الطبية', manufacturerEnglish: 'TAHAMA Pharmaceutical Industries & Medical Supplies',
       colors: { primary:'#073B78', secondary:'#10B6C6', button:'#006EFD', accent:'#12B8C7', background:'#F8FCFF', surface:'#FFFFFF', text:'#17364A', muted:'#607985', warning:'#F59E0B', danger:'#DC2626' },
       questionnaire: {
        formTitle:'استبيان التوجيه الصحي الذكي', formSubtitle:'أجب عن الأسئلة لمساعدتنا على فهم احتياجك وتوجيه استفسارك إلى المراجعة الصيدلانية المناسبة.',
@@ -4116,7 +4119,9 @@
       const hero = document.getElementById('heroTitleText'); if (hero) hero.textContent = cfg.heroTitle;
       const sub = document.getElementById('heroSubtitleText'); if (sub) sub.textContent = cfg.heroSubtitle;
       const loading = document.querySelector('#halaLoadingScreen .loading-card h1, #halaLoadingScreen .loading-card h2'); if (loading && cfg.loadingText) loading.textContent = cfg.loadingText;
-      const loadingSub = document.querySelector('#halaLoadingScreen .loading-card p'); if (loadingSub && cfg.loadingSubtext) loadingSub.textContent = cfg.loadingSubtext;
+      const loadingSub = document.getElementById('loadingSubtitleText'); if (loadingSub && typeof cfg.loadingSubtext === 'string') loadingSub.textContent = cfg.loadingSubtext;
+      const manufacturerArabic = document.getElementById('footerManufacturerArabic'); if (manufacturerArabic && typeof cfg.manufacturerArabic === 'string') manufacturerArabic.textContent = cfg.manufacturerArabic;
+      const manufacturerEnglish = document.getElementById('footerManufacturerEnglish'); if (manufacturerEnglish && typeof cfg.manufacturerEnglish === 'string') manufacturerEnglish.textContent = cfg.manufacturerEnglish;
       const put = (id, value) => { const el=document.getElementById(id); if(el && typeof value==='string') el.textContent=value; };
       put('medicalFormTitle',q.formTitle); put('medicalFormSubtitle',q.formSubtitle); put('medicalRedFlagsTitle',q.redFlagsTitle); put('medicalRedFlagsNote',q.redFlagsNote); put('medicalConsentText',q.consentText); put('medicalQuestionnaireSubmit',q.submitLabel); put('medicalLegalNotice',q.legalNotice);
       document.querySelectorAll('[data-q-label]').forEach(el=>{const v=q.labels?.[el.dataset.qLabel];if(typeof v==='string')el.textContent=v;});
@@ -4128,7 +4133,7 @@
     }
     function loadStorefrontIdentityEditor() {
       const cfg=aashabiIdentitySettings, c=cfg.colors, q=cfg.questionnaire;
-      const fields={identitySiteName:cfg.siteName,identityDescription:cfg.description,identityHeroTitle:cfg.heroTitle,identityHeroSubtitle:cfg.heroSubtitle,identityLoadingText:cfg.loadingText,identityLoadingSubtext:cfg.loadingSubtext,identityColorPrimary:c.primary,identityColorSecondary:c.secondary,identityColorButton:c.button,identityColorAccent:c.accent,identityColorBackground:c.background,identityColorSurface:c.surface,identityColorText:c.text,identityColorMuted:c.muted,identityColorWarning:c.warning,identityColorDanger:c.danger,identityContentJson:JSON.stringify({...q,textOverrides:cfg.textOverrides||{}},null,2)};
+      const fields={identitySiteName:cfg.siteName,identityDescription:cfg.description,identityHeroTitle:cfg.heroTitle,identityHeroSubtitle:cfg.heroSubtitle,identityLoadingText:cfg.loadingText,identityLoadingSubtext:cfg.loadingSubtext,identityManufacturerArabic:cfg.manufacturerArabic,identityManufacturerEnglish:cfg.manufacturerEnglish,identityColorPrimary:c.primary,identityColorSecondary:c.secondary,identityColorButton:c.button,identityColorAccent:c.accent,identityColorBackground:c.background,identityColorSurface:c.surface,identityColorText:c.text,identityColorMuted:c.muted,identityColorWarning:c.warning,identityColorDanger:c.danger,identityContentJson:JSON.stringify({...q,textOverrides:cfg.textOverrides||{}},null,2)};
       Object.entries(fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value ?? '';});
       const status=document.getElementById('storefrontSettingsStatus');if(status)status.textContent='الإعدادات الحالية محمّلة. بعد الحفظ تُطبّق على جميع الزوار.';
     }
@@ -4139,7 +4144,7 @@
        const {data:userData,error:userError}=await aashabiSupabase.auth.getUser();if(userError||!userData?.user)throw new Error('سجّل الدخول بحساب مدير المتجر أولاً من تبويب الاستشارات.');
        const {data:profile,error:profileError}=await aashabiSupabase.from('admin_profiles').select('role').eq('user_id',userData.user.id).maybeSingle();if(profileError||profile?.role!=='store_admin')throw new Error('هذا الحساب غير مفعّل بصلاحية store_admin.');
        const q=JSON.parse(document.getElementById('identityContentJson').value);
-       const settings={siteName:document.getElementById('identitySiteName').value.trim(),description:document.getElementById('identityDescription').value.trim(),heroTitle:document.getElementById('identityHeroTitle').value,heroSubtitle:document.getElementById('identityHeroSubtitle').value,loadingText:document.getElementById('identityLoadingText').value,loadingSubtext:document.getElementById('identityLoadingSubtext').value,colors:{primary:document.getElementById('identityColorPrimary').value,secondary:document.getElementById('identityColorSecondary').value,button:document.getElementById('identityColorButton').value,accent:document.getElementById('identityColorAccent').value,background:document.getElementById('identityColorBackground').value,surface:document.getElementById('identityColorSurface').value,text:document.getElementById('identityColorText').value,muted:document.getElementById('identityColorMuted').value,warning:document.getElementById('identityColorWarning').value,danger:document.getElementById('identityColorDanger').value},questionnaire:q,textOverrides:q.textOverrides||{}};
+       const settings={siteName:document.getElementById('identitySiteName').value.trim(),description:document.getElementById('identityDescription').value.trim(),heroTitle:document.getElementById('identityHeroTitle').value,heroSubtitle:document.getElementById('identityHeroSubtitle').value,loadingText:document.getElementById('identityLoadingText').value,loadingSubtext:document.getElementById('identityLoadingSubtext').value,manufacturerArabic:document.getElementById('identityManufacturerArabic').value,manufacturerEnglish:document.getElementById('identityManufacturerEnglish').value,colors:{primary:document.getElementById('identityColorPrimary').value,secondary:document.getElementById('identityColorSecondary').value,button:document.getElementById('identityColorButton').value,accent:document.getElementById('identityColorAccent').value,background:document.getElementById('identityColorBackground').value,surface:document.getElementById('identityColorSurface').value,text:document.getElementById('identityColorText').value,muted:document.getElementById('identityColorMuted').value,warning:document.getElementById('identityColorWarning').value,danger:document.getElementById('identityColorDanger').value},questionnaire:q,textOverrides:q.textOverrides||{}};
        delete settings.questionnaire.textOverrides;
        const {error}=await aashabiSupabase.from('storefront_settings').upsert({id:'main',settings,updated_by:userData.user.id},{onConflict:'id'});if(error)throw error;
        aashabiIdentitySettings=mergeAashabiIdentity(AASHABI_IDENTITY_DEFAULTS,settings);applyStorefrontIdentitySettings();if(status)status.textContent='تم حفظ الإعدادات وتطبيقها بنجاح على المتجر.';
