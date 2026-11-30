@@ -857,7 +857,8 @@
     <!-- Admin Tabs Navigation (Organized Button Grid) -->
     <div class="bg-[#EEF7FA] border-b border-[#D4E5EA] px-3 py-3">
       <div class="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-        <button type="button" <button type="button" onclick="switchAdminTab('dashboard')" data-tab="dashboard" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center btn-hala-primary">📊 النظرة العامة</button>onclick="switchAdminTab('orders')" data-tab="orders" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center btn-hala-primary">📦 الطلبات والسندات والتوصيل</button>
+        <button type="button" onclick="switchAdminTab('dashboard')" data-tab="dashboard" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center btn-hala-primary">📊 النظرة العامة</button>
+        <button type="button" onclick="switchAdminTab('orders')" data-tab="orders" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">📦 الطلبات والسندات والتوصيل</button>
         <button type="button" onclick="switchAdminTab('vouchers')" data-tab="vouchers" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">📄 إعدادات السندات والتوصيل</button>
         <button type="button" onclick="switchAdminTab('products')" data-tab="products" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">🌿 المنتجات وإزالة الخلفية AI</button>
         <button type="button" onclick="switchAdminTab('reels')" data-tab="reels" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">🎬 الفيديوهات الترويجية</button>
@@ -3367,13 +3368,13 @@
       return `
         <article class="hala-card flex flex-col justify-between overflow-hidden">
           <div class="relative bg-gradient-to-b from-[#F8FCFF] to-[#EEF7FA] flex items-center justify-center h-52 overflow-hidden border-b border-[#D4E5EA]">
-            <button type="button" onclick="toggleWishlistItem('${prod.id}')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white shadow border border-[#D4E5EA] flex items-center justify-center text-sm" aria-label="المفضلة">
+            <button type="button" onclick="toggleWishlistItem('${prod.id}')" class="absolute z-20 top-3 right-3 w-9 h-9 rounded-full bg-white shadow-lg border border-[#D4E5EA] flex items-center justify-center text-base cursor-pointer" aria-label="إضافة إلى المفضلة">
               ${isFav ? '❤️' : '🤍'}
             </button>
             <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isFeaturedBadge ? 'btn-hala-gold' : 'bg-[#E3F5F7] text-[#073B78]'}">
               ${isFeaturedBadge ? 'من الكتالوج' : prod.category}
             </span>
-            ${prod.image ? `<img src="${prod.image}" alt="${prod.name}" onclick="openImageLightbox(this.src, this.alt)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageLightbox(this.src,this.alt)}" class="w-full h-full object-contain object-center drop-shadow-md p-2 cursor-zoom-in" />` : `<div class="text-center text-xs text-[#607985] p-4">لا تتوفر صورة مطابقة لهذا المنتج ضمن المرفقات</div>`}
+            ${prod.image ? `<img src="${prod.image}" alt="${prod.name}" onclick="openImageLightbox(this.src, this.alt)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageLightbox(this.src,this.alt)}" class="relative z-0 w-full h-full object-contain object-center drop-shadow-md p-2 cursor-zoom-in" />` : `<div class="text-center text-xs text-[#607985] p-4">لا تتوفر صورة مطابقة لهذا المنتج ضمن المرفقات</div>`}
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
             <div>
@@ -5311,33 +5312,30 @@ if(stamp)stamp.textContent='آخر تحديث: '+new Date().toLocaleString('ar-E
 
     function renderSocialPlatforms() {
       const grid = document.getElementById('socialPlatformsGrid');
-      grid.innerHTML = state.socialPlatforms.map((pl, idx) => `
-        <div class="p-3 rounded-xl bg-white border ${pl.connected ? 'border-emerald-400' : 'border-[#D4E5EA]'} space-y-2 text-xs">
-          <div class="flex items-center justify-between">
-            <span class="font-extrabold text-[#073B78]">${pl.name}</span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${pl.connected ? 'bg-emerald-100 text-emerald-800' : 'bg-red-50 text-red-700'}">
-              ${pl.connected ? '✓ مرتبط' : 'غير مرتبط'}
-            </span>
-          </div>
-          <button type="button" onclick="toggleSocialPlatformConnect(${idx})" class="w-full py-1.5 rounded-lg ${pl.connected ? 'bg-gray-100 text-gray-700' : 'btn-hala-gold'} text-[11px] font-bold">
-            ${pl.connected ? 'إلغاء الربط' : '🔗 ربط الحساب الآن'}
-          </button>
-        </div>
-      `).join('');
+      if (!grid) return;
+      const platforms = Array.isArray(state.socialPlatforms) ? state.socialPlatforms : [];
+      grid.innerHTML = platforms.map((pl, idx) => {
+        pl = { ...pl, pageUrl: pl.pageUrl || '', appId: pl.appId || '', accountId: pl.accountId || '', redirectUri: pl.redirectUri || '', webhookUrl: pl.webhookUrl || '', authorizationUrl: pl.authorizationUrl || '' };
+        state.socialPlatforms[idx] = pl;
+        const field = (label,key,placeholder,dir='ltr') => '<label class="block space-y-1"><span class="text-[11px] font-bold text-[#31566B]">'+label+'</span><input type="text" dir="'+dir+'" value="'+String(pl[key]||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'" placeholder="'+placeholder+'" oninput="updateSocialPlatformField('+idx+',\''+key+'\',this.value)" class="w-full p-2.5 rounded-lg border border-[#D4E5EA] text-xs bg-white"></label>';
+        return '<div class="p-4 rounded-xl bg-white border border-[#D4E5EA] space-y-3 text-xs"><div class="flex items-center justify-between gap-2"><span class="font-extrabold text-[#073B78]">'+pl.name+'</span><span class="px-2 py-1 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800">بيانات الربط تحتاج اختباراً</span></div>'+field('رابط الصفحة / الحساب','pageUrl','https://...')+field('معرّف التطبيق App ID','appId','App ID')+field('معرّف الصفحة / الحساب','accountId','Page ID / Account ID')+field('رابط إعادة التوجيه OAuth Redirect URI','redirectUri','https://your-domain/callback')+field('Webhook URL','webhookUrl','https://...')+field('رابط التفويض OAuth Authorization URL','authorizationUrl','https://...')+'<button type="button" onclick="saveSocialPlatformSettings('+idx+')" class="w-full py-2.5 rounded-lg btn-hala-primary text-xs font-bold">حفظ بيانات الربط</button></div>';
+      }).join('');
     }
 
-    function toggleSocialPlatformConnect(idx) {
-      const pl = state.socialPlatforms[idx];
-      if (!pl.connected) {
-        pl.connected = true;
-        pl.accountId = 'hala_cake_official';
-        showToast(`تم ربط ${pl.name} بنجاح ✓`);
-      } else {
-        pl.connected = false;
-        showToast(`تم فصل ${pl.name}`);
-      }
+    function updateSocialPlatformField(idx, key, value) {
+      const platform = state.socialPlatforms && state.socialPlatforms[idx];
+      if (!platform) return;
+      platform[key] = value;
+    }
+
+    function saveSocialPlatformSettings(idx) {
+      const platform = state.socialPlatforms && state.socialPlatforms[idx];
+      if (!platform) return;
+      platform.connected = false;
       saveState();
       renderSocialPlatforms();
+      if (typeof refreshAdminDashboard === 'function' && document.getElementById('adminTab-dashboard') && !document.getElementById('adminTab-dashboard').classList.contains('hidden')) refreshAdminDashboard();
+      showToast('تم حفظ بيانات '+platform.name+'، ولم يتم تأكيد الاتصال الفعلي بعد.');
     }
 
     // --- Tab 5: Pages & Checkout Fields ---
