@@ -5009,21 +5009,15 @@
       const box = document.getElementById('aiConnectionStatusBox');
       box.classList.remove('hidden');
       box.className = 'p-3 rounded-xl text-xs font-bold bg-amber-50 text-amber-900';
-      box.textContent = 'جارٍ اختبار الاتصال الآمن بـ Gemini 3.8 Flash...';
+      box.textContent = 'جارٍ اختبار اتصال Gemini من خادم أعشابي...';
       try {
-        await ensureHalaStorageSession();
-        const { data, error } = await halaSupabase.functions.invoke('hala-gemini', {
-          body: { action: 'test' }
-        });
-        if (error) throw new Error(error.message || 'تعذر الاتصال بوظيفة Gemini على Supabase.');
-        if (!data?.ok) throw new Error(data?.error || 'لم يؤكد Gemini نجاح الاتصال.');
+        const data = await callAashabiAdmin('test_gemini');
+        if (!data?.ok || !data?.textModel) throw new Error(data?.error || 'لم يؤكد Gemini نجاح الاتصال.');
         box.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800';
-        const availability = ['النصوص ' + (data.textModel ? '✓' : 'غير ظاهر بالمفتاح'), 'الصور ' + (data.imageModel ? '✓' : 'غير متاح بالمفتاح'), 'الفيديو ' + (data.videoModel ? '✓' : 'غير متاح بالمفتاح')].join(' · ');
-        box.className = 'p-3 rounded-xl text-xs font-bold ' + (data.textModel && data.imageModel && data.videoModel ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-900');
-        box.textContent = 'تم الاتصال بـ Gemini API. ' + availability + ' — عدد النماذج المفحوصة: ' + data.modelsChecked;
+        box.textContent = 'اتصال Gemini النصي يعمل بنجاح (' + (data.model || 'Gemini') + '). مولّد محتوى المنتجات جاهز للاختبار.';
       } catch (error) {
         box.className = 'p-3 rounded-xl text-xs font-bold bg-red-50 text-red-700';
-        box.textContent = 'فشل اتصال Gemini: ' + error.message;
+        box.textContent = 'فشل اتصال Gemini: ' + (error?.message || 'خطأ غير معروف');
       }
     }
 
