@@ -1147,9 +1147,9 @@
             <div class="p-3 rounded-xl bg-[#F8FCFF] border border-[#D4E5EA] space-y-2">
               <label for="aiGenerationModeSelect" class="block text-xs font-extrabold text-[#073B78]">⚙️ وضع تشغيل الذكاء الاصطناعي</label>
               <select id="aiGenerationModeSelect" onchange="saveAiGenerationMode(this.value)" class="w-full p-2.5 text-xs border border-[#12B8C7] rounded-lg bg-white">
-                <option value="free">مجاني — Gemini للنصوص وFlow للصور والفيديو</option>
-                <option value="flow_paid">Flow المدفوع — الصور والفيديو برصيد اشتراك Google AI</option>
-                <option value="paid">Gemini المدفوع — النصوص والصور والفيديو داخل الموقع</option>
+                <option value="free">Gemini للنصوص + Flow المجاني للصور والفيديو</option>
+                <option value="flow_paid">Gemini للنصوص + Flow المدفوع للصور والفيديو</option>
+                <option value="paid">Gemini API للنصوص + Flow للصور والفيديو</option>
               </select>
               <div id="aiGenerationModeHelp" class="text-[11px] text-[#607985] leading-6"></div>
               <div class="text-[11px] text-red-800 bg-red-50 border border-red-100 rounded-lg p-2">شرط الفيديو: ممنوع ظهور أي كلمات أو حروف أو عناوين أو ترجمة أو شعارات نصية أو علامة مائية داخل الفيديو.</div>
@@ -2498,14 +2498,15 @@
       const input = event.target, files = Array.from(input.files || []); if (!files.length) return;
       const status = document.getElementById('aiStudioReferenceStatus');
       try {
-        if (!await refreshHalaStorageAuthStatus()) throw new Error('سجّل الدخول إلى لوحة الإدارة أولاً.');
+        if (!sessionStorage.getItem('aashabi_admin_code')) throw new Error('افتح لوحة الإدارة برمز الدخول أولاً.');
         if (kind === 'character' && files.length > 1) throw new Error('ارفع ملف Character Sheet واحداً فقط.');
         if (kind === 'product' && aiStudioProductReferences.length + files.length > 5) throw new Error('يمكن حفظ خمس صور منتجات مرجعية كحد أقصى.');
         for (const file of files) { if (!file.type?.startsWith('image/')) throw new Error('المراجع يجب أن تكون صوراً.'); if (file.size > 10 * 1024 * 1024) throw new Error('الحد الأقصى لكل صورة 10 ميجابايت.'); }
-        status.textContent = 'جارٍ رفع الصور المرجعية إلى Supabase...';
+        status.textContent = 'جارٍ رفع الصور المرجعية إلى مساحة أعشابي...';
         for (const file of files) {
-          const url = await uploadHalaImage(file, kind === 'character' ? 'ai-references/character' : 'ai-references/products');
-          const item = { name: file.name, type: file.type, url };
+          const result = await callAashabiAdmin('upload_image', { file, folder: kind === 'character' ? 'ai-references/character' : 'ai-references/products' });
+          if (!result?.url) throw new Error(result?.error || 'لم يصل رابط الصورة بعد رفعها.');
+          const item = { name: file.name, type: file.type, url: result.url };
           if (kind === 'character') aiStudioCharacterSheet = item; else aiStudioProductReferences.push(item);
         }
         saveAiStudioReferences(); renderAiStudioReferences(); status.textContent = '✓ تم رفع المراجع وحفظها في Supabase Storage.';
@@ -2531,18 +2532,23 @@
       const help = document.getElementById('aiGenerationModeHelp');
       if (select) select.value = mode;
       if (help) help.textContent = mode === 'paid'
-        ? 'Gemini المدفوع: النصوص والصور والفيديو داخل الموقع عبر Gemini API. يتطلب فوترة وحصة API.'
-        : (mode === 'flow_paid' ? 'Flow المدفوع: افتح Google Flow بحساب Google AI Plus أو Pro أو Ultra للاستفادة من رصيد الاشتراك. يُنسخ البرومبت تلقائياً، وتُرفق المراجع داخل Flow يدوياً.' : 'الوضع المجاني: Gemini للنصوص وGoogle Flow للصور والفيديو باستخدام الرصيد المجاني المتاح. أرفق المراجع داخل Flow يدوياً.');
+        ? 'Gemini API يُستخدم للنصوص داخل الموقع فقط. توليد الصور والفيديو يتم عبر Google Flow؛ افتحه بحساب Google المناسب، ثم ارفع الناتج هنا لحفظه في أعشابي.'
+        : (mode === 'flow_paid' ? 'Flow المدفوع: يفتح Google Flow بحسابك المدفوع؛ تُنسخ التعليمات تلقائياً وتُرفق المراجع داخل Flow يدوياً.' : 'الوضع المجاني: Gemini للنصوص داخل الموقع وGoogle Flow للصور والفيديو باستخدام الرصيد المجاني المتاح. أرفق المراجع داخل Flow يدوياً.');
       const imageButton = document.getElementById('aiGenerateImageButton');
       const videoButton = document.getElementById('aiGenerateNativeVideoButton');
-      if (imageButton) imageButton.textContent = mode === 'paid' ? '🖼️ توليد الصورة عبر Gemini وحفظها' : (mode === 'flow_paid' ? '🖼️ توليد الصورة عبر Flow المدفوع' : '🖼️ توليد الصورة عبر Flow');
-      if (videoButton) videoButton.textContent = mode === 'paid' ? '🎥 توليد الفيديو عبر Gemini وحفظه' : (mode === 'flow_paid' ? '🎥 توليد الفيديو عبر Flow المدفوع' : '🎥 توليد الفيديو عبر Flow');
+      if (imageButton) imageButton.textContent = mode === 'flow_paid' ? '🖼️ تجهيز برومبت الصورة وفتح Flow المدفوع' : '🖼️ تجهيز برومبت الصورة وفتح Flow';
+      if (videoButton) videoButton.textContent = mode === 'flow_paid' ? '🎥 تجهيز برومبت الفيديو وفتح Flow المدفوع' : '🎥 تجهيز برومبت الفيديو وفتح Flow';
     }
     async function openGoogleFlowFree(kind = 'image') {
       const prompt = getAiStudioProductPrompt(kind);
       const flowWindow = window.open('https://labs.google/fx/tools/flow', '_blank', 'noopener');
-      try { await navigator.clipboard.writeText(prompt); } catch (_) {}
-      setAiStudioStatus((flowWindow ? 'تم فتح Google Flow ونسخ برومبت ' : 'تم نسخ برومبت ') + (kind === 'video' ? 'الفيديو' : 'الصورة') + '. أرفق Character Sheet وصور المنتجات يدوياً من جهازك؛ مراجع Supabase محفوظة في المعاينات أعلاه. برومبت الفيديو يمنع أي كتابة داخل المشهد.', 'success');
+      let copied = false;
+      try { await navigator.clipboard.writeText(prompt); copied = true; } catch (_) {}
+      const mediaLabel = kind === 'video' ? 'الفيديو' : 'الصورة';
+      const message = (flowWindow ? 'تم فتح Google Flow. ' : 'تعذر فتح نافذة Flow تلقائياً. ') +
+        (copied ? 'تم نسخ برومبت ' + mediaLabel + '.' : 'لم يتمكن المتصفح من نسخ البرومبت؛ انسخه من مربع التعليمات يدوياً.') +
+        ' أرفق المراجع البصرية يدوياً داخل Flow، ثم ارفع الناتج هنا لحفظه في أعشابي.';
+      setAiStudioStatus(message, flowWindow && copied ? 'success' : 'error');
     }
     let secretTapCounter = 0;
     let secretTapTimer = null;
@@ -5065,10 +5071,11 @@
 
     function getAiStudioProductPrompt(kind) {
       const prodId = document.getElementById('aiStudioProductSelect')?.value;
-      const prod = state.products.find(p => p.id === prodId) || state.products[0];
+      const prod = prodId ? state.products.find(p => String(p.id) === String(prodId)) : null;
       const userPrompt = document.getElementById('aiStudioPromptOutput')?.value.trim() || '';
-      if (!prod && !userPrompt) throw new Error('اختر منتجاً أو اكتب وصفاً للمحتوى أولاً.');
-      const context = prod ? 'العلامة: أعشابي. المنتج: ' + prod.name + '. وصف المنتج: ' + prod.desc + '. السعر: ' + formatYER(prod.price) + '.' : 'العلامة: أعشابي.';
+      if (prodId && !prod) throw new Error('المنتج المحدد غير موجود في قائمة المنتجات؛ حدّث القائمة ثم أعد المحاولة.');
+      if (!prod && !userPrompt) throw new Error('اختر منتجاً محدداً أو اكتب وصفاً للمحتوى أولاً.');
+      const context = prod ? 'العلامة: أعشابي. المنتج المحدد: ' + prod.name + '. وصف المنتج: ' + (prod.desc || 'غير متوفر') + '. السعر المعتمد: ' + formatYER(prod.price) + '.' : 'العلامة: أعشابي. لا تفترض اسم منتج أو مواصفاته.';
       const instructions = kind === 'image'
         ? 'أنشئ صورة إعلانية فوتوغرافية واقعية وفاخرة لمنتج منتجات. حافظ على تفاصيل المنتج الحقيقية، ولا تضف نصوصاً عربية مشوهة أو أسعاراً غير مذكورة. هوية أعشابي: خمري وذهبي وكريمي، إضاءة استوديو راقية، تكوين تجاري نظيف.'
         : 'أنشئ فيديو إعلانياً سينمائياً واقعياً لمنتج أعشابي. حركة كاميرا ناعمة، تفاصيل شهية واقعية، إضاءة احترافية، دون تغيير شكل المنتج أو اختراع مكونات أو ادعاءات. شرط صارم: لا تُظهر أي كتابة مطلقاً داخل الفيديو؛ لا كلمات ولا حروف ولا أرقام ولا عناوين ولا ترجمة ولا تسميات ولا نصوص على العبوات أو الخلفية ولا شعارات مكتوبة ولا علامات مائية. اجعل المشاهد بصرية فقط وخالية تماماً من النصوص (NO TEXT, NO LETTERS, NO NUMBERS, NO SUBTITLES, NO CAPTIONS, NO TYPOGRAPHY, NO WATERMARKS).';
@@ -5076,107 +5083,26 @@
     }
 
     async function generateAiImage() {
-      if (getAiGenerationMode() !== 'paid') { await openGoogleFlowFree('image'); return; }
-      const button = document.getElementById('aiGenerateImageButton');
       try {
-        const prompt = getAiStudioProductPrompt('image');
-        if (button) { button.disabled = true; button.textContent = '⏳ جارٍ توليد الصورة...'; }
-        setAiStudioStatus('جارٍ إنشاء الصورة عبر Nano Banana 2 وحفظها في Supabase Storage...');
-        const data = await callHalaGemini({
-          action: 'generate_image', prompt,
-          aspectRatio: document.getElementById('aiImageAspectRatio').value,
-          imageSize: document.getElementById('aiImageSize').value,
-          sourceImageUrl: aiStudioAttachedMedia?.type?.startsWith('image/') ? aiStudioAttachedMedia.url : '',
-          referenceImageUrls: getAiStudioReferenceUrls()
-        });
-        aiStudioGeneratedImageUrl = data.imageUrl;
-        document.getElementById('aiStudioGeneratedImage').src = data.imageUrl;
-        document.getElementById('aiStudioGeneratedImageLink').href = data.imageUrl;
-        document.getElementById('aiStudioGeneratedImageBox').classList.remove('hidden');
-        setAiStudioStatus('✓ تم توليد الصورة وحفظها في Supabase Storage. النموذج: ' + data.model, 'success');
-        showToast('تم إنشاء الصورة وحفظها سحابياً ✓');
+        await openGoogleFlowFree('image');
       } catch (error) {
-        setAiStudioStatus('فشل توليد الصورة: ' + error.message, 'error');
-        showToast('تعذر توليد الصورة: ' + error.message, 'error');
-      } finally {
-        if (button) { button.disabled = false; button.textContent = getAiGenerationMode() === 'paid' ? '🖼️ توليد الصورة عبر Gemini وحفظها' : '🖼️ توليد الصورة عبر Flow'; }
+        setAiStudioStatus('تعذر تجهيز برومبت الصورة: ' + (error?.message || 'خطأ غير معروف'), 'error');
+        showToast('تعذر فتح مسار توليد الصورة: ' + (error?.message || 'خطأ غير معروف'), 'error');
       }
     }
 
     async function generateAiVideoWithGemini() {
-      if (getAiGenerationMode() !== 'paid') { await openGoogleFlowFree('video'); return; }
-      const button = document.getElementById('aiGenerateNativeVideoButton');
       try {
-        const prompt = getAiStudioProductPrompt('video');
-        const sourceImageUrl = aiStudioGeneratedImageUrl || (aiStudioAttachedMedia?.type?.startsWith('image/') ? aiStudioAttachedMedia.url : '');
-        const referenceImageUrls = getAiStudioReferenceUrls();
-        await ensureHalaStorageSession();
-        if (button) { button.disabled = true; button.textContent = '⏳ جارٍ بدء توليد الفيديو...'; }
-        setAiStudioStatus('جارٍ إرسال المهمة مباشرة إلى Gemini عبر Supabase؛ لن ينتظر الموقع n8n حتى يكتمل الفيديو.');
-        const data = await callHalaGemini({
-          action: 'start_video',
-          prompt,
-          sourceImageUrl,
-          referenceImageUrls,
-          aspectRatio: document.getElementById('aiVideoAspectRatio').value,
-          resolution: document.getElementById('aiVideoResolution').value
-        });
-        if (!data?.ok || !data?.jobId) throw new Error(data?.error || 'لم يُرجع Gemini رقم مهمة الفيديو.');
-        const productId = document.getElementById('aiStudioProductSelect').value || '';
-        localStorage.setItem('hala_ai_video_job', JSON.stringify({ jobId: data.jobId, productId, startedAt: Date.now(), provider: 'gemini' }));
-        setAiStudioStatus('تم بدء توليد الفيديو لدى Gemini. يمكنك مغادرة الصفحة والعودة لاحقاً والضغط على «استكمال مهمة فيديو سابقة».');
-        await pollAiVideoJob(data.jobId, productId);
+        await openGoogleFlowFree('video');
       } catch (error) {
-        setAiStudioStatus('تعذر بدء/متابعة الفيديو: ' + error.message, 'error');
-        showToast('تعذر توليد الفيديو: ' + error.message, 'error');
-      } finally {
-        if (button) { button.disabled = false; button.textContent = getAiGenerationMode() === 'paid' ? '🎥 توليد الفيديو عبر Gemini وحفظه' : '🎥 توليد الفيديو عبر Flow'; }
+        setAiStudioStatus('تعذر تجهيز برومبت الفيديو: ' + (error?.message || 'خطأ غير معروف'), 'error');
+        showToast('تعذر فتح مسار توليد الفيديو: ' + (error?.message || 'خطأ غير معروف'), 'error');
       }
     }
 
     async function resumeAiVideoJob() {
-      try {
-        const saved = JSON.parse(localStorage.getItem('hala_ai_video_job') || 'null');
-        if (!saved?.jobId) throw new Error('لا توجد مهمة فيديو محفوظة للمتابعة.');
-        await pollAiVideoJob(saved.jobId, saved.productId);
-      } catch (error) { setAiStudioStatus(error.message, 'error'); }
-    }
-
-    async function pollAiVideoJob(jobId, productId = '') {
-      const button = document.getElementById('aiResumeVideoButton');
-      if (button) { button.disabled = true; button.textContent = '⏳ جارٍ متابعة المهمة...'; }
-      try {
-        for (let attempt = 0; attempt < 180; attempt++) {
-          await new Promise(resolve => setTimeout(resolve, 10000));
-          const data = await callHalaGemini({ action: 'poll_video', jobId });
-          if (data.status === 'completed' && data.videoUrl) {
-            const video = document.getElementById('aiStudioGeneratedVideo');
-            video.src = data.videoUrl;
-            document.getElementById('aiStudioGeneratedVideoLink').href = data.videoUrl;
-            document.getElementById('aiStudioGeneratedVideoBox').classList.remove('hidden');
-            const prod = state.products.find(p => p.id === productId) || state.products.find(p => p.id === document.getElementById('aiStudioProductSelect').value) || state.products[0];
-            const reel = {
-              id: 'reel-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
-              title: prod?.name ? 'فيديو ' + prod.name : 'فيديو أعشابي',
-              badge: 'مولّد بالذكاء الاصطناعي ✨',
-              desc: 'فيديو إعلاني مولّد بواسطة Gemini Omni',
-              videoUrl: data.videoUrl, productId: prod?.id || ''
-            };
-            await saveReelToCloud(reel);
-            state.reels.unshift(reel); saveState();
-            activeReelIndex = 0; renderActiveReel(); renderAdminReels();
-            localStorage.removeItem('hala_ai_video_job');
-            setAiStudioStatus('✓ اكتمل الفيديو وحُفظ في Supabase وأُضيف إلى فيديوهات المتجر.', 'success');
-            showToast('اكتمل الفيديو وحُفظ في فيديوهات أعشابي ✓');
-            return;
-          }
-          if (data.status === 'failed' || data.status === 'cancelled') throw new Error(data.error || 'فشلت مهمة الفيديو.');
-          setAiStudioStatus('الفيديو قيد التوليد لدى Gemini... الفحص ' + (attempt + 1) + ' من 180');
-        }
-        setAiStudioStatus('ما زالت المهمة قيد التنفيذ. اضغط «استكمال مهمة فيديو سابقة» لمتابعة النتيجة لاحقاً.');
-      } finally {
-        if (button) { button.disabled = false; button.textContent = '↻ استكمال مهمة فيديو سابقة'; }
-      }
+      setAiStudioStatus('توليد الفيديو ومتابعة المهمة يتمان داخل حساب Google Flow. افتح Flow، أكمل المهمة هناك، ثم ارفع الفيديو الناتج من خانة رفع الوسائط هنا.', 'info');
+      window.open('https://labs.google/fx/tools/flow', '_blank', 'noopener');
     }
 
     async function generateAiPromptScript() {
@@ -5205,11 +5131,7 @@
           '7) لا تخترع مكونات أو مزايا أو عروضاً أو معلومات غير واردة في بيانات المنتج.',
           'اكتب سيناريو جاهزاً للتنفيذ فقط، بعناوين مشاهد واضحة ومن دون مقدمة أو خاتمة مكررة.'
         ].join('\n');
-        await ensureHalaStorageSession();
-        const { data, error } = await halaSupabase.functions.invoke('hala-gemini', {
-          body: { action: 'generate', prompt: requestPrompt }
-        });
-        if (error) throw new Error(error.message || 'تعذر الاتصال بخدمة Gemini الآمنة.');
+        const data = await callAashabiAdmin('generate_ai_text', { task: 'script', prompt: requestPrompt });
         if (!data?.ok || !data?.text) throw new Error(data?.error || 'لم يُرجع Gemini نصاً صالحاً.');
         const generated = data.text.trim();
         if (!generated) throw new Error('لم يُرجع Gemini نصاً صالحاً.');
@@ -5227,43 +5149,28 @@
       const file = event.target.files?.[0];
       if (!file) return;
       const status = document.getElementById('aiStudioMediaStatus');
-      status.textContent = 'جارٍ رفع الملف إلى التخزين السحابي...';
+      status.textContent = 'جارٍ رفع الملف إلى مساحة أعشابي الآمنة...';
       try {
-        if (!await refreshHalaStorageAuthStatus()) throw new Error('سجّل الدخول إلى لوحة الإدارة أولاً.');
-        let publicUrl = '';
-        if (file.type.startsWith('video/')) {
-          publicUrl = await uploadAashabiVideo(file, {
-            update(percent, message) { status.textContent = message || Math.round(percent) + '%'; }
-          });
-        } else if (file.type.startsWith('image/')) {
-          if (file.size > 10 * 1024 * 1024) throw new Error('حجم الصورة يجب ألا يتجاوز 10 ميجابايت.');
-          const safeName = file.name.replace(/[^a-zA-Z0-9._()-]+/g, '_').slice(-100) || 'image';
-          const path = 'ai-media/' + Date.now() + '-' + safeName;
-          const uploadResult = await halaSupabase.storage.from(AASHABI_MEDIA_BUCKET).upload(path, file, {
-            cacheControl: '3600', upsert: false, contentType: file.type
-          });
-          if (uploadResult.error) throw uploadResult.error;
-          publicUrl = halaSupabase.storage.from(AASHABI_MEDIA_BUCKET).getPublicUrl(path).data.publicUrl;
-        } else {
-          throw new Error('اختر صورة أو فيديو بصيغة مدعومة.');
+        if (!sessionStorage.getItem('aashabi_admin_code')) throw new Error('افتح لوحة الإدارة برمز الدخول أولاً.');
+        if (!file.type.startsWith('image/') && !['video/mp4', 'video/webm'].includes(file.type)) {
+          throw new Error('الصيغ المدعومة: JPG وPNG وWEBP وGIF وAVIF وMP4 وWEBM.');
         }
-        aiStudioAttachedMedia = { name: file.name, type: file.type, url: publicUrl };
-        status.textContent = '✓ تم رفع الملف وحفظه سحابياً بنجاح.';
-        showToast('تم رفع الوسيط بنجاح إلى التخزين السحابي ✓');
+        const result = await callAashabiAdmin('upload_media', { file });
+        if (!result?.ok || !result?.url) throw new Error(result?.error || 'لم يصل رابط الملف بعد الرفع.');
+        aiStudioAttachedMedia = { name: file.name, type: file.type, url: result.url };
+        status.textContent = '✓ تم رفع الملف وحفظه في مساحة أعشابي.';
+        showToast('تم رفع الوسيط بنجاح إلى مساحة أعشابي ✓');
       } catch (error) {
         aiStudioAttachedMedia = null;
-        status.textContent = '✕ فشل الرفع: ' + error.message;
-        showToast('تعذر رفع الوسيط: ' + error.message, 'error');
+        status.textContent = '✕ فشل الرفع: ' + (error?.message || 'خطأ غير معروف');
+        showToast('تعذر رفع الوسيط: ' + (error?.message || 'خطأ غير معروف'), 'error');
+      } finally {
+        event.target.value = '';
       }
     }
 
     async function generateAiVideoWithFlow() {
-      // Keep this legacy button aligned with the selected AI mode; Flow Webhook is optional and not required.
-      if (getAiGenerationMode() !== 'paid') {
-        await openGoogleFlowFree('video');
-        return;
-      }
-      await generateAiVideoWithGemini();
+      await openGoogleFlowFree('video');
     }
 
     async function transferPromptAndMediaToPublisher() {
@@ -5275,7 +5182,7 @@
       const editor = document.getElementById('socialPostEditorText');
       editor.value = prompt + (aiStudioAttachedMedia ? `\n\n📎 الوسيط المرفوع: ${aiStudioAttachedMedia.name}\n${aiStudioAttachedMedia.url || ''}` : '');
       editor.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      showToast('تم نقل البرومت والوسائط إلى محرر النشر وجارٍ الصياغة 🤖');
+      showToast('تم نقل السيناريو ورابط الوسيط إلى محرر النشر.');
     }
 
     async function improvePostWithAi() {
@@ -5284,10 +5191,11 @@
       if (!original) { showToast('اكتب فكرة المنشور أولاً حتى يحسّنها Gemini.', 'warning'); return; }
       try {
         showToast('جارٍ تحسين المنشور بواسطة Gemini...');
-        const data = await callHalaGemini({
-          action: 'improve_post',
-          prompt: 'حسّن النص التالي كمنشور تسويقي عربي طبيعي لمتجر أعشابي. حافظ على المعلومات والأسعار كما هي ولا تخترع خصومات أو مزايا أو مكونات. أعد النص النهائي فقط، مع دعوة واضحة للطلب ورموز تعبيرية باعتدال:\n\n' + original
+        const data = await callAashabiAdmin('generate_ai_text', {
+          task: 'improve_post',
+          prompt: 'حسّن النص التالي كمنشور تسويقي عربي طبيعي لمتجر أعشابي. حافظ على المعلومات والأسعار كما هي ولا تخترع خصومات أو مزايا أو مكونات أو ادعاءات صحية. أعد النص النهائي فقط، مع دعوة واضحة للطلب ورموز تعبيرية باعتدال:\n\n' + original
         });
+        if (!data?.ok || !data?.text) throw new Error(data?.error || 'لم يصل نص صالح من Gemini.');
         editor.value = data.text;
         showToast('تم تحسين المنشور فعلياً بواسطة Gemini ✓');
       } catch (error) { showToast('تعذر تحسين المنشور: ' + error.message, 'error'); }
