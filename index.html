@@ -229,6 +229,7 @@
   <section id="topBannerSection" class="w-full bg-[#062B52] border-b-2 border-[#12B8C7]">
     <div class="w-full max-w-7xl mx-auto">
       <img id="topBannerImg" alt="بانر أعشابي – صحة من الطبيعة" class="w-full h-auto max-h-[260px] md:max-h-[360px] object-cover block" />
+      <video id="topBannerVideo" class="hidden block w-full h-auto max-h-[260px] md:max-h-[360px] object-contain bg-[#F8FCFF]" controls muted playsinline preload="metadata" aria-label="فيديو بانر أعشابي"></video>
     </div>
   </section>
 
@@ -329,6 +330,7 @@
           <span>استفسارات المنتجات</span>
           <span>🌿</span>
         </a>
+        <button type="button" onclick="openAashabiConsultation()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-l from-[#12B8C7] to-[#073B78] text-white text-sm sm:text-base font-extrabold flex items-center justify-center gap-2 shadow-md"><span>استشارة واختيار المنتج</span><span>🩺</span></button>
       </div>
 
       <!-- Full-Width Uncropped Chef Hala Portrait -->
@@ -362,7 +364,8 @@
 
   <section id="aashabiIdentityBanner" class="w-full bg-white py-3 px-3">
     <div class="max-w-7xl mx-auto overflow-hidden rounded-2xl border border-[#D4E5EA] shadow-sm">
-      <img src="image_007.webp" alt="أعشابي – صحة من الطبيعة" class="w-full h-auto block" loading="lazy" />
+      <img id="identityBannerImg" src="image_007.webp" alt="أعشابي – صحة من الطبيعة" class="w-full h-auto block" loading="lazy" />
+      <video id="identityBannerVideo" class="hidden block w-full h-auto object-contain bg-[#F8FCFF]" controls muted playsinline preload="metadata" aria-label="فيديو بانر هوية أعشابي"></video>
     </div>
   </section>
 
@@ -875,7 +878,7 @@
        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm leading-7">
         <div class="rounded-xl bg-[#F2FAFA] p-4"><b>إدارة المنتجات</b><p>راجع الاسم والوصف والمكونات والصورة وحالة النشر. لا تضف جرعات أو تحذيرات أو ادعاءات صحية دون اعتمادها من ملف المنتج.</p></div>
         <div class="rounded-xl bg-[#F2FAFA] p-4"><b>إدارة الطلبات</b><p>تابع الطلبات والدفع والتوصيل، ولا تعتمد إيصالاً أو تغيّر حالة الطلب قبل التحقق.</p></div>
-        <div class="rounded-xl bg-[#F2FAFA] p-4"><b>الاستشارات الطبية</b><p>افتح تبويب الاستشارات وسجّل الدخول بحساب Supabase المصرح له بدور store_admin. الحالات العاجلة لا تُعرض لها منتجات.</p></div>
+        <div class="rounded-xl bg-[#F2FAFA] p-4"><b>الاستشارات الطبية</b><p>افتح تبويب الاستشارات، وأدخل رمز لوحة الإدارة عند طلبه. الحالات العاجلة لا تُعرض لها منتجات.</p></div>
         <div class="rounded-xl bg-[#F2FAFA] p-4"><b>الخصوصية والأمان</b><p>تعامل مع البيانات الصحية بسرية ولا تنسخها إلى قنوات غير معتمدة. لا تطلب كلمات مرور العملاء أو رموز التحقق.</p></div>
        </div></div></div>
       <div id="adminTab-identity" class="admin-tab-panel hidden space-y-5">
@@ -914,7 +917,7 @@
        </div>
       </div>
       <div id="adminTab-consultations" class="admin-tab-panel hidden space-y-5"><div class="hala-card p-5 space-y-4">
-       <div><h3 class="text-xl font-black text-[#073B78]">🩺 الاستشارات والاستبيانات الصحية</h3><p class="text-xs text-[#607985] mt-1">عرض الاستبيانات متاح لحساب store_admin فقط.</p></div>
+       <div><h3 class="text-xl font-black text-[#073B78]">🩺 الاستشارات والاستبيانات الصحية</h3><p class="text-xs text-[#607985] mt-1">عرض الاستبيانات محمي برمز لوحة الإدارة الرئيسي، ولا يحتاج إلى تسجيل دخول منفصل.</p></div>
        <div class="flex flex-wrap items-center gap-2"><span class="text-xs text-emerald-700 font-bold">يتم التحقق برمز دخول لوحة الإدارة فقط.</span><button type="button" onclick="loadAdminMedicalConsultations()" class="rounded-xl btn-hala-primary px-4 py-3 text-sm">تحديث الاستبيانات</button></div>
        <div id="medicalAdminStatus" class="text-sm text-[#607985]" role="status">سجّل الدخول لعرض الاستبيانات.</div><div id="medicalAdminList" class="space-y-3"></div>
       </div></div>
@@ -1320,8 +1323,16 @@
           <h3 class="text-lg font-black text-[#073B78]">🎨 الهوية البصرية والصور الرئيسية</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <div class="p-3 rounded-xl bg-[#EEF7FA] space-y-2">
-              <label class="block font-extrabold text-[#073B78]">🖼️ تغيير صورة البانر العلوي الكامل:</label>
-              <input type="file" accept="image/*" onchange="uploadBrandAsset(event, 'topBanner')" class="w-full" />
+              <label class="block font-extrabold text-[#073B78]">🖼️ البانر الأول أعلى الصفحة (صورة أو فيديو):</label>
+              <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm" onchange="uploadBrandMedia(event, 'topBanner')" class="w-full" />
+              <div class="rounded-lg overflow-hidden bg-white border border-[#D4E5EA]"><img id="topBannerAdminPreview" alt="معاينة البانر الأول" class="block w-full max-h-36 object-contain" /><video id="topBannerAdminVideoPreview" class="hidden block w-full max-h-36" controls muted playsinline preload="metadata"></video></div>
+              <p class="text-[11px] text-[#607985]">صورة حتى 10 ميجابايت أو فيديو MP4 / WebM حتى 40 ميجابايت.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#EEF7FA] space-y-2">
+              <label class="block font-extrabold text-[#073B78]">🖼️ البانر الثاني بعد المميزات (صورة أو فيديو):</label>
+              <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm" onchange="uploadBrandMedia(event, 'identityBanner')" class="w-full" />
+              <div class="rounded-lg overflow-hidden bg-white border border-[#D4E5EA]"><img id="identityBannerAdminPreview" alt="معاينة البانر الثاني" class="block w-full max-h-36 object-contain" /><video id="identityBannerAdminVideoPreview" class="hidden block w-full max-h-36" controls muted playsinline preload="metadata"></video></div>
+              <p class="text-[11px] text-[#607985]">صورة حتى 10 ميجابايت أو فيديو MP4 / WebM حتى 40 ميجابايت.</p>
             </div>
             <div class="p-3 rounded-xl bg-[#EEF7FA] space-y-2">
               <label class="block font-extrabold text-[#073B78]">🖼️ تغيير بانر أسفل الصفحة:</label>
@@ -1576,10 +1587,25 @@
     function medEscape(v){return String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
     async function loadAdminMedicalConsultations() {
       const status=document.getElementById('medicalAdminStatus'),list=document.getElementById('medicalAdminList');
-      if(!sessionStorage.getItem('aashabi_admin_code')){status.textContent='افتح لوحة الإدارة برمز الدخول أولاً.';list.innerHTML='';return;}
-      status.textContent='تم التحقق من رمز الإدارة؛ جارٍ تحميل الاستبيانات...';
-      let data=[];try{const result=await callAashabiAdmin('get_consultations');data=result.data||[];}catch(error){status.textContent='تعذر التحميل: '+error.message;return;}
-      list.innerHTML=(data||[]).map(r=>'<article class="rounded-xl border p-4 '+((r.red_flags||[]).length?'border-red-300 bg-red-50':'border-[#D4E5EA] bg-white')+'"><b>'+medEscape(r.customer_name||'بدون اسم')+'</b><span class="text-xs mr-3">'+((r.red_flags||[]).length?'إحالة عاجلة':'مراجعة صيدلانية')+'</span><p class="text-xs mt-2">'+medEscape(new Date(r.created_at).toLocaleString('ar-EG'))+' • '+medEscape(r.age_band)+' • '+medEscape(r.contact_phone||'لا يوجد هاتف')+'</p><p class="text-sm mt-2">'+medEscape((r.symptoms||[]).join('، '))+'</p><p class="text-xs mt-2">الأمراض: '+medEscape(r.medical_conditions||'غير مذكور')+' | الأدوية: '+medEscape(r.current_medications||'غير مذكور')+' | الحساسية: '+medEscape(r.known_allergies||'غير مذكور')+'</p><p class="text-xs mt-2">علامات الخطر: '+medEscape((r.red_flags||[]).join('، ')||'لا توجد')+'</p></article>').join('')||'<p class="text-sm">لا توجد استبيانات.</p>';
+      if(!status||!list)return;
+      if(!sessionStorage.getItem('aashabi_admin_code')){
+        status.textContent='يلزم إدخال رمز لوحة الإدارة لعرض الاستبيانات.';list.innerHTML='';
+        sessionStorage.setItem('aashabi_pending_admin_tab','consultations');openAdminGate();return;
+      }
+      status.textContent='جارٍ التحقق وتحميل الاستبيانات...';
+      try {
+        const result=await callAashabiAdmin('get_consultations');
+        const data=Array.isArray(result.data)?result.data:[];
+        list.innerHTML=data.map(r=>'<article class="rounded-xl border p-4 '+((r.red_flags||[]).length?'border-red-300 bg-red-50':'border-[#D4E5EA] bg-white')+'"><b>'+medEscape(r.customer_name||'بدون اسم')+'</b><span class="text-xs mr-3">'+((r.red_flags||[]).length?'إحالة عاجلة':'مراجعة صيدلانية')+'</span><p class="text-xs mt-2">'+medEscape(new Date(r.created_at).toLocaleString('ar-EG'))+' • '+medEscape(r.age_band)+' • '+medEscape(r.contact_phone||'لا يوجد هاتف')+'</p><p class="text-sm mt-2">'+medEscape((r.symptoms||[]).join('، '))+'</p><p class="text-xs mt-2">الأمراض: '+medEscape(r.medical_conditions||'غير مذكور')+' | الأدوية: '+medEscape(r.current_medications||'غير مذكور')+' | الحساسية: '+medEscape(r.known_allergies||'غير مذكور')+'</p><p class="text-xs mt-2">علامات الخطر: '+medEscape((r.red_flags||[]).join('، ')||'لا توجد')+'</p></article>').join('')||'<p class="text-sm rounded-xl bg-[#F8FCFF] border border-[#D4E5EA] p-4">لا توجد استبيانات مسجلة حتى الآن.</p>';
+        status.textContent=data.length?'تم تحميل '+data.length+' استبيان بنجاح.':'تم الاتصال بالخدمة بنجاح؛ لا توجد استبيانات مسجلة حتى الآن.';
+      } catch(error) {
+        if(/رمز الإدارة غير صحيح|401/i.test(error.message||'')){
+          sessionStorage.removeItem('aashabi_admin_code');sessionStorage.setItem('aashabi_pending_admin_tab','consultations');
+          status.textContent='انتهت صلاحية رمز الإدارة. أدخل الرمز مجدداً.';openAdminGate();return;
+        }
+        status.textContent='تعذر تحميل الاستبيانات: '+(error.message||'تحقق من الاتصال ثم أعد المحاولة.');
+        list.innerHTML='<p class="text-sm rounded-xl bg-red-50 text-red-700 p-4">تعذر تحميل البيانات. اضغط «تحديث الاستبيانات» بعد التأكد من اتصال الإنترنت.</p>';
+      }
     }
     async function signInMedicalAdmin(event) {
       event.preventDefault();const status=document.getElementById('medicalAdminStatus');if(!aashabiSupabase){status.textContent='تعذر الاتصال بقاعدة البيانات.';return;}
@@ -1713,6 +1739,11 @@
         heroTitle: 'أعشابي',
         heroSubtitle: 'صحة من الطبيعة | منتجات عشبية ومكملات غذائية من تهامة للصناعات الدوائية والمستلزمات الطبية',
         topBannerImg: 'image_006.webp',
+        topBannerMediaType: 'image',
+        topBannerVideoUrl: '',
+        identityBannerImg: 'image_007.webp',
+        identityBannerMediaType: 'image',
+        identityBannerVideoUrl: '',
         footerBannerImg: 'image_002.webp',
         chefPortraitImg: 'image_004.webp',
         logoImg: 'image_001.png',
@@ -2567,7 +2598,7 @@
         replacements.set(value, url);
         owner[key] = url;
       };
-      for (const key of ['topBannerImg', 'footerBannerImg', 'chefPortraitImg', 'logoImg', 'loadingSplashImg']) await migrate(state.brand, key, 'images/branding');
+      for (const key of ['topBannerImg', 'identityBannerImg', 'footerBannerImg', 'chefPortraitImg', 'logoImg', 'loadingSplashImg']) await migrate(state.brand, key, 'images/branding');
       for (const product of (state.products || [])) await migrate(product, 'image', 'images/products');
       for (const category of (state.categories || [])) await migrate(category, 'img', 'images/categories');
       for (const review of (state.reviews || [])) await migrate(review, 'image', 'images/reviews');
@@ -2682,6 +2713,7 @@
       const brandFallbacks = {
         logoImg: 'image_001.png',
         topBannerImg: 'image_006.webp',
+        identityBannerImg: 'image_007.webp',
         footerBannerImg: 'image_002.webp',
         chefPortraitImg: 'image_004.webp',
         loadingSplashImg: 'image_001.png'
@@ -2960,7 +2992,7 @@
         if (halaPublicStateLoaded) {
           const isLargeDataImage = value => typeof value === 'string' && value.startsWith('data:image/') && value.length > 4000;
           if (localSnapshot.brand) {
-            ['topBannerImg', 'footerBannerImg', 'chefPortraitImg', 'logoImg'].forEach(key => {
+            ['topBannerImg', 'identityBannerImg', 'footerBannerImg', 'chefPortraitImg', 'logoImg'].forEach(key => {
               if (isLargeDataImage(localSnapshot.brand[key])) {
                 localSnapshot.brand[key] = key === 'footerBannerImg' ? '' : DEFAULT_STATE.brand[key];
               }
@@ -3148,7 +3180,19 @@
       document.documentElement.style.setProperty('--hala-gold', state.brand.goldColor || '#12B8C7');
       document.documentElement.style.setProperty('--hala-cream', state.brand.creamColor || '#F8FCFF');
 
-      document.getElementById('topBannerImg').src = state.brand.topBannerImg || DEFAULT_IMAGES.topBanner;
+      const applyBannerMedia = (imageId, videoId, mediaType, imageUrl, videoUrl, fallback) => {
+        const useVideo = mediaType === 'video' && typeof videoUrl === 'string' && videoUrl;
+        const image = document.getElementById(imageId), video = document.getElementById(videoId);
+        if (image) { image.src = imageUrl || fallback; image.classList.toggle('hidden', !!useVideo); }
+        if (video) {
+          if (useVideo) { if (video.getAttribute('src') !== videoUrl) { video.src = videoUrl; video.load(); } video.classList.remove('hidden'); }
+          else { video.pause(); video.removeAttribute('src'); video.load(); video.classList.add('hidden'); }
+        }
+      };
+      applyBannerMedia('topBannerImg','topBannerVideo',state.brand.topBannerMediaType,state.brand.topBannerImg,state.brand.topBannerVideoUrl,DEFAULT_IMAGES.topBanner);
+      applyBannerMedia('topBannerAdminPreview','topBannerAdminVideoPreview',state.brand.topBannerMediaType,state.brand.topBannerImg,state.brand.topBannerVideoUrl,DEFAULT_IMAGES.topBanner);
+      applyBannerMedia('identityBannerImg','identityBannerVideo',state.brand.identityBannerMediaType,state.brand.identityBannerImg,state.brand.identityBannerVideoUrl,'image_007.webp');
+      applyBannerMedia('identityBannerAdminPreview','identityBannerAdminVideoPreview',state.brand.identityBannerMediaType,state.brand.identityBannerImg,state.brand.identityBannerVideoUrl,'image_007.webp');
       const footerBannerSection = document.getElementById('footerBannerSection');
       const footerBannerImg = document.getElementById('footerBannerImg');
       if (footerBannerSection && footerBannerImg) {
@@ -4007,6 +4051,8 @@
         if(err)err.classList.add('hidden');
         closeAdminGate();openAdminDashboard();
         if(typeof refreshAllAdminViews==='function'){try{refreshAllAdminViews();}catch(e){console.warn(e);}}
+        const pendingAdminTab=sessionStorage.getItem('aashabi_pending_admin_tab');
+        if(pendingAdminTab){sessionStorage.removeItem('aashabi_pending_admin_tab');switchAdminTab(pendingAdminTab);}
       } catch(e) {if(err){err.textContent=e.message||'رمز الإدارة غير صحيح';err.classList.remove('hidden');}}
       finally {if(submit){submit.disabled=false;submit.textContent='دخول لوحة التحكم 👑';}const el=document.getElementById('adminPasswordInput');if(el)el.value='';}
     }
@@ -5761,7 +5807,6 @@
 
 
 <style>
-#aashabiConsultLauncher{position:fixed;z-index:9990;bottom:18px;left:16px;border:0;border-radius:999px;padding:13px 18px;background:linear-gradient(135deg,#073B78,#12B8C7);color:#fff;font:800 14px Cairo,Tahoma,sans-serif;box-shadow:0 8px 26px #073b7840;cursor:pointer}
 #aashabiConsultOverlay{position:fixed;inset:0;z-index:10000;background:rgba(8,28,43,.62);display:none;align-items:center;justify-content:center;padding:14px}
 #aashabiConsultPanel{width:min(100%,680px);max-height:92vh;overflow:auto;background:#fff;border-radius:22px;padding:20px;border:1px solid #cde8ed;box-shadow:0 20px 60px #0003;color:#17364A;font-family:Cairo,Tahoma,sans-serif}
 .aashabi-consult-label{display:block;font-size:12px;font-weight:800;color:#073B78;margin:0 0 6px}
@@ -5769,9 +5814,8 @@
 .aashabi-consult-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .aashabi-consult-note{font-size:11px;line-height:1.8;color:#607985;background:#F2FAFC;border:1px solid #D4E5EA;padding:10px;border-radius:12px}
 #aashabiConsultResult{display:none;padding:12px;border-radius:12px;margin-top:12px;font-size:12px;line-height:1.8}
-@media(max-width:560px){.aashabi-consult-grid{grid-template-columns:1fr}#aashabiConsultPanel{padding:15px}#aashabiConsultLauncher{bottom:calc(5.5rem + env(safe-area-inset-bottom));left:10px;padding:11px 14px;font-size:12px}}
+@media(max-width:560px){.aashabi-consult-grid{grid-template-columns:1fr}#aashabiConsultPanel{padding:15px}}
 </style>
-<button id="aashabiConsultLauncher" type="button" onclick="openAashabiConsultation()">🩺 استشارة واختيار المنتج</button>
 <div id="aashabiConsultOverlay" role="dialog" aria-modal="true" aria-labelledby="aashabiConsultTitle">
   <div id="aashabiConsultPanel">
     <div class="flex items-start justify-between gap-3 mb-4">
