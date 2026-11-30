@@ -2692,6 +2692,40 @@
       return { products: state.products.length, categories: state.categories.length };
     }
 
+    // Normalize legacy relative image paths after cloud/local catalog loading.
+    // GitHub Pages serves the approved AASHABI assets from the repository root.
+    function normalizeAashabiImagePaths() {
+      const isUsableImage = value => typeof value === 'string' && (
+        /^https?:\/\//i.test(value) ||
+        /^data:image\//i.test(value) ||
+        /^image_\d+\.(?:png|jpe?g|webp)$/i.test(value)
+      );
+      const defaultProducts = Array.isArray(DEFAULT_STATE.products) ? DEFAULT_STATE.products : [];
+      const byId = new Map(defaultProducts.map(product => [String(product.id), product]));
+      const byName = new Map(defaultProducts.map(product => [String(product.name || '').trim(), product]));
+      state.brand = state.brand || {};
+      const brandFallbacks = {
+        logoImg: 'image_001.png',
+        topBannerImg: 'image_006.webp',
+        footerBannerImg: 'image_002.webp',
+        chefPortraitImg: 'image_004.webp',
+        loadingSplashImg: 'image_001.png'
+      };
+      Object.entries(brandFallbacks).forEach(([key, fallback]) => {
+        if (!isUsableImage(state.brand[key])) state.brand[key] = fallback;
+      });
+      state.products = (Array.isArray(state.products) ? state.products : []).map(product => {
+        if (isUsableImage(product.image)) return product;
+        const fallback = byId.get(String(product.id)) || byName.get(String(product.name || '').trim());
+        return { ...product, image: isUsableImage(fallback?.image) ? fallback.image : 'image_001.png' };
+      });
+      state.categories = (Array.isArray(state.categories) ? state.categories : []).map(category => {
+        if (isUsableImage(category.img)) return category;
+        const matchingProduct = state.products.find(product => product.category === category.name && isUsableImage(product.image));
+        return { ...category, img: matchingProduct?.image || 'image_001.png' };
+      });
+    }
+
     async function loadCloudStoreState() {
       if (!halaSupabase) return false;
       try {
@@ -3042,6 +3076,7 @@
         setHalaLoadingProgress(12,'جارٍ تحميل بيانات المتجر...');
         await loadCloudStoreState();
         await loadAashabiStoreCatalog();
+        normalizeAashabiImagePaths();
         setHalaLoadingProgress(48,'جارٍ تجهيز المنتجات والأقسام...');
         await loadCloudReels();
         setHalaLoadingProgress(66,'جارٍ تجهيز العروض والصور...');
