@@ -1608,12 +1608,6 @@
         list.innerHTML='<p class="text-sm rounded-xl bg-red-50 text-red-700 p-4">تعذر تحميل البيانات. اضغط «تحديث الاستبيانات» بعد التأكد من اتصال الإنترنت.</p>';
       }
     }
-    async function signInMedicalAdmin(event) {
-      event.preventDefault();const status=document.getElementById('medicalAdminStatus');if(!aashabiSupabase){status.textContent='تعذر الاتصال بقاعدة البيانات.';return;}
-      status.textContent='جارٍ التحقق من الدخول...';const email=document.getElementById('medicalAdminEmail').value.trim(),password=document.getElementById('medicalAdminPassword').value;
-      const {error}=await aashabiSupabase.auth.signInWithPassword({email,password});if(error){status.textContent='تعذر تسجيل الدخول: '+error.message;return;}await loadAdminMedicalConsultations();
-    }
-
     // Robustly consume Supabase recovery links (implicit hash tokens and PKCE query codes).
     function showSupabaseRecoveryForm() {
       const modal = document.getElementById('supabaseRecoveryModal');
@@ -5497,10 +5491,10 @@
       const isVideo = file.type.startsWith('video/');
       const allowedImages = ['image/jpeg','image/png','image/webp','image/gif','image/avif'];
       const allowedVideos = ['video/mp4','video/webm'];
-      if (!(allowedImages.includes(file.type) || allowedVideos.includes(file.type))) { showToast('اختر صورة مدعومة أو فيديو MP4 / WebM.', 'warning'); input.value=''; return; }
-      if (file.size > (isVideo ? 40 : 10) * 1024 * 1024) { showToast(isVideo ? 'حجم الفيديو يتجاوز 40 ميجابايت.' : 'حجم الصورة يتجاوز 10 ميجابايت.', 'warning'); input.value=''; return; }
+      if (!(allowedImages.includes(file.type) || allowedVideos.includes(file.type))) { showToast('اختر صورة مدعومة أو فيديو MP4 / WebM.', 'warning'); if(input)input.value=''; return; }
+      if (file.size > (isVideo ? 40 : 10) * 1024 * 1024) { showToast(isVideo ? 'حجم الفيديو يتجاوز 40 ميجابايت.' : 'حجم الصورة يتجاوز 10 ميجابايت.', 'warning'); if(input)input.value=''; return; }
       try {
-        input.disabled=true; showToast('جارٍ رفع ملف البانر إلى التخزين السحابي...');
+        if(input)input.disabled=true; showToast('جارٍ رفع ملف البانر إلى التخزين السحابي...');
         const folder = isVideo ? 'videos/branding' : 'images/branding';
         const result = await callAashabiAdmin('upload_media',{file,folder});
         if (assetKey === 'topBanner') { state.brand.topBannerMediaType=isVideo?'video':'image'; state.brand.topBannerVideoUrl=isVideo?result.url:''; if(!isVideo)state.brand.topBannerImg=result.url; }
