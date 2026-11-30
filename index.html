@@ -290,13 +290,13 @@
     <nav class="bg-[#062B52]/90 border-t border-[#12B8C7]/30">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap">
         <a href="#topBannerSection" onclick="filterByCategory('الكل')" class="px-3.5 py-1 rounded-full btn-hala-gold text-xs font-extrabold shrink-0">الرئيسية</a>
-        <a href="#medicalQuestionnaire" class="py-2.5 flex flex-col items-center justify-center gap-0.5 hover:text-[#BDECEB]"><span class="text-base">🩺</span><span>استبيان صحي</span></a>
-    <a href="#customCakeSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[#BDECEB] text-xs font-bold shrink-0">🛍️ استفسار عن منتج</a>
-        <a href="#categoriesSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0">أقسام المنتجات</a>
-        <a href="#productsSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0">المنتجات</a>
-        <a href="#aashabiIdentityBanner" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0">هوية أعشابي</a>
-        <a href="#reviewsSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0">آراء العملاء</a>
-        <a href="#footerSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0">تواصل معنا</a>
+        <a href="#medicalQuestionnaire" class="py-2.5 flex flex-col items-center justify-center gap-0.5 hover:text-[#BDECEB]"><span class="text-base">🩺</span><span data-nav-label="questionnaire">استبيان صحي</span></a>
+    <a href="#customCakeSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[#BDECEB] text-xs font-bold shrink-0"><span data-nav-label="productInquiry">🛍️ استفسار عن منتج</span></a>
+        <a href="#categoriesSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0"><span data-nav-label="categories">أقسام المنتجات</span></a>
+        <a href="#productsSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0"><span data-nav-label="products">المنتجات</span></a>
+        <a href="#aashabiIdentityBanner" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0"><span data-nav-label="identity">هوية أعشابي</span></a>
+        <a href="#reviewsSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0"><span data-nav-label="reviews">آراء العملاء</span></a>
+        <a href="#footerSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0"><span data-nav-label="contact">تواصل معنا</span></a>
       </div>
     </nav>
   </header>
@@ -891,6 +891,7 @@
          <label class="text-xs font-bold">النص الثانوي لشاشة التحميل (بدلاً من «لحظات حلوة تبدأ من هنا»)<input id="identityLoadingSubtext" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
           <label class="text-xs font-bold">اسم الشركة بالعربية في التذييل<input id="identityManufacturerArabic" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
           <label class="text-xs font-bold">اسم الشركة بالإنجليزية في التذييل<input id="identityManufacturerEnglish" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
+          <div class="sm:col-span-2 rounded-xl border border-[#12B8C7] p-3 space-y-3"><h4 class="font-black text-[#073B78]">أسماء عناصر القائمة العلوية</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><label>الاستبيان الصحي<input id="identityNavQuestionnaire" class="mt-1 w-full p-2.5 border rounded-xl" /></label><label>الاستفسار عن المنتج<input id="identityNavProductInquiry" class="mt-1 w-full p-2.5 border rounded-xl" /></label><label>أقسام المنتجات<input id="identityNavCategories" class="mt-1 w-full p-2.5 border rounded-xl" /></label><label>المنتجات<input id="identityNavProducts" class="mt-1 w-full p-2.5 border rounded-xl" /></label><label>هوية المتجر<input id="identityNavIdentity" class="mt-1 w-full p-2.5 border rounded-xl" /></label><label>آراء العملاء<input id="identityNavReviews" class="mt-1 w-full p-2.5 border rounded-xl" /></label><label>تواصل معنا<input id="identityNavContact" class="mt-1 w-full p-2.5 border rounded-xl" /></label></div></div>
         </div>
         <h4 class="font-black text-[#073B78] pt-2">ألوان الهوية</h4>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
@@ -1546,8 +1547,9 @@
     const HALA_SUPABASE_ANON_KEY = 'sb_publishable_-2bgWm5iHmA47Gc2AWB_1Q_UIjZrBbR';
     const HALA_SUPABASE_REF = 'epyponxkcoeyerepgvhh';
     const HALA_VIDEO_BUCKET = 'hala-media';
+    const AASHABI_IMAGE_BUCKET = 'aashabi-media';
     const HALA_VIDEO_MAX_BYTES = 50 * 1024 * 1024;
-    const halaSupabase = null; // Supabase integration will be enabled only after schema/RLS validation. // Static GitHub Pages deployment: isolated from Hala Cake Supabase.
+    const halaSupabase = null; // Legacy Hala storage is intentionally disabled; Aashabi images use their own bucket and authenticated client.
 
 
     const AASHABI_SUPABASE_URL = 'https://epyponxkcoeyerepgvhh.supabase.co';
@@ -2549,15 +2551,15 @@
       return data?.session || null;
     }
 
-    // Restore the Supabase admin session from the same password used by the dashboard.
+    // Aashabi image uploads use the authenticated Aashabi project only.
     async function ensureHalaStorageSession() {
-      let session = await refreshHalaStorageAuthStatus();
-      if (session) return session;
-      let adminPassword = '';
-      try { adminPassword = atob(state.settings.adminPassword || ''); } catch (_) {}
-      if (!adminPassword) throw new Error('تعذر استعادة جلسة التخزين. سجّل الدخول إلى لوحة التحكم مجدداً.');
-      session = await loginHalaStorage(adminPassword);
-      if (!session) throw new Error('تعذر الاتصال بحساب التخزين: ' + (halaStorageAuthError || 'تحقق من كلمة مرور الإدارة في Supabase'));
+      if (!aashabiSupabase) throw new Error('اتصال قاعدة أعشابي غير متاح.');
+      const { data, error } = await aashabiSupabase.auth.getSession();
+      if (error) throw new Error('تعذر قراءة جلسة المدير: ' + error.message);
+      const session = data?.session;
+      if (!session) throw new Error('سجّل الدخول أولاً من تبويب الاستشارات بحساب مدير المتجر في Supabase، ثم أعد رفع الصورة.');
+      const { data: profile, error: profileError } = await aashabiSupabase.from('admin_profiles').select('role').eq('user_id', session.user.id).maybeSingle();
+      if (profileError || profile?.role !== 'store_admin') throw new Error('الحساب الحالي لا يملك صلاحية مدير المتجر (store_admin) لرفع الصور.');
       return session;
     }
 
@@ -2567,11 +2569,9 @@
       await ensureHalaStorageSession();
       const ext = (file.name || '').split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || (file.type.split('/')[1] || 'jpg').replace(/[^a-z0-9]/g, '');
       const path = folder + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 10) + '.' + ext;
-      const { error } = await halaSupabase.storage.from(HALA_VIDEO_BUCKET).upload(path, file, {
-        cacheControl: '31536000', upsert: false, contentType: file.type
-      });
+      const { error } = await aashabiSupabase.storage.from(AASHABI_IMAGE_BUCKET).upload(path, file, { cacheControl: '31536000', upsert: false, contentType: file.type });
       if (error) throw error;
-      return halaSupabase.storage.from(HALA_VIDEO_BUCKET).getPublicUrl(path).data.publicUrl;
+      return aashabiSupabase.storage.from(AASHABI_IMAGE_BUCKET).getPublicUrl(path).data.publicUrl;
     }
 
     async function uploadHalaImageDataUrl(dataUrl, folder = 'images/migrated') {
@@ -4074,6 +4074,7 @@
       heroSubtitle: 'صحة من الطبيعة | منتجات عشبية ومكملات غذائية من تهامة للصناعات الدوائية والمستلزمات الطبية',
       loadingText: 'جارٍ تحميل متجر أعشابي', loadingSubtext: 'صحة من الطبيعة',
       manufacturerArabic: 'تهامة للصناعات الدوائية والمستلزمات الطبية', manufacturerEnglish: 'TAHAMA Pharmaceutical Industries & Medical Supplies',
+      navigation: { questionnaire:'استبيان صحي', productInquiry:'🛍️ استفسار عن منتج', categories:'أقسام المنتجات', products:'المنتجات', identity:'هوية أعشابي', reviews:'آراء العملاء', contact:'تواصل معنا' },
       colors: { primary:'#073B78', secondary:'#10B6C6', button:'#006EFD', accent:'#12B8C7', background:'#F8FCFF', surface:'#FFFFFF', text:'#17364A', muted:'#607985', warning:'#F59E0B', danger:'#DC2626' },
       questionnaire: {
        formTitle:'استبيان التوجيه الصحي الذكي', formSubtitle:'أجب عن الأسئلة لمساعدتنا على فهم احتياجك وتوجيه استفسارك إلى المراجعة الصيدلانية المناسبة.',
@@ -4093,6 +4094,7 @@
     function mergeAashabiIdentity(base, incoming) {
       const out = { ...base, ...(incoming || {}) };
       out.colors = { ...base.colors, ...(incoming?.colors || {}) };
+      out.navigation = { ...base.navigation, ...(incoming?.navigation || {}) };
       out.questionnaire = { ...base.questionnaire, ...(incoming?.questionnaire || {}) };
       out.questionnaire.labels = { ...base.questionnaire.labels, ...(incoming?.questionnaire?.labels || {}) };
       out.questionnaire.placeholders = { ...base.questionnaire.placeholders, ...(incoming?.questionnaire?.placeholders || {}) };
@@ -4133,7 +4135,7 @@
     }
     function loadStorefrontIdentityEditor() {
       const cfg=aashabiIdentitySettings, c=cfg.colors, q=cfg.questionnaire;
-      const fields={identitySiteName:cfg.siteName,identityDescription:cfg.description,identityHeroTitle:cfg.heroTitle,identityHeroSubtitle:cfg.heroSubtitle,identityLoadingText:cfg.loadingText,identityLoadingSubtext:cfg.loadingSubtext,identityManufacturerArabic:cfg.manufacturerArabic,identityManufacturerEnglish:cfg.manufacturerEnglish,identityColorPrimary:c.primary,identityColorSecondary:c.secondary,identityColorButton:c.button,identityColorAccent:c.accent,identityColorBackground:c.background,identityColorSurface:c.surface,identityColorText:c.text,identityColorMuted:c.muted,identityColorWarning:c.warning,identityColorDanger:c.danger,identityContentJson:JSON.stringify({...q,textOverrides:cfg.textOverrides||{}},null,2)};
+      const fields={identitySiteName:cfg.siteName,identityDescription:cfg.description,identityHeroTitle:cfg.heroTitle,identityHeroSubtitle:cfg.heroSubtitle,identityLoadingText:cfg.loadingText,identityLoadingSubtext:cfg.loadingSubtext,identityManufacturerArabic:cfg.manufacturerArabic,identityManufacturerEnglish:cfg.manufacturerEnglish,identityNavQuestionnaire:cfg.navigation.questionnaire,identityNavProductInquiry:cfg.navigation.productInquiry,identityNavCategories:cfg.navigation.categories,identityNavProducts:cfg.navigation.products,identityNavIdentity:cfg.navigation.identity,identityNavReviews:cfg.navigation.reviews,identityNavContact:cfg.navigation.contact,identityColorPrimary:c.primary,identityColorSecondary:c.secondary,identityColorButton:c.button,identityColorAccent:c.accent,identityColorBackground:c.background,identityColorSurface:c.surface,identityColorText:c.text,identityColorMuted:c.muted,identityColorWarning:c.warning,identityColorDanger:c.danger,identityContentJson:JSON.stringify({...q,textOverrides:cfg.textOverrides||{}},null,2)};
       Object.entries(fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value ?? '';});
       const status=document.getElementById('storefrontSettingsStatus');if(status)status.textContent='الإعدادات الحالية محمّلة. بعد الحفظ تُطبّق على جميع الزوار.';
     }
@@ -4144,7 +4146,7 @@
        const {data:userData,error:userError}=await aashabiSupabase.auth.getUser();if(userError||!userData?.user)throw new Error('سجّل الدخول بحساب مدير المتجر أولاً من تبويب الاستشارات.');
        const {data:profile,error:profileError}=await aashabiSupabase.from('admin_profiles').select('role').eq('user_id',userData.user.id).maybeSingle();if(profileError||profile?.role!=='store_admin')throw new Error('هذا الحساب غير مفعّل بصلاحية store_admin.');
        const q=JSON.parse(document.getElementById('identityContentJson').value);
-       const settings={siteName:document.getElementById('identitySiteName').value.trim(),description:document.getElementById('identityDescription').value.trim(),heroTitle:document.getElementById('identityHeroTitle').value,heroSubtitle:document.getElementById('identityHeroSubtitle').value,loadingText:document.getElementById('identityLoadingText').value,loadingSubtext:document.getElementById('identityLoadingSubtext').value,manufacturerArabic:document.getElementById('identityManufacturerArabic').value,manufacturerEnglish:document.getElementById('identityManufacturerEnglish').value,colors:{primary:document.getElementById('identityColorPrimary').value,secondary:document.getElementById('identityColorSecondary').value,button:document.getElementById('identityColorButton').value,accent:document.getElementById('identityColorAccent').value,background:document.getElementById('identityColorBackground').value,surface:document.getElementById('identityColorSurface').value,text:document.getElementById('identityColorText').value,muted:document.getElementById('identityColorMuted').value,warning:document.getElementById('identityColorWarning').value,danger:document.getElementById('identityColorDanger').value},questionnaire:q,textOverrides:q.textOverrides||{}};
+       const settings={siteName:document.getElementById('identitySiteName').value.trim(),description:document.getElementById('identityDescription').value.trim(),heroTitle:document.getElementById('identityHeroTitle').value,heroSubtitle:document.getElementById('identityHeroSubtitle').value,loadingText:document.getElementById('identityLoadingText').value,loadingSubtext:document.getElementById('identityLoadingSubtext').value,manufacturerArabic:document.getElementById('identityManufacturerArabic').value,manufacturerEnglish:document.getElementById('identityManufacturerEnglish').value,navigation:{questionnaire:document.getElementById('identityNavQuestionnaire').value,productInquiry:document.getElementById('identityNavProductInquiry').value,categories:document.getElementById('identityNavCategories').value,products:document.getElementById('identityNavProducts').value,identity:document.getElementById('identityNavIdentity').value,reviews:document.getElementById('identityNavReviews').value,contact:document.getElementById('identityNavContact').value},colors:{primary:document.getElementById('identityColorPrimary').value,secondary:document.getElementById('identityColorSecondary').value,button:document.getElementById('identityColorButton').value,accent:document.getElementById('identityColorAccent').value,background:document.getElementById('identityColorBackground').value,surface:document.getElementById('identityColorSurface').value,text:document.getElementById('identityColorText').value,muted:document.getElementById('identityColorMuted').value,warning:document.getElementById('identityColorWarning').value,danger:document.getElementById('identityColorDanger').value},questionnaire:q,textOverrides:q.textOverrides||{}};
        delete settings.questionnaire.textOverrides;
        const {error}=await aashabiSupabase.from('storefront_settings').upsert({id:'main',settings,updated_by:userData.user.id},{onConflict:'id'});if(error)throw error;
        aashabiIdentitySettings=mergeAashabiIdentity(AASHABI_IDENTITY_DEFAULTS,settings);applyStorefrontIdentitySettings();if(status)status.textContent='تم حفظ الإعدادات وتطبيقها بنجاح على المتجر.';
