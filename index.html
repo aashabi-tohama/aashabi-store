@@ -1554,7 +1554,7 @@
 
     const AASHABI_SUPABASE_URL = 'https://epyponxkcoeyerepgvhh.supabase.co';
     const AASHABI_SUPABASE_PUBLISHABLE_KEY = HALA_SUPABASE_ANON_KEY;
-    const aashabiSupabase = (window.supabase && AASHABI_SUPABASE_PUBLISHABLE_KEY) ? window.supabase.createClient(AASHABI_SUPABASE_URL, AASHABI_SUPABASE_PUBLISHABLE_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}}) : null;
+    const aashabiSupabase = (window.supabase && AASHABI_SUPABASE_PUBLISHABLE_KEY) ? window.supabase.createClient(AASHABI_SUPABASE_URL, AASHABI_SUPABASE_PUBLISHABLE_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}) : null;
     let aashabiMedicalProducts = [];
     async function loadAashabiMedicalProducts() {
       if (!aashabiSupabase) return [];
