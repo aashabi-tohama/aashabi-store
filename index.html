@@ -4102,15 +4102,27 @@
     }
     async function saveStorefrontIdentitySettings() {
       const status=document.getElementById('storefrontSettingsStatus');
+      const button=document.querySelector('#adminTab-identity button[onclick="saveStorefrontIdentitySettings()"]');
+      if(button){button.disabled=true;button.dataset.originalText=button.textContent;button.textContent='جارٍ الحفظ...';}
+      if(status)status.textContent='جارٍ حفظ إعدادات الهوية في قاعدة البيانات...';
       try {
- 
-       if(!sessionStorage.getItem('aashabi_admin_code')) throw new Error('افتح لوحة الإدارة برمز الدخول أولاً.');
-       const q=JSON.parse(document.getElementById('identityContentJson').value);
+       if(!sessionStorage.getItem('aashabi_admin_code')) throw new Error('انتهت جلسة الإدارة. أدخل رمز الإدارة ثم حاول الحفظ.');
+       const jsonField=document.getElementById('identityContentJson');
+       const q=JSON.parse(jsonField.value);
+       if(!q||typeof q!=='object'||Array.isArray(q)) throw new Error('قاموس المحتوى يجب أن يكون كائن JSON صالحاً.');
        const settings={siteName:document.getElementById('identitySiteName').value.trim(),description:document.getElementById('identityDescription').value.trim(),heroTitle:document.getElementById('identityHeroTitle').value,heroSubtitle:document.getElementById('identityHeroSubtitle').value,loadingText:document.getElementById('identityLoadingText').value,loadingSubtext:document.getElementById('identityLoadingSubtext').value,manufacturerArabic:document.getElementById('identityManufacturerArabic').value,manufacturerEnglish:document.getElementById('identityManufacturerEnglish').value,navigation:{questionnaire:document.getElementById('identityNavQuestionnaire').value,productInquiry:document.getElementById('identityNavProductInquiry').value,categories:document.getElementById('identityNavCategories').value,products:document.getElementById('identityNavProducts').value,identity:document.getElementById('identityNavIdentity').value,reviews:document.getElementById('identityNavReviews').value,contact:document.getElementById('identityNavContact').value},colors:{primary:document.getElementById('identityColorPrimary').value,secondary:document.getElementById('identityColorSecondary').value,button:document.getElementById('identityColorButton').value,accent:document.getElementById('identityColorAccent').value,background:document.getElementById('identityColorBackground').value,surface:document.getElementById('identityColorSurface').value,text:document.getElementById('identityColorText').value,muted:document.getElementById('identityColorMuted').value,warning:document.getElementById('identityColorWarning').value,danger:document.getElementById('identityColorDanger').value},questionnaire:q,textOverrides:q.textOverrides||{}};
        delete settings.questionnaire.textOverrides;
-       await callAashabiAdmin('save_identity',{settings:JSON.stringify(settings)});
-       aashabiIdentitySettings=mergeAashabiIdentity(AASHABI_IDENTITY_DEFAULTS,settings);applyStorefrontIdentitySettings();if(status)status.textContent='تم حفظ الإعدادات وتطبيقها بنجاح على المتجر.';
-      } catch(error) {if(status)status.textContent='تعذر الحفظ: '+(error.message||'تحقق من البيانات والصلاحيات.');}
+       const result=await callAashabiAdmin('save_identity',{settings:JSON.stringify(settings)});
+       if(!result||result.success!==true)throw new Error(result?.error||'لم تؤكد قاعدة البيانات حفظ الإعدادات.');
+       aashabiIdentitySettings=mergeAashabiIdentity(AASHABI_IDENTITY_DEFAULTS,settings);
+       applyStorefrontIdentitySettings();
+       if(status)status.textContent='تم الحفظ بنجاح ✓ تم تطبيق الإعدادات على المتجر.';
+      } catch(error) {
+       console.error('AASHABI identity settings save failed:',error);
+       if(status)status.textContent='تعذر الحفظ: '+(error.message||'تحقق من الاتصال ورمز الإدارة.');
+      } finally {
+       if(button){button.disabled=false;button.textContent=button.dataset.originalText||'💾 حفظ وتطبيق الإعدادات';delete button.dataset.originalText;}
+      }
     }
     function switchAdminTab(tabName) {
       document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
