@@ -557,25 +557,25 @@
   
 <section id="medicalQuestionnaire" class="max-w-5xl mx-auto my-10 px-4 scroll-mt-6" dir="rtl">
  <div class="rounded-3xl overflow-hidden border border-[#12B8C7]/50 bg-white shadow-xl">
-  <div class="p-6 bg-gradient-to-l from-[#073B78] to-[#10B6C6] text-white"><h2 class="text-2xl font-black">استبيان التوجيه الصحي الذكي</h2><p class="mt-2 text-sm leading-7">أجب عن الأسئلة لمساعدتنا على فهم احتياجك وتوجيه الاستفسار إلى المراجعة الصيدلانية المناسبة.</p></div>
+  <div class="p-6 bg-gradient-to-l from-[#073B78] to-[#10B6C6] text-white"><h2 id="medicalFormTitle" class="text-2xl font-black">استبيان التوجيه الصحي الذكي</h2><p id="medicalFormSubtitle" class="mt-2 text-sm leading-7">أجب عن الأسئلة لمساعدتنا على فهم احتياجك وتوجيه الاستفسار إلى المراجعة الصيدلانية المناسبة.</p></div>
   <form id="medicalQuestionnaireForm" class="p-5 sm:p-8 space-y-4">
    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-    <label class="text-sm font-bold">الاسم (اختياري)<input name="customer_name" maxlength="120" class="mt-2 w-full rounded-xl border p-3 font-normal"></label>
-    <label class="text-sm font-bold">رقم الهاتف (اختياري)<input name="contact_phone" maxlength="30" inputmode="tel" class="mt-2 w-full rounded-xl border p-3 font-normal"></label>
-    <label class="text-sm font-bold">الفئة العمرية *<select name="age_band" required class="mt-2 w-full rounded-xl border p-3 font-normal"><option value="">اختر</option><option value="under_6">أقل من 6 سنوات</option><option value="6_12">6–12 سنة</option><option value="13_17">13–17 سنة</option><option value="18_64">18–64 سنة</option><option value="65_plus">65 سنة فأكثر</option></select></label>
-    <label class="text-sm font-bold">الجنس<select name="sex" class="mt-2 w-full rounded-xl border p-3 font-normal"><option value="">غير محدد</option><option value="male">ذكر</option><option value="female">أنثى</option></select></label>
+    <label class="text-sm font-bold"><span data-q-label="customer_name">الاسم (اختياري)</span><input name="customer_name" maxlength="120" class="mt-2 w-full rounded-xl border p-3 font-normal"></label>
+    <label class="text-sm font-bold"><span data-q-label="contact_phone">رقم الهاتف (اختياري)</span><input name="contact_phone" maxlength="30" inputmode="tel" class="mt-2 w-full rounded-xl border p-3 font-normal"></label>
+    <label class="text-sm font-bold"><span data-q-label="age_band">الفئة العمرية *</span><select name="age_band" required class="mt-2 w-full rounded-xl border p-3 font-normal"><option value="">اختر</option><option value="under_6">أقل من 6 سنوات</option><option value="6_12">6–12 سنة</option><option value="13_17">13–17 سنة</option><option value="18_64">18–64 سنة</option><option value="65_plus">65 سنة فأكثر</option></select></label>
+    <label class="text-sm font-bold"><span data-q-label="sex">الجنس</span><select name="sex" class="mt-2 w-full rounded-xl border p-3 font-normal"><option value="">غير محدد</option><option value="male">ذكر</option><option value="female">أنثى</option></select></label>
    </div>
-   <label class="block text-sm font-bold">المجال الصحي للاستفسار *<select name="health_area" id="medicalHealthArea" required class="mt-2 w-full rounded-xl border p-3 font-normal"><option value="">اختر المجال</option><option>الجهاز الهضمي</option><option>المسالك البولية</option><option>الجهاز التنفسي</option><option>القلب والضغط</option><option>صحة المرأة</option><option>صحة الرجل</option><option>النوم والاسترخاء</option><option>العناية العامة</option></select></label>
-   <label class="block text-sm font-bold">الأعراض أو سبب الاستفسار *<textarea name="symptoms" required maxlength="2000" rows="3" class="mt-2 w-full rounded-xl border p-3 font-normal" placeholder="صف الأعراض ومدى تأثيرها عليك..."></textarea></label>
+   <label class="block text-sm font-bold"><span data-q-label="health_area">المجال الصحي للاستفسار *</span><select name="health_area" id="medicalHealthArea" required class="mt-2 w-full rounded-xl border p-3 font-normal"><option value="">اختر المجال</option><option>الجهاز الهضمي</option><option>المسالك البولية</option><option>الجهاز التنفسي</option><option>القلب والضغط</option><option>صحة المرأة</option><option>صحة الرجل</option><option>النوم والاسترخاء</option><option>العناية العامة</option></select></label>
+   <label class="block text-sm font-bold"><span data-q-label="symptoms">الأعراض أو سبب الاستفسار *</span><textarea name="symptoms" required maxlength="2000" rows="3" class="mt-2 w-full rounded-xl border p-3 font-normal" placeholder="صف الأعراض ومدى تأثيرها عليك..."></textarea></label>
    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-    <label class="text-sm font-bold">مدة الأعراض<select name="symptom_duration" class="mt-2 w-full rounded-xl border p-3 font-normal"><option value="">اختر</option><option>أقل من 24 ساعة</option><option>1–3 أيام</option><option>4–7 أيام</option><option>أكثر من أسبوع</option><option>متكررة أو مزمنة</option></select></label>
-    <label class="text-sm font-bold">شدة الأعراض<select name="severity" class="mt-2 w-full rounded-xl border p-3 font-normal"><option value="">اختر</option><option>خفيفة</option><option>متوسطة</option><option>شديدة</option></select></label>
+    <label class="text-sm font-bold"><span data-q-label="symptom_duration">مدة الأعراض</span><select name="symptom_duration" class="mt-2 w-full rounded-xl border p-3 font-normal"><option value="">اختر</option><option>أقل من 24 ساعة</option><option>1–3 أيام</option><option>4–7 أيام</option><option>أكثر من أسبوع</option><option>متكررة أو مزمنة</option></select></label>
+    <label class="text-sm font-bold"><span data-q-label="severity">شدة الأعراض</span><select name="severity" class="mt-2 w-full rounded-xl border p-3 font-normal"><option value="">اختر</option><option>خفيفة</option><option>متوسطة</option><option>شديدة</option></select></label>
    </div>
-   <label class="block text-sm font-bold">الأمراض المزمنة أو الحالات الصحية<textarea name="medical_conditions" rows="2" maxlength="1500" class="mt-2 w-full rounded-xl border p-3 font-normal"></textarea></label>
-   <label class="block text-sm font-bold">الأدوية والمكملات الحالية<textarea name="current_medications" rows="2" maxlength="1500" class="mt-2 w-full rounded-xl border p-3 font-normal"></textarea></label>
-   <label class="block text-sm font-bold">الحساسية المعروفة<textarea name="known_allergies" rows="2" maxlength="1000" class="mt-2 w-full rounded-xl border p-3 font-normal"></textarea></label>
-   <label class="flex gap-3 rounded-xl bg-[#F2FAFA] border p-3 text-sm"><input type="checkbox" name="pregnancy_or_breastfeeding" class="w-5 h-5"> يوجد حمل أو رضاعة حالياً (إن انطبق)</label>
-   <fieldset class="rounded-2xl border border-amber-300 bg-amber-50 p-4 space-y-2"><legend class="px-2 font-black text-amber-900">علامات تستدعي تقييماً عاجلاً</legend><p class="text-xs text-amber-900">حدد أي علامة موجودة. لا تنتظر رد المتجر في هذه الحالات.</p>
+   <label class="block text-sm font-bold"><span data-q-label="medical_conditions">الأمراض المزمنة أو الحالات الصحية</span><textarea name="medical_conditions" rows="2" maxlength="1500" class="mt-2 w-full rounded-xl border p-3 font-normal"></textarea></label>
+   <label class="block text-sm font-bold"><span data-q-label="current_medications">الأدوية والمكملات الحالية</span><textarea name="current_medications" rows="2" maxlength="1500" class="mt-2 w-full rounded-xl border p-3 font-normal"></textarea></label>
+   <label class="block text-sm font-bold"><span data-q-label="known_allergies">الحساسية المعروفة</span><textarea name="known_allergies" rows="2" maxlength="1000" class="mt-2 w-full rounded-xl border p-3 font-normal"></textarea></label>
+   <label class="flex gap-3 rounded-xl bg-[#F2FAFA] border p-3 text-sm"><input type="checkbox" name="pregnancy_or_breastfeeding" class="w-5 h-5"><span data-q-label="pregnancy_or_breastfeeding">يوجد حمل أو رضاعة حالياً (إن انطبق)</span></label>
+   <fieldset class="rounded-2xl border border-amber-300 bg-amber-50 p-4 space-y-2"><legend id="medicalRedFlagsTitle" class="px-2 font-black text-amber-900">علامات تستدعي تقييماً عاجلاً</legend><p id="medicalRedFlagsNote" class="text-xs text-amber-900">حدد أي علامة موجودة. لا تنتظر رد المتجر في هذه الحالات.</p>
     <label class="flex gap-2 text-sm"><input type="checkbox" name="red_flags" value="صعوبة تنفس شديدة أو ألم صدر">صعوبة تنفس شديدة أو ألم صدر</label>
     <label class="flex gap-2 text-sm"><input type="checkbox" name="red_flags" value="إغماء أو ارتباك شديد">إغماء أو ارتباك شديد</label>
     <label class="flex gap-2 text-sm"><input type="checkbox" name="red_flags" value="ألم شديد مفاجئ">ألم شديد مفاجئ</label>
@@ -583,11 +583,11 @@
     <label class="flex gap-2 text-sm"><input type="checkbox" name="red_flags" value="قيء مستمر أو جفاف شديد">قيء مستمر أو جفاف شديد</label>
     <label class="flex gap-2 text-sm"><input type="checkbox" name="red_flags" value="حمل مع ألم شديد أو نزيف">حمل مع ألم شديد أو نزيف</label>
    </fieldset>
-   <label class="flex items-start gap-3 text-xs leading-6"><input type="checkbox" name="consent_given" required class="mt-1 w-5 h-5"><span>أوافق على استخدام بياناتي الصحية لمراجعة الاستفسار والرد عليه، وأفهم أن الخدمة لا تشخّص الأمراض ولا تغني عن الطبيب.</span></label>
+   <label class="flex items-start gap-3 text-xs leading-6"><input type="checkbox" name="consent_given" required class="mt-1 w-5 h-5"><span id="medicalConsentText">أوافق على استخدام بياناتي الصحية لمراجعة الاستفسار والرد عليه، وأفهم أن الخدمة لا تشخّص الأمراض ولا تغني عن الطبيب.</span></label>
    <div id="medicalQuestionnaireCandidates" class="hidden rounded-xl border border-[#12B8C7] bg-[#F2FAFA] p-4"></div>
    <div id="medicalQuestionnaireMessage" class="hidden rounded-xl p-4 text-sm font-bold" role="status"></div>
-   <button id="medicalQuestionnaireSubmit" type="submit" class="w-full rounded-xl py-3 bg-gradient-to-l from-[#073B78] to-[#10B6C6] text-white font-black">إرسال للمراجعة الصيدلانية</button>
-   <p class="text-[11px] leading-5 text-[#607985]">لن يصدر النظام تشخيصاً أو توصية علاجية آلية. أي توجيه متعلق بمنتج يخضع لمراجعة مختص.</p>
+   <button id="medicalQuestionnaireSubmit" type="submit" class="w-full rounded-xl py-3 bg-gradient-to-l from-[#073B78] to-[#10B6C6] text-white font-black">إرسال الاستبيان للمراجعة الصيدلانية</button>
+   <p id="medicalLegalNotice" class="text-[11px] leading-5 text-[#607985]">لا يقدم هذا النظام تشخيصاً أو توصية علاجية آلية. تخضع المعلومات وأي توجيه متعلق بالمنتجات للمراجعة الصيدلانية المختصة، ولا تغني الخدمة عن الرعاية الطبية.</p>
   </form>
  </div>
 </section>
