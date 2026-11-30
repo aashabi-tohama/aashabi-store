@@ -4732,12 +4732,42 @@
     }
 
     // --- Tab 3: Video Reels ---
-    function aiDraftReelData() {
-      const prod = state.products[0];
-      document.getElementById('newReelTitle').value = `تألّقوا في مناسباتكم مع ${prod ? prod.name : 'منتجات أعشابي'} ✨`;
-      document.getElementById('newReelBadge').value = 'الأكثر طلباً 🔥';
-      document.getElementById('newReelDesc').value = 'تحضير طازج يومياً بأجود المكونات الطبيعية وخدمة الطلبات لباب منزلكم. اطلبوا الآن عبر الواتساب!';
-      showToast('تمت صياغة بيانات الفيديو بالذكاء الاصطناعي 🤖');
+    async function aiDraftReelData() {
+      const productSelect = document.getElementById('newReelProductSelect');
+      const productId = productSelect?.value || '';
+      const prod = state.products.find(p => String(p.id) === String(productId));
+      if (!prod) {
+        showToast('اختر المنتج المرتبط بالفيديو أولاً.', 'warning');
+        return;
+      }
+
+      const titleInput = document.getElementById('newReelTitle');
+      const badgeInput = document.getElementById('newReelBadge');
+      const descInput = document.getElementById('newReelDesc');
+      const button = document.querySelector('button[onclick="aiDraftReelData()"]');
+      const originalText = button?.textContent || '';
+      if (button) { button.disabled = true; button.textContent = 'جارٍ إنشاء بيانات الفيديو...'; }
+
+      try {
+        const result = await callAashabiAdmin('generate_reel_copy', {
+          product_name: prod.name || '',
+          product_description: prod.productIntro || prod.desc || prod.description || '',
+          ingredients: Array.isArray(prod.ingredients) ? prod.ingredients.join('، ') : String(prod.ingredients || ''),
+          category: prod.category || ''
+        });
+        if (!result?.ok || !result.title || !result.description) {
+          throw new Error(result?.error || 'لم تصل بيانات فيديو مكتملة من خدمة الذكاء الاصطناعي.');
+        }
+        titleInput.value = result.title;
+        badgeInput.value = result.badge || 'تعريف بالمنتج';
+        descInput.value = result.description;
+        showToast('تم إنشاء بيانات الفيديو للمنتج المحدد بنجاح 🤖');
+      } catch (error) {
+        console.error('Aashabi AI reel copy failed:', error);
+        showToast('تعذر إنشاء بيانات الفيديو: ' + (error.message || 'تحقق من الاتصال ثم أعد المحاولة.'), 'error');
+      } finally {
+        if (button) { button.disabled = false; button.textContent = originalText; }
+      }
     }
 
     function normalizeGoogleDriveVideoUrl(rawUrl) {
