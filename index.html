@@ -290,7 +290,8 @@
     <nav class="bg-[#062B52]/90 border-t border-[#12B8C7]/30">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap">
         <a href="#topBannerSection" onclick="filterByCategory('الكل')" class="px-3.5 py-1 rounded-full btn-hala-gold text-xs font-extrabold shrink-0">الرئيسية</a>
-        <a href="#customCakeSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[#BDECEB] text-xs font-bold shrink-0">🛍️ استفسار عن منتج</a>
+        <a href="#medicalQuestionnaire" class="py-2.5 flex flex-col items-center justify-center gap-0.5 hover:text-[#BDECEB]"><span class="text-base">🩺</span><span>استبيان صحي</span></a>
+    <a href="#customCakeSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[#BDECEB] text-xs font-bold shrink-0">🛍️ استفسار عن منتج</a>
         <a href="#categoriesSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0">أقسام المنتجات</a>
         <a href="#productsSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0">المنتجات</a>
         <a href="#aashabiIdentityBanner" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0">هوية أعشابي</a>
@@ -553,7 +554,44 @@
   <!-- =========================================================
        11. FOOTER (With Optional Visitor Counter & Hidden Admin Gear)
        ========================================================= -->
-  <footer id="footerSection" class="bg-[#062B52] text-white border-t-4 border-[#12B8C7] pt-10 pb-24 md:pb-10 px-4">
+  
+<section id="medicalQuestionnaire" class="max-w-5xl mx-auto my-10 px-4 scroll-mt-6" dir="rtl">
+ <div class="rounded-3xl overflow-hidden border border-[#12B8C7]/50 bg-white shadow-xl">
+  <div class="p-6 bg-gradient-to-l from-[#073B78] to-[#10B6C6] text-white"><h2 class="text-2xl font-black">استبيان التوجيه الصحي الذكي</h2><p class="mt-2 text-sm leading-7">أجب عن الأسئلة لمساعدتنا على فهم احتياجك وتوجيه الاستفسار إلى المراجعة الصيدلانية المناسبة.</p></div>
+  <form id="medicalQuestionnaireForm" class="p-5 sm:p-8 space-y-4">
+   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <label class="text-sm font-bold">الاسم (اختياري)<input name="customer_name" maxlength="120" class="mt-2 w-full rounded-xl border p-3 font-normal"></label>
+    <label class="text-sm font-bold">رقم الهاتف (اختياري)<input name="contact_phone" maxlength="30" inputmode="tel" class="mt-2 w-full rounded-xl border p-3 font-normal"></label>
+    <label class="text-sm font-bold">الفئة العمرية *<select name="age_band" required class="mt-2 w-full rounded-xl border p-3 font-normal"><option value="">اختر</option><option value="under_6">أقل من 6 سنوات</option><option value="6_12">6–12 سنة</option><option value="13_17">13–17 سنة</option><option value="18_64">18–64 سنة</option><option value="65_plus">65 سنة فأكثر</option></select></label>
+    <label class="text-sm font-bold">الجنس<select name="sex" class="mt-2 w-full rounded-xl border p-3 font-normal"><option value="">غير محدد</option><option value="male">ذكر</option><option value="female">أنثى</option></select></label>
+   </div>
+   <label class="block text-sm font-bold">المجال الصحي للاستفسار *<select name="health_area" id="medicalHealthArea" required class="mt-2 w-full rounded-xl border p-3 font-normal"><option value="">اختر المجال</option><option>الجهاز الهضمي</option><option>المسالك البولية</option><option>الجهاز التنفسي</option><option>القلب والضغط</option><option>صحة المرأة</option><option>صحة الرجل</option><option>النوم والاسترخاء</option><option>العناية العامة</option></select></label>
+   <label class="block text-sm font-bold">الأعراض أو سبب الاستفسار *<textarea name="symptoms" required maxlength="2000" rows="3" class="mt-2 w-full rounded-xl border p-3 font-normal" placeholder="صف الأعراض ومدى تأثيرها عليك..."></textarea></label>
+   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <label class="text-sm font-bold">مدة الأعراض<select name="symptom_duration" class="mt-2 w-full rounded-xl border p-3 font-normal"><option value="">اختر</option><option>أقل من 24 ساعة</option><option>1–3 أيام</option><option>4–7 أيام</option><option>أكثر من أسبوع</option><option>متكررة أو مزمنة</option></select></label>
+    <label class="text-sm font-bold">شدة الأعراض<select name="severity" class="mt-2 w-full rounded-xl border p-3 font-normal"><option value="">اختر</option><option>خفيفة</option><option>متوسطة</option><option>شديدة</option></select></label>
+   </div>
+   <label class="block text-sm font-bold">الأمراض المزمنة أو الحالات الصحية<textarea name="medical_conditions" rows="2" maxlength="1500" class="mt-2 w-full rounded-xl border p-3 font-normal"></textarea></label>
+   <label class="block text-sm font-bold">الأدوية والمكملات الحالية<textarea name="current_medications" rows="2" maxlength="1500" class="mt-2 w-full rounded-xl border p-3 font-normal"></textarea></label>
+   <label class="block text-sm font-bold">الحساسية المعروفة<textarea name="known_allergies" rows="2" maxlength="1000" class="mt-2 w-full rounded-xl border p-3 font-normal"></textarea></label>
+   <label class="flex gap-3 rounded-xl bg-[#F2FAFA] border p-3 text-sm"><input type="checkbox" name="pregnancy_or_breastfeeding" class="w-5 h-5"> يوجد حمل أو رضاعة حالياً (إن انطبق)</label>
+   <fieldset class="rounded-2xl border border-amber-300 bg-amber-50 p-4 space-y-2"><legend class="px-2 font-black text-amber-900">علامات تستدعي تقييماً عاجلاً</legend><p class="text-xs text-amber-900">حدد أي علامة موجودة. لا تنتظر رد المتجر في هذه الحالات.</p>
+    <label class="flex gap-2 text-sm"><input type="checkbox" name="red_flags" value="صعوبة تنفس شديدة أو ألم صدر">صعوبة تنفس شديدة أو ألم صدر</label>
+    <label class="flex gap-2 text-sm"><input type="checkbox" name="red_flags" value="إغماء أو ارتباك شديد">إغماء أو ارتباك شديد</label>
+    <label class="flex gap-2 text-sm"><input type="checkbox" name="red_flags" value="ألم شديد مفاجئ">ألم شديد مفاجئ</label>
+    <label class="flex gap-2 text-sm"><input type="checkbox" name="red_flags" value="نزيف أو دم في البول أو البراز">نزيف أو دم في البول أو البراز</label>
+    <label class="flex gap-2 text-sm"><input type="checkbox" name="red_flags" value="قيء مستمر أو جفاف شديد">قيء مستمر أو جفاف شديد</label>
+    <label class="flex gap-2 text-sm"><input type="checkbox" name="red_flags" value="حمل مع ألم شديد أو نزيف">حمل مع ألم شديد أو نزيف</label>
+   </fieldset>
+   <label class="flex items-start gap-3 text-xs leading-6"><input type="checkbox" name="consent_given" required class="mt-1 w-5 h-5"><span>أوافق على استخدام بياناتي الصحية لمراجعة الاستفسار والرد عليه، وأفهم أن الخدمة لا تشخّص الأمراض ولا تغني عن الطبيب.</span></label>
+   <div id="medicalQuestionnaireCandidates" class="hidden rounded-xl border border-[#12B8C7] bg-[#F2FAFA] p-4"></div>
+   <div id="medicalQuestionnaireMessage" class="hidden rounded-xl p-4 text-sm font-bold" role="status"></div>
+   <button id="medicalQuestionnaireSubmit" type="submit" class="w-full rounded-xl py-3 bg-gradient-to-l from-[#073B78] to-[#10B6C6] text-white font-black">إرسال للمراجعة الصيدلانية</button>
+   <p class="text-[11px] leading-5 text-[#607985]">لن يصدر النظام تشخيصاً أو توصية علاجية آلية. أي توجيه متعلق بمنتج يخضع لمراجعة مختص.</p>
+  </form>
+ </div>
+</section>
+<footer id="footerSection" class="bg-[#062B52] text-white border-t-4 border-[#12B8C7] pt-10 pb-24 md:pb-10 px-4">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-right">
       <div class="space-y-3">
         <div class="flex items-center justify-center md:justify-start gap-3">
@@ -596,7 +634,7 @@
     <div class="max-w-7xl mx-auto mt-8 pt-5 border-t border-white/15 flex items-center justify-between text-xs text-white/70">
       <span>جميع الحقوق محفوظة © أعشابي - AASHABI</span>
       <div class="flex items-center gap-2">
-        <a href="guide.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-white/10 border border-[#12B8C7]/50 text-[#BDECEB] font-bold">📘 دليل الاستخدام والدعم</a>
+        
         <button type="button" onclick="openAdminGate()" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-white/70 hover:text-[#BDECEB]" title="الإعدادات" aria-label="الإعدادات">
         ⚙️
         </button>
@@ -615,7 +653,7 @@
   <!-- =========================================================
        12. MOBILE FIXED BOTTOM NAVIGATION BAR
        ========================================================= -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#062B52] border-t-2 border-[#12B8C7] grid grid-cols-4 text-white text-[11px] font-bold">
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#062B52] border-t-2 border-[#12B8C7] grid grid-cols-5 text-white text-[11px] font-bold">
     <a href="#topBannerSection" onclick="filterByCategory('الكل')" class="py-2.5 flex flex-col items-center justify-center gap-0.5 hover:text-[#BDECEB]">
       <span class="text-base">🏠</span>
       <span>الرئيسية</span>
@@ -797,7 +835,7 @@
           <h2 class="font-black text-base sm:text-lg text-[#BDECEB]">لوحة تحكم أعشابي الشاملة</h2>
           <p class="text-[11px] text-white/80">إدارة المتجر، الذكاء الاصطناعي، الطلبات، والعملاء</p>
         </div>
-        <a href="guide.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-white/15 border border-[#12B8C7] text-[#ffe7b0] text-xs font-extrabold">📘 دليل الاستخدام والدعم</a>
+        <button type="button" onclick="switchAdminTab('guide')" class="px-3 py-2 rounded-xl bg-white/15 border border-[#12B8C7] text-[#ffe7b0] text-xs font-extrabold">📘 دليل الاستخدام</button>
       </div>
       <div class="flex items-center gap-2.5">
         <span class="px-3 py-1.5 rounded-full bg-white/15 border border-[#12B8C7]/60 text-xs font-extrabold text-[#BDECEB]">
@@ -822,11 +860,28 @@
         <button type="button" onclick="switchAdminTab('customers')" data-tab="customers" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">👥 قاعدة بيانات العملاء والمواقع</button>
         <button type="button" onclick="switchAdminTab('settings')" data-tab="settings" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">⚙️ الهوية، الدفع، والأمان</button>
         <button type="button" onclick="switchAdminTab('support')" data-tab="support" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">🆘 الدعم الفني</button>
+        <button type="button" onclick="switchAdminTab('consultations')" data-tab="consultations" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">🩺 الاستشارات الطبية</button>
+        <button type="button" onclick="switchAdminTab('guide')" data-tab="guide" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">📘 دليل المستخدم</button>
       </div>
     </div>
 
     <!-- Admin Content Body -->
     <div class="flex-none p-4 sm:p-6 max-w-6xl w-full mx-auto space-y-6">
+
+
+      <div id="adminTab-guide" class="admin-tab-panel hidden space-y-5"><div class="hala-card p-5 sm:p-7 space-y-4">
+       <h3 class="text-xl font-black text-[#073B78]">📘 دليل إدارة متجر أعشابي</h3><p class="text-sm text-[#607985]">هذا الدليل متاح داخل لوحة الإدارة فقط ولا يظهر لزوار المتجر.</p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm leading-7">
+        <div class="rounded-xl bg-[#F2FAFA] p-4"><b>إدارة المنتجات</b><p>راجع الاسم والوصف والمكونات والصورة وحالة النشر. لا تضف جرعات أو تحذيرات أو ادعاءات صحية دون اعتمادها من ملف المنتج.</p></div>
+        <div class="rounded-xl bg-[#F2FAFA] p-4"><b>إدارة الطلبات</b><p>تابع الطلبات والدفع والتوصيل، ولا تعتمد إيصالاً أو تغيّر حالة الطلب قبل التحقق.</p></div>
+        <div class="rounded-xl bg-[#F2FAFA] p-4"><b>الاستشارات الطبية</b><p>افتح تبويب الاستشارات وسجّل الدخول بحساب Supabase المصرح له بدور store_admin. الحالات العاجلة لا تُعرض لها منتجات.</p></div>
+        <div class="rounded-xl bg-[#F2FAFA] p-4"><b>الخصوصية والأمان</b><p>تعامل مع البيانات الصحية بسرية ولا تنسخها إلى قنوات غير معتمدة. لا تطلب كلمات مرور العملاء أو رموز التحقق.</p></div>
+       </div></div></div>
+      <div id="adminTab-consultations" class="admin-tab-panel hidden space-y-5"><div class="hala-card p-5 space-y-4">
+       <div><h3 class="text-xl font-black text-[#073B78]">🩺 الاستشارات والاستبيانات الصحية</h3><p class="text-xs text-[#607985] mt-1">عرض الاستبيانات متاح لحساب store_admin فقط.</p></div>
+       <form id="medicalAdminLoginForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3"><input id="medicalAdminEmail" type="email" required autocomplete="username" placeholder="البريد الإلكتروني الإداري" class="rounded-xl border p-3 text-sm"><input id="medicalAdminPassword" type="password" required autocomplete="current-password" placeholder="كلمة مرور Supabase" class="rounded-xl border p-3 text-sm"><button type="submit" class="rounded-xl btn-hala-primary p-3 text-sm">دخول آمن</button></form>
+       <div id="medicalAdminStatus" class="text-sm text-[#607985]" role="status">سجّل الدخول لعرض الاستبيانات.</div><div id="medicalAdminList" class="space-y-3"></div>
+      </div></div>
 
       <!-- TAB 1: ORDERS & DELIVERY RECEIPT VOUCHERS -->
       <div id="adminTab-orders" class="admin-tab-panel space-y-4">
@@ -1380,12 +1435,12 @@
             <div class="rounded-xl border border-[#D4E5EA] bg-white p-4 space-y-2">
               <div class="font-extrabold text-[#073B78]">🤖 إعداد بلاغ بمساعدة الذكاء الاصطناعي</div>
               <p class="text-xs text-[#607985]">أجب عن أسئلة بسيطة حول المشكلة، وسيتم تجهيز رسالة مرتبة تتضمن الصفحة والخطوات ورسالة الخطأ والنتيجة المتوقعة.</p>
-              <a href="guide.html#support" target="_blank" rel="noopener" class="inline-block px-4 py-2 rounded-xl btn-hala-primary text-xs font-extrabold">فتح مساعد البلاغ الذكي</a>
+              <button type="button" onclick="switchAdminTab('guide')" class="inline-block px-4 py-2 rounded-xl btn-hala-primary text-xs font-extrabold">فتح إرشادات الدعم</button>
             </div>
             <div class="rounded-xl border border-[#D4E5EA] bg-white p-4 space-y-2">
               <div class="font-extrabold text-[#073B78]">📘 دليل الاستخدام وحلول المشكلات</div>
               <p class="text-xs text-[#607985]">راجع الشرح التفصيلي لكل قسم في لوحة التحكم، وتعرّف على وظيفة الأزرار وطريقة حل الأخطاء الشائعة.</p>
-              <a href="guide.html" target="_blank" rel="noopener" class="inline-block px-4 py-2 rounded-xl btn-hala-gold text-xs font-extrabold">فتح دليل الاستخدام</a>
+              <button type="button" onclick="switchAdminTab('guide')" class="inline-block px-4 py-2 rounded-xl btn-hala-gold text-xs font-extrabold">فتح دليل الاستخدام</button>
             </div>
           </div>
           <div class="rounded-xl bg-[#fff5dc] border border-[#e9ce91] p-4 text-xs text-[#6d5426]">
@@ -1460,6 +1515,63 @@
     const HALA_VIDEO_BUCKET = 'hala-media';
     const HALA_VIDEO_MAX_BYTES = 50 * 1024 * 1024;
     const halaSupabase = null; // Supabase integration will be enabled only after schema/RLS validation. // Static GitHub Pages deployment: isolated from Hala Cake Supabase.
+
+
+    const AASHABI_SUPABASE_URL = 'https://epyponxkcoeyerepgvhh.supabase.co';
+    const AASHABI_SUPABASE_PUBLISHABLE_KEY = HALA_SUPABASE_ANON_KEY;
+    const aashabiSupabase = (window.supabase && AASHABI_SUPABASE_PUBLISHABLE_KEY) ? window.supabase.createClient(AASHABI_SUPABASE_URL, AASHABI_SUPABASE_PUBLISHABLE_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}}) : null;
+    let aashabiMedicalProducts = [];
+    async function loadAashabiMedicalProducts() {
+      if (!aashabiSupabase) return [];
+      const {data,error}=await aashabiSupabase.from('products').select('legacy_id,name,name_en,description,ingredients,category_id,categories(name)').eq('is_active',true).order('sort_order');
+      if(error) throw error; aashabiMedicalProducts=data||[]; return aashabiMedicalProducts;
+    }
+    function medicalMessage(message,isError) {
+      const box=document.getElementById('medicalQuestionnaireMessage'); if(!box)return;
+      box.textContent=message; box.className='rounded-xl p-4 text-sm font-bold '+(isError?'bg-red-50 text-red-800':'bg-emerald-50 text-emerald-800'); box.classList.remove('hidden');
+    }
+    async function updateMedicalCandidates() {
+      const area=document.getElementById('medicalHealthArea'), box=document.getElementById('medicalQuestionnaireCandidates'); if(!area||!box||!area.value)return;
+      try {
+        if(!aashabiMedicalProducts.length) await loadAashabiMedicalProducts();
+        const rows=aashabiMedicalProducts.filter(p=>p.categories&&p.categories.name===area.value).slice(0,3);
+        box.innerHTML='<b class="text-[#073B78]">منتجات من المجال المختار للمراجعة فقط</b>';
+        rows.forEach(p=>{const item=document.createElement('p');item.className='text-sm mt-2';item.textContent=p.name+' — ليس توصية علاجية؛ يتطلب اعتماد الصيدلي.';box.appendChild(item);});
+        const note=document.createElement('p');note.className='text-xs text-amber-800 mt-3';note.textContent='بيانات طريقة الاستخدام والتحذيرات غير مكتملة لبعض المنتجات؛ لذلك لا يصدر النظام اقتراحاً نهائياً.';box.appendChild(note);box.classList.remove('hidden');
+      } catch(e) { box.textContent='تعذر تحميل المنتجات حالياً؛ يمكنك إرسال الاستبيان للمراجعة.';box.classList.remove('hidden'); }
+    }
+    async function submitMedicalQuestionnaire(event) {
+      event.preventDefault(); const form=event.currentTarget,button=document.getElementById('medicalQuestionnaireSubmit');
+      if(!aashabiSupabase){medicalMessage('تعذر الاتصال الآمن بالخدمة حالياً.',true);return;}
+      const fd=new FormData(form), age=String(fd.get('age_band')||''),area=String(fd.get('health_area')||''),symptom=String(fd.get('symptoms')||'').trim(),flags=fd.getAll('red_flags').map(String);
+      if(!age||!area||!symptom||fd.get('consent_given')!=='on'){medicalMessage('يرجى استكمال الحقول الإلزامية والموافقة على إشعار الخصوصية.',true);return;}
+      button.disabled=true;button.textContent='جارٍ الإرسال...';
+      try {
+        if(!aashabiMedicalProducts.length) await loadAashabiMedicalProducts();
+        const matches=flags.length?[]:aashabiMedicalProducts.filter(p=>p.categories&&p.categories.name===area).slice(0,3);
+        const payload={customer_name:String(fd.get('customer_name')||'').trim()||null,contact_phone:String(fd.get('contact_phone')||'').trim()||null,age_band:age,sex:String(fd.get('sex')||'')||null,symptoms:[symptom],symptom_duration:String(fd.get('symptom_duration')||'')||null,severity:String(fd.get('severity')||'')||null,medical_conditions:String(fd.get('medical_conditions')||'').trim()||null,current_medications:String(fd.get('current_medications')||'').trim()||null,known_allergies:String(fd.get('known_allergies')||'').trim()||null,pregnancy_or_breastfeeding:fd.get('pregnancy_or_breastfeeding')==='on',red_flags:flags,triage_level:flags.length?'urgent_referral':'pharmacist_review',matched_product_legacy_ids:matches.map(p=>p.legacy_id).filter(Boolean),match_notes:flags.length?'تم رصد علامة خطر؛ لم يتم اقتراح منتجات.':'مطابقة حسب المجال المختار فقط وليست توصية علاجية؛ تتطلب مراجعة صيدلانية بسبب عدم اكتمال بعض بيانات الاستخدام والتحذيرات.',consultation_status:flags.length?'referred':'new',consent_given:true,privacy_notice_version:'v1'};
+        const {error}=await aashabiSupabase.from('medical_consultations').insert(payload);if(error)throw error;
+        medicalMessage(flags.length?'تم تسجيل علامة خطر. يرجى التوجه الآن إلى أقرب خدمة طوارئ/رعاية عاجلة ولا تنتظر رد المتجر.':'تم إرسال الاستبيان بنجاح. ستتم مراجعته من مختص قبل أي توجيه متعلق بالمنتجات.',false);
+        form.reset();document.getElementById('medicalQuestionnaireCandidates').classList.add('hidden');
+      } catch(e) {console.error(e);medicalMessage('تعذر إرسال الاستبيان: '+(e.message||'خطأ غير معروف'),true);}
+      finally {button.disabled=false;button.textContent='إرسال للمراجعة الصيدلانية';}
+    }
+    function medEscape(v){return String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+    async function loadAdminMedicalConsultations() {
+      const status=document.getElementById('medicalAdminStatus'),list=document.getElementById('medicalAdminList');if(!aashabiSupabase){status.textContent='تعذر الاتصال بقاعدة البيانات.';return;}
+      const {data:sd}=await aashabiSupabase.auth.getSession();if(!sd.session){status.textContent='يلزم تسجيل الدخول بحساب إداري معتمد في Supabase.';list.innerHTML='';return;}
+      const {data:profile,error:pe}=await aashabiSupabase.from('admin_profiles').select('role').eq('user_id',sd.session.user.id).maybeSingle();
+      if(pe||!profile||profile.role!=='store_admin'){status.textContent='الحساب غير مخوّل. يلزم تعيين دور store_admin.';list.innerHTML='';return;}
+      status.textContent='تم التحقق من الصلاحية؛ جارٍ تحميل الاستبيانات...';
+      const {data,error}=await aashabiSupabase.from('medical_consultations').select('*').order('created_at',{ascending:false}).limit(50);if(error){status.textContent='تعذر التحميل: '+error.message;return;}
+      status.textContent='عدد الاستبيانات: '+(data||[]).length;
+      list.innerHTML=(data||[]).map(r=>'<article class="rounded-xl border p-4 '+((r.red_flags||[]).length?'border-red-300 bg-red-50':'border-[#D4E5EA] bg-white')+'"><b>'+medEscape(r.customer_name||'بدون اسم')+'</b><span class="text-xs mr-3">'+((r.red_flags||[]).length?'إحالة عاجلة':'مراجعة صيدلانية')+'</span><p class="text-xs mt-2">'+medEscape(new Date(r.created_at).toLocaleString('ar-EG'))+' • '+medEscape(r.age_band)+' • '+medEscape(r.contact_phone||'لا يوجد هاتف')+'</p><p class="text-sm mt-2">'+medEscape((r.symptoms||[]).join('، '))+'</p><p class="text-xs mt-2">الأمراض: '+medEscape(r.medical_conditions||'غير مذكور')+' | الأدوية: '+medEscape(r.current_medications||'غير مذكور')+' | الحساسية: '+medEscape(r.known_allergies||'غير مذكور')+'</p><p class="text-xs mt-2">علامات الخطر: '+medEscape((r.red_flags||[]).join('، ')||'لا توجد')+'</p></article>').join('')||'<p class="text-sm">لا توجد استبيانات.</p>';
+    }
+    async function signInMedicalAdmin(event) {
+      event.preventDefault();const status=document.getElementById('medicalAdminStatus');if(!aashabiSupabase){status.textContent='تعذر الاتصال بقاعدة البيانات.';return;}
+      status.textContent='جارٍ التحقق من الدخول...';const email=document.getElementById('medicalAdminEmail').value.trim(),password=document.getElementById('medicalAdminPassword').value;
+      const {error}=await aashabiSupabase.auth.signInWithPassword({email,password});if(error){status.textContent='تعذر تسجيل الدخول: '+error.message;return;}await loadAdminMedicalConsultations();
+    }
 
     // Robustly consume Supabase recovery links (implicit hash tokens and PKCE query codes).
     function showSupabaseRecoveryForm() {
@@ -2829,6 +2941,9 @@
     }, 15000);
 
     window.addEventListener('DOMContentLoaded', async () => {
+      const mf=document.getElementById('medicalQuestionnaireForm');if(mf)mf.addEventListener('submit',submitMedicalQuestionnaire);
+      const ma=document.getElementById('medicalHealthArea');if(ma)ma.addEventListener('change',updateMedicalCandidates);
+      const ml=document.getElementById('medicalAdminLoginForm');if(ml)ml.addEventListener('submit',signInMedicalAdmin);
       try {
         // Show the saved/default Hala branding immediately while cloud data loads.
         applyBranding();
@@ -3840,6 +3955,7 @@
           btn.className = 'admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]';
         }
       });
+      if(tabName==='consultations') loadAdminMedicalConsultations().catch(e=>{const el=document.getElementById('medicalAdminStatus');if(el)el.textContent='تعذر التحميل: '+e.message;});
     }
 
     function refreshAllAdminViews() {
