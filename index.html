@@ -3035,8 +3035,10 @@
       const ma=document.getElementById('medicalHealthArea');if(ma)ma.addEventListener('change',updateMedicalCandidates);
       const ml=document.getElementById('medicalAdminLoginForm');if(ml)ml.addEventListener('submit',signInMedicalAdmin);
       try {
-        // Show the saved/default Hala branding immediately while cloud data loads.
+        await loadStorefrontIdentitySettings();
+        // Show the saved/default AASHABI branding immediately while catalog data loads.
         applyBranding();
+        applyStorefrontIdentitySettings();
         setHalaLoadingProgress(12,'جارٍ تحميل بيانات المتجر...');
         await loadCloudStoreState();
         await loadAashabiStoreCatalog();
@@ -4034,6 +4036,86 @@
       overlay.classList.remove('flex');
     }
 
+    const AASHABI_IDENTITY_DEFAULTS = {
+      siteName: 'أعشابي | AASHABI - صحة من الطبيعة',
+      description: 'أعشابي AASHABI — منتجات عشبية ومكملات غذائية من تهامة للصناعات الدوائية والمستلزمات الطبية.',
+      heroTitle: 'أعشابي',
+      heroSubtitle: 'صحة من الطبيعة | منتجات عشبية ومكملات غذائية من تهامة للصناعات الدوائية والمستلزمات الطبية',
+      loadingText: 'جارٍ تحميل متجر أعشابي', loadingSubtext: 'صحة من الطبيعة',
+      colors: { primary:'#073B78', secondary:'#10B6C6', button:'#006EFD', accent:'#12B8C7', background:'#F8FCFF', surface:'#FFFFFF', text:'#17364A', muted:'#607985', warning:'#F59E0B', danger:'#DC2626' },
+      questionnaire: {
+       formTitle:'استبيان التوجيه الصحي الذكي', formSubtitle:'أجب عن الأسئلة لمساعدتنا على فهم احتياجك وتوجيه استفسارك إلى المراجعة الصيدلانية المناسبة.',
+       labels:{customer_name:'الاسم (اختياري)',contact_phone:'رقم الهاتف (اختياري)',age_band:'الفئة العمرية *',sex:'الجنس',health_area:'المجال الصحي للاستفسار *',symptoms:'الأعراض أو سبب الاستفسار *',symptom_duration:'مدة الأعراض',severity:'شدة الأعراض',medical_conditions:'الأمراض المزمنة أو الحالات الصحية',current_medications:'الأدوية والمكملات الحالية',known_allergies:'الحساسية المعروفة',pregnancy_or_breastfeeding:'يوجد حمل أو رضاعة حالياً (إن انطبق)'},
+       ageBands:[{value:'under_6',label:'أقل من 6 سنوات'},{value:'6_12',label:'6–12 سنة'},{value:'13_17',label:'13–17 سنة'},{value:'18_64',label:'18–64 سنة'},{value:'65_plus',label:'65 سنة فأكثر'}],
+       genders:[{value:'',label:'لا أرغب في التحديد'},{value:'male',label:'ذكر'},{value:'female',label:'أنثى'}],
+       healthAreas:['الجهاز الهضمي','المسالك البولية','الجهاز التنفسي','القلب والضغط','صحة المرأة','صحة الرجل','النوم والاسترخاء','العناية العامة'],
+       durations:['أقل من 24 ساعة','1–3 أيام','4–7 أيام','أكثر من أسبوع','متكررة أو مزمنة'], severities:['خفيفة','متوسطة','شديدة'],
+       redFlags:['صعوبة تنفس شديدة أو ألم صدر','إغماء أو ارتباك شديد','ألم شديد مفاجئ','نزيف أو دم في البول أو البراز','قيء مستمر أو جفاف شديد','حمل مع ألم شديد أو نزيف'],
+       redFlagsTitle:'علامات تستدعي تقييماً عاجلاً', redFlagsNote:'حدد أي علامة موجودة. لا تنتظر رد المتجر في هذه الحالات.',
+       consentText:'أوافق على استخدام بياناتي الصحية لمراجعة الاستفسار والرد عليه، وأفهم أن الخدمة لا تشخّص الأمراض ولا تغني عن الطبيب.',
+       submitLabel:'إرسال الاستبيان للمراجعة الصيدلانية', legalNotice:'لا يقدم هذا النظام تشخيصاً أو توصية علاجية آلية. تخضع المعلومات وأي توجيه متعلق بالمنتجات للمراجعة الصيدلانية المختصة، ولا تغني الخدمة عن الرعاية الطبية.',
+       placeholders:{symptoms:'صف الأعراض ومدى تأثيرها عليك...',medical_conditions:'مثل السكري أو الضغط أو أمراض الكلى والكبد...',current_medications:'اذكر الأسماء والجرعات إن أمكن...',known_allergies:'أدوية أو نباتات أو مكونات معروفة...'}
+      }, textOverrides:{}
+    };
+    let aashabiIdentitySettings = JSON.parse(JSON.stringify(AASHABI_IDENTITY_DEFAULTS));
+    function mergeAashabiIdentity(base, incoming) {
+      const out = { ...base, ...(incoming || {}) };
+      out.colors = { ...base.colors, ...(incoming?.colors || {}) };
+      out.questionnaire = { ...base.questionnaire, ...(incoming?.questionnaire || {}) };
+      out.questionnaire.labels = { ...base.questionnaire.labels, ...(incoming?.questionnaire?.labels || {}) };
+      out.questionnaire.placeholders = { ...base.questionnaire.placeholders, ...(incoming?.questionnaire?.placeholders || {}) };
+      out.textOverrides = { ...(base.textOverrides || {}), ...(incoming?.textOverrides || {}) };
+      return out;
+    }
+    async function loadStorefrontIdentitySettings() {
+      if (!aashabiSupabase) return;
+      const { data, error } = await aashabiSupabase.from('storefront_settings').select('settings').eq('id','main').maybeSingle();
+      if (error) { console.warn('Identity settings load:', error.message); return; }
+      if (data?.settings) aashabiIdentitySettings = mergeAashabiIdentity(AASHABI_IDENTITY_DEFAULTS, data.settings);
+      applyStorefrontIdentitySettings();
+    }
+    function applyStorefrontIdentitySettings() {
+      const cfg = aashabiIdentitySettings, q = cfg.questionnaire, c = cfg.colors;
+      const root = document.documentElement;
+      root.style.setProperty('--hala-burgundy', c.primary); root.style.setProperty('--hala-gold', c.accent); root.style.setProperty('--hala-cream', c.background); root.style.setProperty('--hala-text', c.text); root.style.setProperty('--hala-muted', c.muted);
+      root.style.setProperty('--aashabi-primary', c.primary); root.style.setProperty('--aashabi-secondary', c.secondary); root.style.setProperty('--aashabi-button', c.button); root.style.setProperty('--aashabi-surface', c.surface); root.style.setProperty('--aashabi-warning', c.warning); root.style.setProperty('--aashabi-danger', c.danger);
+      let style = document.getElementById('aashabiIdentityDynamicStyles'); if (!style) { style = document.createElement('style'); style.id = 'aashabiIdentityDynamicStyles'; document.head.appendChild(style); }
+      style.textContent = '.hala-header{background:linear-gradient(120deg,'+c.primary+','+c.secondary+')!important}.btn-hala-primary{background:linear-gradient(120deg,'+c.button+','+c.secondary+')!important}.hala-card{background:'+c.surface+'!important} body{background:'+c.background+'!important;color:'+c.text+'!important} #medicalQuestionnaire .bg-gradient-to-l{background:linear-gradient(110deg,'+c.primary+','+c.secondary+')!important} #medicalQuestionnaireSubmit{background:linear-gradient(110deg,'+c.primary+','+c.secondary+')!important}';
+      document.title = cfg.siteName || AASHABI_IDENTITY_DEFAULTS.siteName;
+      const meta = document.querySelector('meta[name="description"]'); if (meta) meta.content = cfg.description || '';
+      const name = document.getElementById('headerStoreName'); if (name) name.textContent = cfg.storeLabel || 'أعشابي';
+      const hero = document.getElementById('heroTitleText'); if (hero) hero.textContent = cfg.heroTitle;
+      const sub = document.getElementById('heroSubtitleText'); if (sub) sub.textContent = cfg.heroSubtitle;
+      const loading = document.querySelector('#halaLoadingScreen .loading-card h1, #halaLoadingScreen .loading-card h2'); if (loading && cfg.loadingText) loading.textContent = cfg.loadingText;
+      const loadingSub = document.querySelector('#halaLoadingScreen .loading-card p'); if (loadingSub && cfg.loadingSubtext) loadingSub.textContent = cfg.loadingSubtext;
+      const put = (id, value) => { const el=document.getElementById(id); if(el && typeof value==='string') el.textContent=value; };
+      put('medicalFormTitle',q.formTitle); put('medicalFormSubtitle',q.formSubtitle); put('medicalRedFlagsTitle',q.redFlagsTitle); put('medicalRedFlagsNote',q.redFlagsNote); put('medicalConsentText',q.consentText); put('medicalQuestionnaireSubmit',q.submitLabel); put('medicalLegalNotice',q.legalNotice);
+      document.querySelectorAll('[data-q-label]').forEach(el=>{const v=q.labels?.[el.dataset.qLabel];if(typeof v==='string')el.textContent=v;});
+      Object.entries(q.placeholders || {}).forEach(([name,value])=>{const el=document.querySelector('#medicalQuestionnaireForm [name="'+name+'"]');if(el && 'placeholder' in el)el.placeholder=value;});
+      const optionDefs = {ageBands:q.ageBands,genders:q.genders,healthAreas:q.healthAreas,durations:q.durations,severities:q.severities};
+      document.querySelectorAll('#medicalQuestionnaireForm select[data-q-options]').forEach(select=>{const key=select.dataset.qOptions, rows=optionDefs[key];if(!Array.isArray(rows))return;const previous=select.value;select.innerHTML='';const first=document.createElement('option');first.value='';first.textContent=key==='ageBands'?'اختر الفئة':key==='healthAreas'?'اختر المجال':'اختر';select.appendChild(first);rows.forEach(row=>{const opt=document.createElement('option');if(typeof row==='string'){opt.value=row;opt.textContent=row;}else{opt.value=String(row.value ?? row.label);opt.textContent=String(row.label ?? row.value);}select.appendChild(opt);});if([...select.options].some(o=>o.value===previous))select.value=previous;});
+      const flags=document.getElementById('medicalRedFlagsOptions'); if(flags && Array.isArray(q.redFlags)){flags.innerHTML='';q.redFlags.forEach(label=>{const wrap=document.createElement('label');wrap.className='flex gap-2 text-sm';const input=document.createElement('input');input.type='checkbox';input.name='red_flags';input.value=label;const text=document.createTextNode(label);wrap.append(input,text);flags.appendChild(wrap);});}
+      Object.entries(cfg.textOverrides || {}).forEach(([selector,value])=>{try{document.querySelectorAll(selector).forEach(el=>{el.textContent=String(value);});}catch(e){console.warn('Invalid text override selector',selector);}});
+    }
+    function loadStorefrontIdentityEditor() {
+      const cfg=aashabiIdentitySettings, c=cfg.colors, q=cfg.questionnaire;
+      const fields={identitySiteName:cfg.siteName,identityDescription:cfg.description,identityHeroTitle:cfg.heroTitle,identityHeroSubtitle:cfg.heroSubtitle,identityLoadingText:cfg.loadingText,identityLoadingSubtext:cfg.loadingSubtext,identityColorPrimary:c.primary,identityColorSecondary:c.secondary,identityColorButton:c.button,identityColorAccent:c.accent,identityColorBackground:c.background,identityColorSurface:c.surface,identityColorText:c.text,identityColorMuted:c.muted,identityColorWarning:c.warning,identityColorDanger:c.danger,identityContentJson:JSON.stringify({...q,textOverrides:cfg.textOverrides||{}},null,2)};
+      Object.entries(fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value ?? '';});
+      const status=document.getElementById('storefrontSettingsStatus');if(status)status.textContent='الإعدادات الحالية محمّلة. بعد الحفظ تُطبّق على جميع الزوار.';
+    }
+    async function saveStorefrontIdentitySettings() {
+      const status=document.getElementById('storefrontSettingsStatus');
+      try {
+       if(!aashabiSupabase) throw new Error('اتصال قاعدة أعشابي غير متاح.');
+       const {data:userData,error:userError}=await aashabiSupabase.auth.getUser();if(userError||!userData?.user)throw new Error('سجّل الدخول بحساب مدير المتجر أولاً من تبويب الاستشارات.');
+       const {data:profile,error:profileError}=await aashabiSupabase.from('admin_profiles').select('role').eq('user_id',userData.user.id).maybeSingle();if(profileError||profile?.role!=='store_admin')throw new Error('هذا الحساب غير مفعّل بصلاحية store_admin.');
+       const q=JSON.parse(document.getElementById('identityContentJson').value);
+       const settings={siteName:document.getElementById('identitySiteName').value.trim(),description:document.getElementById('identityDescription').value.trim(),heroTitle:document.getElementById('identityHeroTitle').value,heroSubtitle:document.getElementById('identityHeroSubtitle').value,loadingText:document.getElementById('identityLoadingText').value,loadingSubtext:document.getElementById('identityLoadingSubtext').value,colors:{primary:document.getElementById('identityColorPrimary').value,secondary:document.getElementById('identityColorSecondary').value,button:document.getElementById('identityColorButton').value,accent:document.getElementById('identityColorAccent').value,background:document.getElementById('identityColorBackground').value,surface:document.getElementById('identityColorSurface').value,text:document.getElementById('identityColorText').value,muted:document.getElementById('identityColorMuted').value,warning:document.getElementById('identityColorWarning').value,danger:document.getElementById('identityColorDanger').value},questionnaire:q,textOverrides:q.textOverrides||{}};
+       delete settings.questionnaire.textOverrides;
+       const {error}=await aashabiSupabase.from('storefront_settings').upsert({id:'main',settings,updated_by:userData.user.id},{onConflict:'id'});if(error)throw error;
+       aashabiIdentitySettings=mergeAashabiIdentity(AASHABI_IDENTITY_DEFAULTS,settings);applyStorefrontIdentitySettings();if(status)status.textContent='تم حفظ الإعدادات وتطبيقها بنجاح على المتجر.';
+      } catch(error) {if(status)status.textContent='تعذر الحفظ: '+(error.message||'تحقق من البيانات والصلاحيات.');}
+    }
     function switchAdminTab(tabName) {
       document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
       const targetPanel = document.getElementById('adminTab-' + tabName);
@@ -4046,6 +4128,7 @@
           btn.className = 'admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]';
         }
       });
+      if(tabName==='identity') loadStorefrontIdentityEditor();
       if(tabName==='consultations') loadAdminMedicalConsultations().catch(e=>{const el=document.getElementById('medicalAdminStatus');if(el)el.textContent='تعذر التحميل: '+e.message;});
     }
 
