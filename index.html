@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="أعشابي AASHABI" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="assets/aashabi-logo.png?v=6" type="image/png" sizes="192x192" />
-  <link rel="apple-touch-icon" href="assets/aashabi-logo.png?v=6" />
-  <meta name="msapplication-TileImage" content="assets/aashabi-logo.png?v=6" />
+  <link rel="icon" href="image_001.png?v=6" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="image_001.png?v=6" />
+  <meta name="msapplication-TileImage" content="image_001.png?v=6" />
   <title>أعشابي | AASHABI - صحة من الطبيعة</title>
   <meta name="description" content="أعشابي AASHABI — منتجات عشبية ومكملات غذائية من تهامة للصناعات الدوائية والمستلزمات الطبية." />
   <meta property="og:type" content="website" />
@@ -19,8 +19,8 @@
   <meta property="og:site_name" content="AASHABI" />
   <meta property="og:title" content="أعشابي | AASHABI - صحة من الطبيعة" />
   <meta property="og:description" content="أعشابي – صحة من الطبيعة. منتجات عشبية ومكملات غذائية من تهامة." />
-  <meta property="og:image" content="assets/file_00000000e8d081f4a209b46d2205d1ab.png" />
-  <meta property="og:image:secure_url" content="assets/file_00000000e8d081f4a209b46d2205d1ab.png" />
+  <meta property="og:image" content="image_002.webp" />
+  <meta property="og:image:secure_url" content="image_002.webp" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1672" />
   <meta property="og:image:height" content="941" />
@@ -28,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="أعشابي | AASHABI - صحة من الطبيعة" />
   <meta name="twitter:description" content="أعشابي – صحة من الطبيعة." />
-  <meta name="twitter:image" content="assets/file_00000000e8d081f4a209b46d2205d1ab.png" />
+  <meta name="twitter:image" content="image_002.webp" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -169,7 +169,7 @@
 <body class="pb-20 md:pb-0">
   <div id="halaLoadingScreen" role="status" aria-live="polite" aria-label="جارٍ تحميل متجر أعشابي">
     <div class="loading-card">
-      <img id="loadingSplashImg" class="loading-splash" src="assets/aashabi-logo.png" alt="صورة شاشة بداية أعشابي" fetchpriority="high" onerror="this.style.display='none'" onload="this.style.display='block'" />
+      <img id="loadingSplashImg" class="loading-splash" src="image_001.png" alt="صورة شاشة بداية أعشابي" fetchpriority="high" onerror="this.style.display='none'" onload="this.style.display='block'" />
       <div class="loading-subtitle">لحظات حلوة تبدأ من هنا</div>
       <div class="loading-progress" role="progressbar" aria-label="نسبة تحميل المتجر" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div class="loading-progress-track"><div id="halaLoadingProgressFill" class="loading-progress-fill"></div></div>
@@ -362,7 +362,7 @@
 
   <section id="aashabiIdentityBanner" class="w-full bg-white py-3 px-3">
     <div class="max-w-7xl mx-auto overflow-hidden rounded-2xl border border-[#D4E5EA] shadow-sm">
-      <img src="assets/banners/1000680333.png" alt="أعشابي – صحة من الطبيعة" class="w-full h-auto block" loading="lazy" />
+      <img src="image_007.webp" alt="أعشابي – صحة من الطبيعة" class="w-full h-auto block" loading="lazy" />
     </div>
   </section>
 
@@ -1346,7 +1346,7 @@
               <label class="block font-extrabold text-[#8b6425]">✨ صورة شاشة البداية (التابلت والهاتف)</label>
               <p class="text-[11px] text-[#607985]">اختر الصورة التي تريد ظهورها أول ما يفتح المتجر. ستُرفع إلى Supabase وتُحفظ تلقائياً، ويمكنك تغييرها في أي وقت.</p>
               <div class="flex flex-col sm:flex-row items-center gap-3">
-                <img id="loadingSplashAdminPreview" src="assets/aashabi-logo.png" alt="شعار أعشابي" class="w-full sm:w-56 aspect-video object-contain rounded-xl border border-[#D4E5EA] bg-white" />
+                <img id="loadingSplashAdminPreview" src="image_001.png" alt="شعار أعشابي" class="w-full sm:w-56 aspect-video object-contain rounded-xl border border-[#D4E5EA] bg-white" />
                 <div class="flex-1 w-full space-y-2">
                   <input type="file" accept="image/*" onchange="uploadBrandAsset(event, 'loadingSplash')" class="w-full text-xs" />
                   <button type="button" onclick="resetLoadingSplashImage()" class="px-4 py-2 rounded-xl border border-[#12B8C7] text-[#073B78] text-xs font-bold">استعادة صورة البداية الافتراضية</button>
@@ -1691,9 +1691,9 @@
     }
 
     const DEFAULT_IMAGES = {
-      logo: 'assets/aashabi-logo.png',
-      topBanner: 'assets/banners/1000680332.png',
-      chefPortrait: 'assets/banners/1000680301.png'
+      logo: 'image_001.png',
+      topBanner: 'image_006.webp',
+      chefPortrait: 'image_004.webp'
     };
 
     function generateCakeSvg(primaryHex, dripHex, accentHex, titleText) {
@@ -1729,10 +1729,10 @@
         storeName: 'أعشابي',
         heroTitle: 'أعشابي',
         heroSubtitle: 'صحة من الطبيعة | منتجات عشبية ومكملات غذائية من تهامة للصناعات الدوائية والمستلزمات الطبية',
-        topBannerImg: 'assets/banners/1000680332.png',
-        footerBannerImg: 'assets/banners/1000680331.png',
-        chefPortraitImg: 'assets/banners/1000680301.png',
-        logoImg: 'assets/aashabi-logo.png',
+        topBannerImg: 'image_006.webp',
+        footerBannerImg: 'image_002.webp',
+        chefPortraitImg: 'image_004.webp',
+        logoImg: 'image_001.png',
         primaryColor: '#073B78',
         goldColor: '#12B8C7',
         creamColor: '#F8FCFF'
@@ -1762,49 +1762,49 @@
                 "id": "cat-1",
                 "name": "الجهاز الهضمي",
                 "icon": "🌿",
-                "img": "assets/products/1000679983.png"
+                "img": "image_008.webp"
         },
         {
                 "id": "cat-2",
                 "name": "المسالك البولية",
                 "icon": "💧",
-                "img": "assets/products/1000679984.png"
+                "img": "image_009.webp"
         },
         {
                 "id": "cat-3",
                 "name": "الجهاز التنفسي",
                 "icon": "🍃",
-                "img": "assets/products/1000680241.png"
+                "img": "image_010.webp"
         },
         {
                 "id": "cat-4",
                 "name": "القلب والضغط",
                 "icon": "💙",
-                "img": "assets/products/1000679992.png"
+                "img": "image_011.webp"
         },
         {
                 "id": "cat-5",
                 "name": "صحة المرأة",
                 "icon": "🌸",
-                "img": "assets/products/1000680005.png"
+                "img": "image_012.webp"
         },
         {
                 "id": "cat-6",
                 "name": "النوم والاسترخاء",
                 "icon": "🌙",
-                "img": "assets/products/1000680006.png"
+                "img": "image_013.webp"
         },
         {
                 "id": "cat-7",
                 "name": "صحة الرجل",
                 "icon": "🌱",
-                "img": "assets/products/1000679993.png"
+                "img": "image_014.webp"
         },
         {
                 "id": "cat-8",
                 "name": "العناية العامة",
                 "icon": "🌿",
-                "img": "assets/products/1000680243.png"
+                "img": "image_015.webp"
         }
 ],
       products: [
@@ -1815,7 +1815,7 @@
                 "price": null,
                 "category": "الجهاز الهضمي",
                 "desc": "مزيج عشبي لدعم راحة المعدة والهضم لدى البالغين.",
-                "image": "assets/products/1000679983.png",
+                "image": "image_008.webp",
                 "featured": false,
                 "ingredients": [
                         "مستكة (Mastic Gum)",
@@ -1840,7 +1840,7 @@
                 "price": null,
                 "category": "المسالك البولية",
                 "desc": "مزيج نباتي لدعم راحة المسالك البولية.",
-                "image": "assets/products/1000679984.png",
+                "image": "image_009.webp",
                 "featured": false,
                 "ingredients": [
                         "ذرة (Corn Silk)",
@@ -1865,7 +1865,7 @@
                 "price": null,
                 "category": "الجهاز التنفسي",
                 "desc": "مزيج نباتي لدعم راحة الحلق والسعال الجاف للأطفال بعمر 6 سنوات فأكثر بعد موافقة طبيب الأطفال.",
-                "image": "assets/products/1000680241.png",
+                "image": "image_010.webp",
                 "featured": false,
                 "ingredients": [
                         "خطمية (Marshmallow Root)",
@@ -1890,7 +1890,7 @@
                 "price": null,
                 "category": "الجهاز التنفسي",
                 "desc": "مزيج نباتي لدعم راحة الجهاز التنفسي والتعامل مع البلغم للأطفال بعمر 6 سنوات فأكثر بعد موافقة طبيب الأطفال.",
-                "image": "assets/products/1000680241.png",
+                "image": "image_010.webp",
                 "featured": false,
                 "ingredients": [
                         "زعتر (Thyme)",
@@ -1915,7 +1915,7 @@
                 "price": null,
                 "category": "الجهاز التنفسي",
                 "desc": "مزيج نباتي لدعم الراحة أثناء الزكام والإنفلونزا.",
-                "image": "assets/products/1000679988.png",
+                "image": "image_016.webp",
                 "featured": false,
                 "ingredients": [
                         "زنجبيل (Ginger)",
@@ -1940,7 +1940,7 @@
                 "price": null,
                 "category": "الجهاز التنفسي",
                 "desc": "مزيج نباتي لدعم راحة الجهاز التنفسي خلال الحساسية الموسمية.",
-                "image": "assets/products/1000679987.png",
+                "image": "image_017.webp",
                 "featured": false,
                 "ingredients": [
                         "بابونج (Chamomile)",
@@ -1965,7 +1965,7 @@
                 "price": null,
                 "category": "الجهاز التنفسي",
                 "desc": "مزيج نباتي لدعم راحة الجهاز التنفسي والمناعة.",
-                "image": "assets/products/1000679989.png",
+                "image": "image_018.webp",
                 "featured": false,
                 "ingredients": [
                         "زعتر (Thyme)",
@@ -1990,7 +1990,7 @@
                 "price": null,
                 "category": "القلب والضغط",
                 "desc": "مزيج نباتي لدعم النشاط والترطيب ونمط الحياة المتوازن.",
-                "image": "assets/products/1000679992.png",
+                "image": "image_011.webp",
                 "featured": false,
                 "ingredients": [
                         "زنجبيل (Ginger)",
@@ -2015,7 +2015,7 @@
                 "price": null,
                 "category": "صحة المرأة",
                 "desc": "مزيج نباتي لدعم الراحة أثناء الدورة الشهرية.",
-                "image": "assets/products/1000680005.png",
+                "image": "image_012.webp",
                 "featured": false,
                 "ingredients": [
                         "زنجبيل (Ginger)",
@@ -2040,7 +2040,7 @@
                 "price": null,
                 "category": "الجهاز التنفسي",
                 "desc": "مزيج نباتي لدعم نمط حياة صحي للقلب والتنفس.",
-                "image": "assets/products/1000679991.png",
+                "image": "image_019.webp",
                 "featured": false,
                 "ingredients": [
                         "زعرور (Hawthorn)",
@@ -2065,7 +2065,7 @@
                 "price": null,
                 "category": "النوم والاسترخاء",
                 "desc": "مزيج نباتي لدعم الهدوء والاسترخاء لدى البالغين.",
-                "image": "assets/products/1000680006.png",
+                "image": "image_013.webp",
                 "featured": false,
                 "ingredients": [
                         "مليسة (Lemon Balm)",
@@ -2090,7 +2090,7 @@
                 "price": null,
                 "category": "صحة الرجل",
                 "desc": "مزيج نباتي لدعم صحة البروستاتا وراحة التبول.",
-                "image": "assets/products/1000679993.png",
+                "image": "image_014.webp",
                 "featured": false,
                 "ingredients": [
                         "نخيل الساو بالميتو (Saw Palmetto)",
@@ -2115,7 +2115,7 @@
                 "price": null,
                 "category": "الجهاز التنفسي",
                 "desc": "مزيج نباتي لتهدئة الحلق ودعم راحة السعال الجاف.",
-                "image": "assets/products/1000680242.png",
+                "image": "image_020.webp",
                 "featured": false,
                 "ingredients": [
                         "خطمية (Marshmallow Root)",
@@ -2140,7 +2140,7 @@
                 "price": null,
                 "category": "الجهاز التنفسي",
                 "desc": "مزيج نباتي لدعم إخراج البلغم وراحة الجهاز التنفسي.",
-                "image": "assets/products/1000680242.png",
+                "image": "image_020.webp",
                 "featured": false,
                 "ingredients": [
                         "زعتر (Thyme)",
@@ -2165,7 +2165,7 @@
                 "price": null,
                 "category": "العناية العامة",
                 "desc": "مزيج عشبي لدعم انتظام الإخراج وراحة الهضم.",
-                "image": "assets/products/1000680243.png",
+                "image": "image_015.webp",
                 "featured": false,
                 "ingredients": [
                         "قشور السيليوم (Psyllium Husk)",
@@ -2215,7 +2215,7 @@
                 "price": null,
                 "category": "صحة الرجل",
                 "desc": "مزيج عشبي لدعم الحيوية والأداء الجنسي للرجل.",
-                "image": "assets/products/1000680004.png",
+                "image": "image_021.webp",
                 "featured": false,
                 "ingredients": [
                         "جنسنغ (Panax Ginseng)",
@@ -2240,7 +2240,7 @@
                 "price": null,
                 "category": "الجهاز التنفسي",
                 "desc": "مزيج نباتي لدعم راحة الجهاز التنفسي.",
-                "image": "assets/products/1000679990.png",
+                "image": "image_022.webp",
                 "featured": false,
                 "ingredients": [
                         "زعتر (Thyme)",
@@ -2265,7 +2265,7 @@
                 "price": null,
                 "category": "المسالك البولية",
                 "desc": "مزيج نباتي لدعم نقاء المسالك البولية.",
-                "image": "assets/products/1000679986.png",
+                "image": "image_023.webp",
                 "featured": false,
                 "ingredients": [
                         "توت بري (Cranberry)",
@@ -2290,7 +2290,7 @@
                 "price": null,
                 "category": "العناية العامة",
                 "desc": "مزيج عشبي لدعم العناية العامة بالسمع.",
-                "image": "assets/products/1000680234.png",
+                "image": "image_024.webp",
                 "featured": false,
                 "ingredients": [
                         "جنكو بيلوبا (Ginkgo Biloba)",
@@ -2314,7 +2314,7 @@
                 "price": null,
                 "category": "القلب والضغط",
                 "desc": "مزيج نباتي لدعم صحة القلب والأوعية ونمط الحياة المتوازن.",
-                "image": "assets/products/1000680235.png",
+                "image": "image_025.webp",
                 "featured": false,
                 "ingredients": [
                         "كركديه (Hibiscus)",
@@ -2339,7 +2339,7 @@
                 "price": null,
                 "category": "النوم والاسترخاء",
                 "desc": "مزيج نباتي لدعم النوم الهادئ والاسترخاء لدى البالغين.",
-                "image": "assets/products/1000680236.png",
+                "image": "image_026.webp",
                 "featured": false,
                 "ingredients": [
                         "فاليريان (Valerian)",
@@ -2364,7 +2364,7 @@
                 "price": null,
                 "category": "الجهاز الهضمي",
                 "desc": "مزيج عشبي لدعم توازن القولون والهضم.",
-                "image": "assets/products/1000680233.png",
+                "image": "image_027.webp",
                 "featured": false,
                 "ingredients": [
                         "نعناع فلفلي (Peppermint)",
@@ -3147,7 +3147,7 @@
       }
       document.getElementById('headerLogoImg').src = state.brand.logoImg || DEFAULT_IMAGES.logo;
       const loadingSplash = document.getElementById('loadingSplashImg');
-      const splashUrl = state.brand.loadingSplashImg || 'assets/aashabi-logo.png';
+      const splashUrl = state.brand.loadingSplashImg || 'image_001.png';
       if (loadingSplash) {
         if (loadingSplash.getAttribute('src') !== splashUrl) loadingSplash.src = splashUrl;
         loadingSplash.loading = 'eager';
@@ -5412,7 +5412,7 @@
 
     function renderAdminSettingsTab() {
       const splashPreview = document.getElementById('loadingSplashAdminPreview');
-      if (splashPreview) splashPreview.src = state.brand.loadingSplashImg || 'assets/aashabi-logo.png';
+      if (splashPreview) splashPreview.src = state.brand.loadingSplashImg || 'image_001.png';
       const aboutChefPreview = document.getElementById('aboutChefAdminPreview');
       if (aboutChefPreview) aboutChefPreview.src = state.brand.chefPortraitImg || DEFAULT_IMAGES.chefPortrait;
       document.getElementById('colorPrimaryInput').value = state.brand.primaryColor;
