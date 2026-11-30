@@ -291,7 +291,7 @@
     <nav class="bg-[#062B52]/90 border-t border-[#12B8C7]/30">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap">
         <a href="#topBannerSection" onclick="filterByCategory('الكل')" class="px-3.5 py-1 rounded-full btn-hala-gold text-xs font-extrabold shrink-0">الرئيسية</a>
-        <a href="#medicalQuestionnaire" class="py-2.5 flex flex-col items-center justify-center gap-0.5 hover:text-[#BDECEB]"><span class="text-base">🩺</span><span data-nav-label="questionnaire">استبيان صحي</span></a>
+        <a href="#medicalQuestionnaire" class="py-2.5 flex flex-col items-center justify-center gap-0.5 hover:text-[#BDECEB]" aria-label="التوجيه الصحي الذكي"><span class="text-base">🧠</span><span data-nav-label="questionnaire">التوجيه الذكي</span></a>
     <a href="#customCakeSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[#BDECEB] text-xs font-bold shrink-0"><span data-nav-label="productInquiry">🛍️ استفسار عن منتج</span></a>
         <a href="#categoriesSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0"><span data-nav-label="categories">أقسام المنتجات</span></a>
         <a href="#productsSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0"><span data-nav-label="products">المنتجات</span></a>
@@ -656,10 +656,14 @@
   <!-- =========================================================
        12. MOBILE FIXED BOTTOM NAVIGATION BAR
        ========================================================= -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#062B52] border-t-2 border-[#12B8C7] grid grid-cols-5 text-white text-[11px] font-bold">
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#062B52] border-t-2 border-[#12B8C7] grid grid-cols-5 text-white text-[10px] sm:text-[11px] font-bold">
     <a href="#topBannerSection" onclick="filterByCategory('الكل')" class="py-2.5 flex flex-col items-center justify-center gap-0.5 hover:text-[#BDECEB]">
       <span class="text-base">🏠</span>
       <span>الرئيسية</span>
+    </a>
+    <a href="#medicalQuestionnaire" class="py-2.5 flex flex-col items-center justify-center gap-0.5 hover:text-[#BDECEB]" aria-label="التوجيه الصحي الذكي">
+      <span class="text-base">🧠</span>
+      <span>التوجيه الذكي</span>
     </a>
     <a href="#customCakeSection" class="py-2.5 flex flex-col items-center justify-center gap-0.5 hover:text-[#BDECEB]">
       <span class="text-base">🌿</span>
