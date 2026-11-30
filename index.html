@@ -4163,7 +4163,7 @@
       const cfg=aashabiIdentitySettings, c=cfg.colors, q=cfg.questionnaire;
       const fields={identitySiteName:cfg.siteName,identityDescription:cfg.description,identityHeroTitle:cfg.heroTitle,identityHeroSubtitle:cfg.heroSubtitle,identityLoadingText:cfg.loadingText,identityLoadingSubtext:cfg.loadingSubtext,identityManufacturerArabic:cfg.manufacturerArabic,identityManufacturerEnglish:cfg.manufacturerEnglish,identityManufacturerCountry:cfg.manufacturerCountry,identityQuestionnaireTitle:q.formTitle,identityQuestionnaireSubtitle:q.formSubtitle,identityQuestionnaireCustomerName:q.labels?.customer_name,identityNavQuestionnaire:cfg.navigation.questionnaire,identityNavProductInquiry:cfg.navigation.productInquiry,identityNavCategories:cfg.navigation.categories,identityNavProducts:cfg.navigation.products,identityNavIdentity:cfg.navigation.identity,identityNavReviews:cfg.navigation.reviews,identityNavContact:cfg.navigation.contact,identityColorPrimary:c.primary,identityColorSecondary:c.secondary,identityColorButton:c.button,identityColorAccent:c.accent,identityColorBackground:c.background,identityColorSurface:c.surface,identityColorText:c.text,identityColorMuted:c.muted,identityColorWarning:c.warning,identityColorDanger:c.danger,identityContentJson:JSON.stringify({...q,textOverrides:cfg.textOverrides||{}},null,2)};
       Object.entries(fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value ?? '';});
-      const status=document.getElementById('storefrontSettingsStatus');if(status)status.textContent='الإعدادات الحالية محمّلة. بعد الحفظ تُطبّق على جميع الزوار.';
+      const status=document.getElementById('storefrontSettingsStatus');if(status)status.textContent='الإعدادات الحالية محمّلة. بعد الحفظ تُطبّق على جميع الزوار.'; const undoButton=document.getElementById('undoStorefrontIdentityButton');if(undoButton)undoButton.disabled=!cfg.previousSettings;
     }
     async function saveStorefrontIdentitySettings() {
       const status=document.getElementById('storefrontSettingsStatus');
@@ -4182,8 +4182,9 @@
        delete settings.questionnaire.textOverrides;
        const result=await callAashabiAdmin('save_identity',{settings:JSON.stringify(settings)});
        if(!result||result.success!==true)throw new Error(result?.error||'لم تؤكد قاعدة البيانات حفظ الإعدادات.');
-       aashabiIdentitySettings=mergeAashabiIdentity(AASHABI_IDENTITY_DEFAULTS,settings);
+       aashabiIdentitySettings=mergeAashabiIdentity(AASHABI_IDENTITY_DEFAULTS,{...settings,previousSettings:aashabiIdentitySettings});
        applyStorefrontIdentitySettings();
+       const undoButton=document.getElementById('undoStorefrontIdentityButton');if(undoButton)undoButton.disabled=false;
        if(status)status.textContent='تم الحفظ بنجاح ✓ تم تطبيق الإعدادات على المتجر.';
       } catch(error) {
        console.error('AASHABI identity settings save failed:',error);
