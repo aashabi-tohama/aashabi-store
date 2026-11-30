@@ -375,16 +375,34 @@ Deno.serve(async (req: Request) => {
       if (typeof raw !== "string") return json({ error: "بيانات الهوية غير موجودة." }, 400);
       let settings: unknown;
       try { settings = JSON.parse(raw); } catch { return json({ error: "تنسيق إعدادات الهوية غير صالح." }, 400); }
+      const { data: currentRow, error: currentError } = await admin.from("storefront_settings").select("settings").eq("id", "main").maybeSingle();
+      if (currentError) return json({ error: "تعذر قراءة الإعداد السابق: " + currentError.message }, 500);
+      const current = currentRow?.settings && typeof currentRow.settings === "object" ? { ...(currentRow.settings as Record<string, unknown>) } : null;
+      if (current) delete current.previousSettings;
+      const nextSettings = { ...(settings as Record<string, unknown>), ...(current ? { previousSettings: current } : {}) };
       const savedAt = new Date().toISOString();
-      const { data: updated, error: updateError } = await admin.from("storefront_settings").update({ settings, updated_by: null, updated_at: savedAt }).eq("id", "main").select("id").maybeSingle();
+      const { data: updated, error: updateError } = await admin.from("storefront_settings").update({ settings: nextSettings, updated_by: null, updated_at: savedAt }).eq("id", "main").select("id").maybeSingle();
       if (updateError) return json({ error: "تعذر تحديث إعدادات الهوية: " + updateError.message }, 500);
       if (!updated) {
-        const { error: insertError } = await admin.from("storefront_settings").insert({ id: "main", settings, updated_by: null, updated_at: savedAt });
+        const { error: insertError } = await admin.from("storefront_settings").insert({ id: "main", settings: nextSettings, updated_by: null, updated_at: savedAt });
         if (insertError) return json({ error: "تعذر إنشاء إعدادات الهوية: " + insertError.message }, 500);
       }
       const { data: confirmed, error: readError } = await admin.from("storefront_settings").select("id,updated_at").eq("id", "main").single();
       if (readError || !confirmed) return json({ error: "لم يتم تأكيد حفظ إعدادات الهوية." }, 500);
       return json({ success: true, saved_at: confirmed.updated_at });
+    }
+
+    if (action === "undo_identity") {
+      const { data: row, error: readError } = await admin.from("storefront_settings").select("settings").eq("id", "main").maybeSingle();
+      if (readError) return json({ error: "تعذر قراءة إعدادات الهوية: " + readError.message }, 500);
+      const current = row?.settings && typeof row.settings === "object" ? { ...(row.settings as Record<string, unknown>) } : null;
+      const previous = current?.previousSettings;
+      if (!current || !previous || typeof previous !== "object" || Array.isArray(previous)) return json({ error: "لا يوجد إعداد سابق محفوظ للتراجع إليه." }, 409);
+      const restored = { ...(previous as Record<string, unknown>), previousSettings: (() => { const snapshot = { ...current }; delete snapshot.previousSettings; return snapshot; })() };
+      const savedAt = new Date().toISOString();
+      const { error: updateError } = await admin.from("storefront_settings").update({ settings: restored, updated_by: null, updated_at: savedAt }).eq("id", "main");
+      if (updateError) return json({ error: "تعذر استعادة الإعداد السابق: " + updateError.message }, 500);
+      return json({ success: true, settings: restored, saved_at: savedAt });
     }
 
     if (action === "get_consultations") {
