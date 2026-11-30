@@ -2461,6 +2461,11 @@
     };
 
     let state = loadState();
+    // Remove the old demo connection flag and placeholder account ID; neither represented a real OAuth connection.
+    if (Array.isArray(state.socialPlatforms)) state.socialPlatforms.forEach(platform => {
+      if (platform.accountId === 'hala_cake_official') platform.accountId = '';
+      platform.connected = false;
+    });
     let currentCategoryFilter = 'الكل';
     let currentSearchQuery = '';
     let showWishlistOnly = false;
@@ -4244,7 +4249,7 @@ put('adminDashFinance',[card('إجمالي قيمة الطلبات',formatYER(to
 const social=Array.isArray(state.socialPlatforms)?state.socialPlatforms:[];
 const connected=social.filter(p=>p.connected);
 put('adminDashEngagement',[card('زيارات الموقع',Number(state.visitorCount||0).toLocaleString('en-US'),''),card('عناصر قائمة الإعجاب',Array.isArray(state.wishlist)?state.wishlist.length:0,''),card('الاستشارات','افتح تبويب الاستشارات','لعرض السجل والتفاصيل'),card('الاستبيانات غير المكتملة','غير متاح','يلزم إضافة تتبع للمسودات')]);
-put('adminDashSocial',social.map(p=>card(p.name||p.key,p.connected?'مسجل كمتصل':'غير متصل',p.accountId?'معرّف الحساب: '+p.accountId:'لم يُسجل معرّف حساب')));
+put('adminDashSocial',social.map(p=>card(p.name||p.key,(p.pageUrl||p.appId||p.accountId||p.redirectUri||p.webhookUrl||p.authorizationUrl)?'بيانات محفوظة':'لم تُدخل البيانات',p.accountId?'معرّف الحساب: '+p.accountId:'لم يُسجل معرّف حساب')));
 const stamp=document.getElementById('adminDashboardUpdated');
 if(stamp)stamp.textContent='آخر تحديث: '+new Date().toLocaleString('ar-EG')+' · القنوات المسجلة كمتصلة: '+connected.length+' من '+social.length;
 }
