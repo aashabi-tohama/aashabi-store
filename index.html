@@ -815,14 +815,9 @@
       </div>
       <form onsubmit="verifyAdminPassword(event)" class="p-5 space-y-4 text-xs">
         <div>
-          <label class="block font-extrabold text-[#073B78] mb-1.5">البريد الإلكتروني الإداري:</label>
-          <input type="email" id="adminGateEmailInput" required autocomplete="username" placeholder="البريد المسجل في أعشابي" class="w-full p-3 border border-[#12B8C7] rounded-xl bg-white text-center font-bold" />
+          <label class="block font-extrabold text-[#073B78] mb-1.5">كلمة مرور لوحة التحكم:</label>
+          <input type="password" id="adminPasswordInput" required autocomplete="current-password" placeholder="أدخل كلمة المرور" class="w-full p-3 border border-[#12B8C7] rounded-xl bg-white text-center font-bold tracking-widest" />
         </div>
-        <div>
-          <label class="block font-extrabold text-[#073B78] mb-1.5">كلمة مرور حساب أعشابي:</label>
-          <input type="password" id="adminPasswordInput" required autocomplete="current-password" placeholder="كلمة مرور Supabase" class="w-full p-3 border border-[#12B8C7] rounded-xl bg-white text-center font-bold tracking-widest" />
-        </div>
-        <p class="text-[11px] leading-5 text-[#607985]">الدخول مخصص لحساب مسجل في Supabase أعشابي ومفعّل له دور مدير المتجر store_admin.</p>
         <div id="adminGateErrorMsg" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 font-bold text-center"></div>
         <button type="submit" class="w-full py-3 btn-hala-primary text-sm">دخول لوحة التحكم 👑</button>
       </form>
@@ -3990,41 +3985,29 @@
       }
     }
 
+    // لوحة الإدارة بكلمة مرور واحدة يحددها مالك المتجر.
+    // تنبيه: هذه بوابة واجهة أمامية وليست مصادقة آمنة للبيانات الحساسة.
+    const AASHABI_ADMIN_PASSWORD = 'hala2026';
     async function verifyAdminPassword(event) {
       if (event) event.preventDefault();
-      const email = document.getElementById('adminGateEmailInput')?.value.trim();
-      const password = document.getElementById('adminPasswordInput')?.value;
+      const input = document.getElementById('adminPasswordInput')?.value || '';
       const err = document.getElementById('adminGateErrorMsg');
       const submit = document.querySelector('#adminGateModal button[type="submit"]');
-      const fail = (message) => {
-        if (err) { err.textContent = message; err.classList.remove('hidden'); }
-      };
-      if (!aashabiSupabase) { fail('تعذر الاتصال بقاعدة بيانات أعشابي.'); return; }
-      if (!email || !password) { fail('أدخل البريد الإلكتروني وكلمة المرور.'); return; }
       if (submit) { submit.disabled = true; submit.textContent = 'جارٍ التحقق...'; }
-      try {
-        const { data, error } = await aashabiSupabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        const user = data?.user;
-        if (!user) throw new Error('لم يتم التحقق من الحساب.');
-        const { data: profile, error: profileError } = await aashabiSupabase
-          .from('admin_profiles').select('role').eq('user_id', user.id).maybeSingle();
-        if (profileError) throw profileError;
-        if (profile?.role !== 'store_admin') {
-          await aashabiSupabase.auth.signOut();
-          throw new Error('الحساب صحيح، لكنه لا يحمل صلاحية store_admin في أعشابي.');
-        }
+      if (input === AASHABI_ADMIN_PASSWORD) {
+        if (err) err.classList.add('hidden');
         closeAdminGate();
         openAdminDashboard();
-        await loadStorefrontIdentitySettings();
-        applyStorefrontIdentitySettings();
-        switchAdminTab('identity');
-        await loadAdminMedicalConsultations();
-      } catch (error) {
-        fail('تعذر الدخول: ' + (error.message || 'تحقق من بيانات الحساب وصلاحياته.'));
-      } finally {
-        if (submit) { submit.disabled = false; submit.textContent = 'دخول لوحة التحكم 👑'; }
+        if (typeof refreshAllAdminViews === 'function') {
+          try { refreshAllAdminViews(); } catch (e) { console.warn('Admin view refresh:', e); }
+        }
+      } else if (err) {
+        err.textContent = 'كلمة المرور غير صحيحة';
+        err.classList.remove('hidden');
       }
+      if (submit) { submit.disabled = false; submit.textContent = 'دخول لوحة التحكم 👑'; }
+      const inputEl = document.getElementById('adminPasswordInput');
+      if (inputEl) inputEl.value = '';
     }
 
     function openAdminDashboard() {
