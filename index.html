@@ -857,7 +857,7 @@
     <!-- Admin Tabs Navigation (Organized Button Grid) -->
     <div class="bg-[#EEF7FA] border-b border-[#D4E5EA] px-3 py-3">
       <div class="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-        <button type="button" onclick="switchAdminTab('orders')" data-tab="orders" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center btn-hala-primary">📦 الطلبات والسندات والتوصيل</button>
+        <button type="button" <button type="button" onclick="switchAdminTab('dashboard')" data-tab="dashboard" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center btn-hala-primary">📊 النظرة العامة</button>onclick="switchAdminTab('orders')" data-tab="orders" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center btn-hala-primary">📦 الطلبات والسندات والتوصيل</button>
         <button type="button" onclick="switchAdminTab('vouchers')" data-tab="vouchers" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">📄 إعدادات السندات والتوصيل</button>
         <button type="button" onclick="switchAdminTab('products')" data-tab="products" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">🌿 المنتجات وإزالة الخلفية AI</button>
         <button type="button" onclick="switchAdminTab('reels')" data-tab="reels" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">🎬 الفيديوهات الترويجية</button>
@@ -877,7 +877,15 @@
     <div class="flex-none p-4 sm:p-6 max-w-6xl w-full mx-auto space-y-6">
 
 
-      <div id="adminTab-guide" class="admin-tab-panel hidden space-y-5"><div class="hala-card p-5 sm:p-7 space-y-4">
+      <div id="adminTab-dashboard" class="admin-tab-panel space-y-5">
+<div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="text-xl font-black text-[#073B78]">📊 لوحة مؤشرات أعشابي</h3><p class="text-xs text-[#607985] mt-1">ملخص تشغيلي ومالي وحالة قنوات التواصل.</p></div><button type="button" onclick="refreshAdminDashboard()" class="px-4 py-2 rounded-xl btn-hala-primary text-xs font-bold">↻ تحديث المؤشرات</button></div>
+<div id="adminDashboardUpdated" class="text-[11px] text-[#607985]"></div>
+<section><h4 class="font-black text-[#073B78] mb-3">الطلبات والتوصيل</h4><div id="adminDashOrders" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3"></div></section>
+<section><h4 class="font-black text-[#073B78] mb-3">المؤشرات المالية (YER)</h4><div id="adminDashFinance" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div></section>
+<section><h4 class="font-black text-[#073B78] mb-3">الزيارات والتفاعل والاستشارات</h4><div id="adminDashEngagement" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div></section>
+<section class="hala-card p-4 space-y-3"><div class="flex justify-between items-center gap-2"><h4 class="font-black text-[#073B78]">🔗 ربط مواقع التواصل الاجتماعي</h4><button type="button" onclick="switchAdminTab('aiSocial')" class="text-xs font-bold text-blue-700 underline">إدارة الربط</button></div><div id="adminDashSocial" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div></section>
+<div class="hala-card p-4 space-y-2"><h4 class="font-black text-[#073B78]">ملاحظات احتساب المؤشرات</h4><p class="text-xs leading-6 text-[#607985]">الإعجابات تعكس قائمة الإعجاب المحفوظة، وليست بالضرورة إجمالي إعجابات جميع الزوار. التحصيلات تعتمد على دفعات مسجلة صراحةً. مسودات الاستبيانات غير المكتملة لا تُحصى حالياً لعدم وجود تتبع مستقل لها.</p></div>
+</div>      <div id="adminTab-guide" class="admin-tab-panel hidden space-y-5"><div class="hala-card p-5 sm:p-7 space-y-4">
        <h3 class="text-xl font-black text-[#073B78]">📘 دليل إدارة متجر أعشابي</h3><p class="text-sm text-[#607985]">هذا الدليل متاح داخل لوحة الإدارة فقط ولا يظهر لزوار المتجر.</p>
        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm leading-7">
         <div class="rounded-xl bg-[#F2FAFA] p-4"><b>إدارة المنتجات</b><p>راجع الاسم والوصف والمكونات والصورة وحالة النشر. لا تضف جرعات أو تحذيرات أو ادعاءات صحية دون اعتمادها من ملف المنتج.</p></div>
@@ -4215,6 +4223,30 @@
       }
     }
 
+    function refreshAdminDashboard() {
+const orders=Array.isArray(state.orders)?state.orders:[];
+const status=o=>String(o.status||'').toLowerCase();
+const has=(o,terms)=>terms.some(t=>status(o).includes(t));
+const returned=orders.filter(o=>has(o,['مرتجع','مسترجع','returned','refunded']));
+const cancelled=orders.filter(o=>has(o,['ملغي','ملغى','cancel']));
+const completed=orders.filter(o=>has(o,['تم التسليم','مكتمل','مكتملة','delivered','complete']));
+const closed=returned.concat(cancelled,completed);
+const pending=orders.filter(o=>closed.indexOf(o)<0);
+const delivery=orders.filter(o=>has(o,['قيد التوصيل','جاري التوصيل','جاهز للتوصيل','بانتظار التوصيل','out for delivery','ready for delivery']));
+const total=orders.reduce((s,o)=>s+(Number(o.total)||0),0);
+const collected=orders.reduce((s,o)=>s+(Number(o.paidAmount)||Number(o.depositPaidAmount)||0),0);
+const refunded=returned.reduce((s,o)=>s+(Number(o.refundAmount)||Number(o.refundedAmount)||0),0);
+const card=(label,value,note)=>'<div class="hala-card p-4 space-y-1"><div class="text-[11px] text-[#607985] font-bold">'+label+'</div><div class="text-lg sm:text-2xl font-black text-[#073B78] tabular-nums">'+value+'</div>'+(note?'<div class="text-[10px] text-[#607985]">'+note+'</div>':'')+'</div>';
+const put=(id,items)=>{const el=document.getElementById(id);if(el)el.innerHTML=items.join('');};
+put('adminDashOrders',[card('إجمالي الطلبات',orders.length,''),card('طلبات قيد المتابعة',pending.length,''),card('طلبات التوصيل',delivery.length,''),card('طلبات مكتملة',completed.length,''),card('طلبات مرتجعة',returned.length,''),card('طلبات ملغاة',cancelled.length,'')]);
+put('adminDashFinance',[card('إجمالي قيمة الطلبات',formatYER(total),''),card('المبالغ المحصّلة المسجلة',formatYER(collected),''),card('المتبقي التقديري',formatYER(Math.max(0,total-collected)),''),card('المبالغ المستردة المسجلة',formatYER(refunded),'')]);
+const social=Array.isArray(state.socialPlatforms)?state.socialPlatforms:[];
+const connected=social.filter(p=>p.connected);
+put('adminDashEngagement',[card('زيارات الموقع',Number(state.visitorCount||0).toLocaleString('en-US'),''),card('عناصر قائمة الإعجاب',Array.isArray(state.wishlist)?state.wishlist.length:0,''),card('الاستشارات','افتح تبويب الاستشارات','لعرض السجل والتفاصيل'),card('الاستبيانات غير المكتملة','غير متاح','يلزم إضافة تتبع للمسودات')]);
+put('adminDashSocial',social.map(p=>card(p.name||p.key,p.connected?'مسجل كمتصل':'غير متصل',p.accountId?'معرّف الحساب: '+p.accountId:'لم يُسجل معرّف حساب')));
+const stamp=document.getElementById('adminDashboardUpdated');
+if(stamp)stamp.textContent='آخر تحديث: '+new Date().toLocaleString('ar-EG')+' · القنوات المسجلة كمتصلة: '+connected.length+' من '+social.length;
+}
     function switchAdminTab(tabName) {
       document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
       const targetPanel = document.getElementById('adminTab-' + tabName);
@@ -4227,6 +4259,7 @@
           btn.className = 'admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]';
         }
       });
+      if(tabName==='dashboard') refreshAdminDashboard();
       if(tabName==='identity') loadStorefrontIdentityEditor();
       if(tabName==='consultations') {const status=document.getElementById('medicalAdminStatus');if(status)status.textContent='جارٍ فتح سجل الاستبيانات...';loadAdminMedicalConsultations().catch(e=>{if(status)status.textContent='تعذر فتح سجل الاستبيانات: '+(e.message||'خطأ غير معروف');});}
     }
