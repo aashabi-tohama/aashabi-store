@@ -5061,14 +5061,6 @@
       box.textContent = message;
     }
 
-    async function callHalaGemini(payload) {
-      await ensureHalaStorageSession();
-      const { data, error } = await halaSupabase.functions.invoke('hala-gemini', { body: payload });
-      if (error) throw new Error(error.message || 'تعذر الاتصال بوظيفة الذكاء الاصطناعي.');
-      if (!data?.ok) throw new Error(data?.error || 'تعذر تنفيذ طلب الذكاء الاصطناعي.');
-      return data;
-    }
-
     function getAiStudioProductPrompt(kind) {
       const prodId = document.getElementById('aiStudioProductSelect')?.value;
       const prod = prodId ? state.products.find(p => String(p.id) === String(prodId)) : null;
@@ -5108,10 +5100,10 @@
     async function generateAiPromptScript() {
       const prodId = document.getElementById('aiStudioProductSelect').value;
       const tone = document.getElementById('aiStudioToneSelect').value;
-      const prod = state.products.find(p => p.id === prodId) || state.products[0];
+      const prod = prodId ? state.products.find(p => String(p.id) === String(prodId)) : null;
       const output = document.getElementById('aiStudioPromptOutput');
       const button = document.querySelector('button[onclick="generateAiPromptScript()"]');
-      if (!prod) { showToast('أضف منتجاً إلى المتجر أولاً.', 'warning'); return; }
+      if (!prod) { showToast('اختر المنتج المطلوب من القائمة أولاً، ثم أعد إنشاء السيناريو.', 'warning'); return; }
       if (button) { button.disabled = true; button.textContent = '⏳ جارٍ إنشاء سيناريو جديد...'; }
       output.value = '🤖 جارٍ إنشاء سيناريو جديد بواسطة Gemini...';
       try {
@@ -5156,7 +5148,7 @@
           throw new Error('الصيغ المدعومة: JPG وPNG وWEBP وGIF وAVIF وMP4 وWEBM.');
         }
         const result = await callAashabiAdmin('upload_media', { file });
-        if (!result?.ok || !result?.url) throw new Error(result?.error || 'لم يصل رابط الملف بعد الرفع.');
+        if (!result?.url) throw new Error(result?.error || 'لم يصل رابط الملف بعد الرفع.');
         aiStudioAttachedMedia = { name: file.name, type: file.type, url: result.url };
         status.textContent = '✓ تم رفع الملف وحفظه في مساحة أعشابي.';
         showToast('تم رفع الوسيط بنجاح إلى مساحة أعشابي ✓');
@@ -5180,6 +5172,10 @@
         prompt = document.getElementById('aiStudioPromptOutput').value.trim();
       }
       const editor = document.getElementById('socialPostEditorText');
+      if (!prompt || prompt.startsWith('🤖 جارٍ')) {
+        showToast('لم يتم إنشاء السيناريو بعد؛ راجع رسالة الخطأ ثم أعد المحاولة.', 'warning');
+        return;
+      }
       editor.value = prompt + (aiStudioAttachedMedia ? `\n\n📎 الوسيط المرفوع: ${aiStudioAttachedMedia.name}\n${aiStudioAttachedMedia.url || ''}` : '');
       editor.scrollIntoView({ behavior: 'smooth', block: 'center' });
       showToast('تم نقل السيناريو ورابط الوسيط إلى محرر النشر.');
