@@ -5686,43 +5686,60 @@
   </script>
 
   <script>
-    // Progressive Web App: installation prompt and service-worker registration.
+    // AASHABI PWA: native install when supported, clear install guide otherwise.
     (function () {
       const installButton = document.getElementById('pwaInstallButton');
       if (!installButton) return;
       let deferredInstallPrompt = null;
       const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      const hideInstallButton = () => { installButton.hidden = true; installButton.setAttribute('aria-hidden', 'true'); };
-      if (isInstalled()) hideInstallButton();
+      if (isInstalled()) { installButton.hidden = true; return; }
 
-      window.addEventListener('beforeinstallprompt', (event) => {
+      const showInstallGuide = () => {
+        let modal = document.getElementById('aashabiInstallGuide');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'aashabiInstallGuide';
+          modal.style.cssText = 'position:fixed;inset:0;z-index:20000;background:rgba(7,59,120,.58);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Cairo,Tahoma,sans-serif';
+          modal.innerHTML = '<section dir="rtl" style="width:min(100%,390px);background:#fff;border-radius:24px;padding:24px;text-align:center;box-shadow:0 18px 60px #002b5060"><img src="image_001.png" alt="أعشابي" style="width:92px;height:92px;object-fit:contain;margin:0 auto 12px"><h2 style="font-size:23px;font-weight:900;color:#073B78;margin:0 0 8px">ثبّت تطبيق أعشابي</h2><p style="color:#526575;margin:0 0 16px">أضف المتجر إلى شاشة هاتفك وافتحه مباشرة مثل أي تطبيق.</p><div id="aashabiInstallSteps" style="background:#F4FAFC;border-radius:15px;padding:14px;text-align:right;line-height:2;color:#17364A;font-weight:700"></div><button type="button" id="aashabiInstallClose" style="margin-top:18px;background:linear-gradient(135deg,#006EFD,#10B6C6);color:#fff;border:0;border-radius:14px;padding:12px 28px;font-weight:800">حسناً</button></section>';
+          document.body.appendChild(modal);
+          modal.addEventListener('click',e=>{if(e.target===modal||e.target.id==='aashabiInstallClose')modal.remove();});
+        }
+        const ua=navigator.userAgent;
+        const ios=/iPhone|iPad|iPod/i.test(ua);
+        const android=/Android/i.test(ua);
+        const steps=document.getElementById('aashabiInstallSteps');
+        steps.innerHTML=ios
+          ? '1. اضغط زر المشاركة <b>Share</b> أسفل المتصفح.<br>2. اختر <b>Add to Home Screen</b> أو «إضافة إلى الشاشة الرئيسية».<br>3. اضغط «إضافة».'
+          : android
+            ? '1. افتح قائمة المتصفح <b>⋮</b> أعلى الشاشة.<br>2. اختر <b>Install app</b> أو «تثبيت التطبيق» / «إضافة إلى الشاشة الرئيسية».<br>3. اضغط «تثبيت».'
+            : 'من قائمة المتصفح اختر «Install app» أو «تثبيت التطبيق» لإضافته إلى جهازك.';
+      };
+
+      window.addEventListener('beforeinstallprompt', event => {
         event.preventDefault();
         deferredInstallPrompt = event;
-        if (!isInstalled()) { installButton.hidden = false; installButton.removeAttribute('aria-hidden'); }
       });
-
       window.addEventListener('appinstalled', () => {
         deferredInstallPrompt = null;
-        hideInstallButton();
+        installButton.hidden = true;
         if (typeof showToast === 'function') showToast('تم تثبيت أعشابي كتطبيق على جهازك ✓');
       });
-
+      installButton.hidden = false;
       installButton.addEventListener('click', async () => {
-        if (isInstalled()) { hideInstallButton(); return; }
-        if (!deferredInstallPrompt) return;
-        deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        if (choice && choice.outcome === 'accepted') {
-          installButton.textContent = '✓ جارٍ تثبيت أعشابي';
+        if (isInstalled()) return;
+        if (deferredInstallPrompt) {
+          const promptEvent = deferredInstallPrompt;
+          deferredInstallPrompt = null;
+          await promptEvent.prompt();
+          const choice = await promptEvent.userChoice;
+          if (choice && choice.outcome === 'accepted') installButton.querySelector('span:last-child').textContent = 'جارٍ تثبيت أعشابي…';
+        } else {
+          showInstallGuide();
         }
       });
-
       if ('serviceWorker' in navigator && location.protocol === 'https:') {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js', { scope: './' })
-            .catch(error => console.warn('AASHABI PWA registration failed:', error));
-        }, { once: true });
+        window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', {scope:'./'})
+          .catch(error => console.warn('AASHABI PWA registration failed:', error)), {once:true});
       }
     })();
   </script>
