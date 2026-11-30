@@ -5414,6 +5414,25 @@
       }
     }
 
+    async function uploadBrandMedia(event, assetKey) {
+      const file = event.target.files?.[0]; if (!file) return;
+      const input = event.target, isVideo = file.type.startsWith('video/');
+      const allowedImages = ['image/jpeg','image/png','image/webp','image/gif','image/avif'];
+      const allowedVideos = ['video/mp4','video/webm'];
+      if (!(allowedImages.includes(file.type) || allowedVideos.includes(file.type))) { showToast('اختر صورة مدعومة أو فيديو MP4 / WebM.', 'warning'); input.value=''; return; }
+      if (file.size > (isVideo ? 40 : 10) * 1024 * 1024) { showToast(isVideo ? 'حجم الفيديو يتجاوز 40 ميجابايت.' : 'حجم الصورة يتجاوز 10 ميجابايت.', 'warning'); input.value=''; return; }
+      try {
+        input.disabled=true; showToast('جارٍ رفع ملف البانر إلى التخزين السحابي...');
+        const folder = isVideo ? 'videos/branding' : 'images/branding';
+        const result = await callAashabiAdmin('upload_media',{file,folder});
+        if (assetKey === 'topBanner') { state.brand.topBannerMediaType=isVideo?'video':'image'; state.brand.topBannerVideoUrl=isVideo?result.url:''; if(!isVideo)state.brand.topBannerImg=result.url; }
+        if (assetKey === 'identityBanner') { state.brand.identityBannerMediaType=isVideo?'video':'image'; state.brand.identityBannerVideoUrl=isVideo?result.url:''; if(!isVideo)state.brand.identityBannerImg=result.url; }
+        saveState(); scheduleHalaPublicStateSave(); applyBranding();
+        showToast('تم تحديث البانر وحفظه بنجاح ✓');
+      } catch(error) { console.error('Banner media upload failed:',error); showToast('تعذر رفع البانر: '+(error.message||'خطأ غير معروف'),'error'); }
+      finally { input.disabled=false; input.value=''; }
+    }
+
     function resetLoadingSplashImage() {
       if (state.brand) delete state.brand.loadingSplashImg;
       saveState();
