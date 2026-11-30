@@ -1,4 +1,4 @@
-const CACHE_NAME = "aashabi-store-v12";
+const CACHE_NAME = "aashabi-store-v13";
 const CORE = ["./", "./manifest.json"];
 
 self.addEventListener("install", event => {
