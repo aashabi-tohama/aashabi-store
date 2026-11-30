@@ -583,11 +583,11 @@
     <label class="flex gap-2 text-sm"><input type="checkbox" name="red_flags" value="قيء مستمر أو جفاف شديد">قيء مستمر أو جفاف شديد</label>
     <label class="flex gap-2 text-sm"><input type="checkbox" name="red_flags" value="حمل مع ألم شديد أو نزيف">حمل مع ألم شديد أو نزيف</label>
    </fieldset>
-   <label class="flex items-start gap-3 text-xs leading-6"><input type="checkbox" name="consent_given" required class="mt-1 w-5 h-5"><span id="medicalConsentText">أوافق على استخدام بياناتي الصحية لمراجعة الاستفسار والرد عليه، وأفهم أن الخدمة لا تشخّص الأمراض ولا تغني عن الطبيب.</span></label>
+   <label class="flex items-start gap-3 text-xs leading-6"><input type="checkbox" name="consent_given" required class="mt-1 w-5 h-5"><span id="medicalConsentText">أوافق على استخدام البيانات الصحية التي أدخلتها لغرض مراجعة الاستفسار والرد عليه، وأفهم أن الخدمة لا تشخّص الأمراض ولا تغني عن الطبيب.</span></label>
    <div id="medicalQuestionnaireCandidates" class="hidden rounded-xl border border-[#12B8C7] bg-[#F2FAFA] p-4"></div>
    <div id="medicalQuestionnaireMessage" class="hidden rounded-xl p-4 text-sm font-bold" role="status"></div>
    <button id="medicalQuestionnaireSubmit" type="submit" class="w-full rounded-xl py-3 bg-gradient-to-l from-[#073B78] to-[#10B6C6] text-white font-black">إرسال الاستبيان للمراجعة الصيدلانية</button>
-   <p id="medicalLegalNotice" class="text-[11px] leading-5 text-[#607985]">لا يقدم هذا النظام تشخيصاً أو توصية علاجية آلية. تخضع المعلومات وأي توجيه متعلق بالمنتجات للمراجعة الصيدلانية المختصة، ولا تغني الخدمة عن الرعاية الطبية.</p>
+   <p id="medicalLegalNotice" class="text-[11px] leading-5 text-[#607985]">لا يقدم النظام تشخيصاً أو توصية علاجية آلية. جميع المعلومات والتوجيهات تخضع للمراجعة الصيدلانية المختصة، ولا تغني الخدمة عن الرعاية الطبية.</p>
   </form>
  </div>
 </section>
@@ -4083,7 +4083,7 @@
       style.textContent = '.hala-header{background:linear-gradient(120deg,'+c.primary+','+c.secondary+')!important}.btn-hala-primary{background:linear-gradient(120deg,'+c.button+','+c.secondary+')!important}.hala-card{background:'+c.surface+'!important} body{background:'+c.background+'!important;color:'+c.text+'!important} #medicalQuestionnaire .bg-gradient-to-l{background:linear-gradient(110deg,'+c.primary+','+c.secondary+')!important} #medicalQuestionnaireSubmit{background:linear-gradient(110deg,'+c.primary+','+c.secondary+')!important}';
       document.title = cfg.siteName || AASHABI_IDENTITY_DEFAULTS.siteName;
       const meta = document.querySelector('meta[name="description"]'); if (meta) meta.content = cfg.description || '';
-      const name = document.getElementById('headerStoreName'); if (name) name.textContent = cfg.storeLabel || 'أعشابي';
+      const name = document.getElementById('headerStoreName'); if (name) name.textContent = cfg.storeLabel || String(cfg.siteName || 'أعشابي').split('|')[0].trim();
       const hero = document.getElementById('heroTitleText'); if (hero) hero.textContent = cfg.heroTitle;
       const sub = document.getElementById('heroSubtitleText'); if (sub) sub.textContent = cfg.heroSubtitle;
       const loading = document.querySelector('#halaLoadingScreen .loading-card h1, #halaLoadingScreen .loading-card h2'); if (loading && cfg.loadingText) loading.textContent = cfg.loadingText;
