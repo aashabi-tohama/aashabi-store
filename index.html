@@ -918,7 +918,7 @@
         </div>
         <label class="block text-xs font-bold">قاموس نصوص الموقع وخيارات الاستبيان (JSON)<textarea id="identityContentJson" rows="22" dir="ltr" spellcheck="false" class="mt-1 w-full p-3 border rounded-xl font-mono text-[11px] leading-5"></textarea></label>
         <p class="text-[11px] text-[#607985] leading-6">يحتوي القاموس على عناوين الاستبيان وتسميات الحقول والتنبيه القانوني والقوائم والخيارات. عدّل النصوص أو ترتيب الخيارات مع الحفاظ على بنية JSON.</p>
-        <div class="flex flex-wrap gap-2"><button type="button" onclick="saveStorefrontIdentitySettings()" class="px-5 py-3 btn-hala-primary text-sm">💾 حفظ وتطبيق الإعدادات</button><button type="button" onclick="loadStorefrontIdentityEditor()" class="px-5 py-3 btn-hala-gold text-sm">إعادة تحميل المحفوظ</button></div>
+        <div class="flex flex-wrap gap-2"><button type="button" onclick="saveStorefrontIdentitySettings()" class="px-5 py-3 btn-hala-primary text-sm">💾 حفظ وتطبيق الإعدادات</button><button type="button" id="undoStorefrontIdentityButton" onclick="undoStorefrontIdentitySettings()" class="px-5 py-3 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-sm font-bold">↶ تراجع عن الإعداد السابق</button><button type="button" onclick="loadStorefrontIdentityEditor()" class="px-5 py-3 btn-hala-gold text-sm">إعادة تحميل المحفوظ</button></div>
        </div>
       </div>
       <div id="adminTab-consultations" class="admin-tab-panel hidden space-y-5"><div class="hala-card p-5 space-y-4">
@@ -4129,6 +4129,7 @@
       const { data, error } = await aashabiSupabase.from('storefront_settings').select('settings').eq('id','main').maybeSingle();
       if (error) { console.warn('Identity settings load:', error.message); return; }
       if (data?.settings) aashabiIdentitySettings = mergeAashabiIdentity(AASHABI_IDENTITY_DEFAULTS, data.settings);
+      const undoButton=document.getElementById('undoStorefrontIdentityButton'); if(undoButton) undoButton.disabled=!aashabiIdentitySettings.previousSettings;
       applyStorefrontIdentitySettings();
     }
     function applyStorefrontIdentitySettings() {
@@ -4191,6 +4192,28 @@
        if(button){button.disabled=false;button.textContent=button.dataset.originalText||'💾 حفظ وتطبيق الإعدادات';delete button.dataset.originalText;}
       }
     }
+    async function undoStorefrontIdentitySettings() {
+      const button=document.getElementById('undoStorefrontIdentityButton');
+      const status=document.getElementById('storefrontSettingsStatus');
+      if(!sessionStorage.getItem('aashabi_admin_code')) { showToast('انتهت جلسة الإدارة. أدخل رمز الإدارة أولاً.','warning'); return; }
+      if(button){button.disabled=true;button.textContent='جارٍ استعادة الإعداد السابق...';}
+      if(status)status.textContent='جارٍ استعادة آخر إعداد محفوظ...';
+      try {
+        const result=await callAashabiAdmin('undo_identity');
+        if(!result?.success || !result?.settings) throw new Error(result?.error || 'لا يوجد إعداد سابق لاستعادته.');
+        aashabiIdentitySettings=mergeAashabiIdentity(AASHABI_IDENTITY_DEFAULTS,result.settings);
+        applyStorefrontIdentitySettings();
+        loadStorefrontIdentityEditor();
+        if(status)status.textContent='تمت استعادة الإعداد السابق وحفظه بنجاح ✓';
+        showToast('تم التراجع إلى إعداد الهوية السابق ✓','success');
+      } catch(error) {
+        if(status)status.textContent='تعذر التراجع: '+(error.message||'خطأ غير معروف');
+        showToast('تعذر استعادة الإعداد السابق: '+(error.message||'خطأ غير معروف'),'error');
+      } finally {
+        if(button){button.textContent='↶ تراجع عن الإعداد السابق';button.disabled=!aashabiIdentitySettings.previousSettings;}
+      }
+    }
+
     function switchAdminTab(tabName) {
       document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
       const targetPanel = document.getElementById('adminTab-' + tabName);
