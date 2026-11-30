@@ -6,12 +6,12 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F8FCFF",
+  "background_color": "#FFFFFF",
   "theme_color": "#073B78",
   "description": "متجر أعشابي للمنتجات العشبية من تهامة",
   "icons": [
     {
-      "src": "assets/aashabi-logo.png",
+      "src": "image_001.png",
       "sizes": "any",
       "type": "image/png",
       "purpose": "any"
