@@ -1,7 +1,16 @@
-# AASHABI Store
+# AASHABI | أعشابي
 
-AASHABI herbal products store.
+متجر أعشابي للمنتجات العشبية.
 
-The full application package is prepared separately and still needs to be uploaded.
+## الحالة
+ملفات التطبيق الكاملة قيد الرفع والتجهيز للنشر.
 
-Consultation form: customer submits their topic and concern, and WhatsApp opens with a summary for the store owner. The form is informational only and does not diagnose or prescribe.
+## النشر
+سيتم النشر عبر GitHub Pages باستخدام GitHub Actions بعد اكتمال رفع ملفات الموقع.
+
+## ضوابط المشروع
+- قاعدة البيانات المعتمدة حصراً: Supabase project `epyponxkcoeyerepgvhh`.
+- لا تضع مفاتيح سرية أو service-role keys في ملفات الواجهة.
+- لا تُعرض أسعار قبل اعتمادها.
+- لا تستخدم بيانات أو أصول حلا كيك.
+- نموذج الاستشارة معلوماتي ولا يشخّص ولا يصف علاجاً.
