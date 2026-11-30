@@ -3139,6 +3139,8 @@
         updateCartBadges();
         updateWishlistBadge();
         updateVisitorCounterUI();
+        // Populate dashboard only after cloud/store data has finished loading.
+        if (document.getElementById('adminTab-dashboard')) refreshAdminDashboard();
         syncPaymentSettingsUI();
         setHalaLoadingProgress(88,'لمسات أخيرة...');
         await waitForHalaStorefrontImages();
@@ -3373,7 +3375,7 @@
       return `
         <article class="hala-card flex flex-col justify-between overflow-hidden">
           <div class="relative bg-gradient-to-b from-[#F8FCFF] to-[#EEF7FA] flex items-center justify-center h-52 overflow-hidden border-b border-[#D4E5EA]">
-            <button type="button" onclick="toggleWishlistItem('${prod.id}')" class="absolute z-20 top-3 right-3 w-9 h-9 rounded-full bg-white shadow-lg border border-[#D4E5EA] flex items-center justify-center text-base cursor-pointer" aria-label="إضافة إلى المفضلة">
+            <button type="button" onclick="event.stopPropagation(); toggleWishlistItem('${prod.id}')" class="absolute z-20 top-3 right-3 w-9 h-9 rounded-full bg-white shadow-lg border border-[#D4E5EA] flex items-center justify-center text-base cursor-pointer" aria-label="إضافة إلى المفضلة">
               ${isFav ? '❤️' : '🤍'}
             </button>
             <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isFeaturedBadge ? 'btn-hala-gold' : 'bg-[#E3F5F7] text-[#073B78]'}">
