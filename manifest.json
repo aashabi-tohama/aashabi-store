@@ -1,0 +1,20 @@
+{
+  "name": "أعشابي | AASHABI",
+  "short_name": "أعشابي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F8FCFF",
+  "theme_color": "#073B78",
+  "description": "متجر أعشابي للمنتجات العشبية من تهامة",
+  "icons": [
+    {
+      "src": "assets/aashabi-logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
