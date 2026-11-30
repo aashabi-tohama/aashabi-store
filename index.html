@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#073B78" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="أعشابي AASHABI" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/aashabi-logo.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="assets/aashabi-logo.png" />
+  <meta name="msapplication-TileImage" content="assets/aashabi-logo.png" />
+  <title>أعشابي | AASHABI - صحة من الطبيعة</title>
+  <meta name="description" content="أعشابي AASHABI — منتجات عشبية ومكملات غذائية من تهامة للصناعات الدوائية والمستلزمات الطبية." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:site_name" content="AASHABI" />
+  <meta property="og:title" content="أعشابي | AASHABI - صحة من الطبيعة" />
+  <meta property="og:description" content="أعشابي – صحة من الطبيعة. منتجات عشبية ومكملات غذائية من تهامة." />
+  <meta property="og:image" content="assets/file_00000000e8d081f4a209b46d2205d1ab.png" />
+  <meta property="og:image:secure_url" content="assets/file_00000000e8d081f4a209b46d2205d1ab.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1672" />
+  <meta property="og:image:height" content="941" />
+  <meta property="og:image:alt" content="واجهة متجر أعشابي على الكمبيوتر والهاتف مع المنتجات والمنتجات العشبية" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="أعشابي | AASHABI - صحة من الطبيعة" />
+  <meta name="twitter:description" content="أعشابي – صحة من الطبيعة." />
+  <meta name="twitter:image" content="assets/file_00000000e8d081f4a209b46d2205d1ab.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --hala-burgundy: #006EFD;
+      --hala-burgundy-dark: #2F3E46;
+      --hala-burgundy-light: #10B6C6;
+      --hala-gold: #10B6C6;
+      --hala-gold-light: #C0C0C0;
+      --hala-cream: #F8FCFF;
+      --hala-ivory: #EEF7FA;
+      --hala-pink: #E3F5F7;
+      --hala-rose: #C6EDE8;
+      --hala-text: #17364A;
+      --hala-muted: #607985;
+      --hala-white: #ffffff;
+      --hala-border: #D4E5EA;
+      --hala-shadow: 0 8px 28px rgba(47, 62, 70, 0.10);
+      --hala-shadow-hover: 0 14px 35px rgba(47, 62, 70, 0.17);
+      --hala-gradient: linear-gradient(135deg, #006EFD, #10B6C6);
+      --hala-gold-gradient: linear-gradient(135deg, #10B6C6, #FFFFFF, #C0C0C0);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      background-color: var(--hala-cream);
+      color: var(--hala-text);
+      font-family: "Cairo", sans-serif;
+    }
+
+    .font-calligraphy { font-family: "Cairo", sans-serif; }
+    .font-script { font-family: "Cairo", sans-serif; }
+
+    /* Visual Identity Overrides */
+    .hala-header {
+      background: var(--hala-gradient);
+      color: var(--hala-white);
+      border-bottom: 3px solid var(--hala-gold);
+    }
+
+    .btn-hala-primary {
+      background: var(--hala-gradient);
+      color: var(--hala-white);
+      border: 1px solid var(--hala-gold);
+      border-radius: 14px;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+    .btn-hala-primary:hover {
+      background: var(--hala-burgundy-light);
+      box-shadow: var(--hala-shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-hala-gold {
+      background: var(--hala-gold-gradient);
+      color: var(--hala-burgundy-dark);
+      border: 1px solid #087F65;
+      border-radius: 14px;
+      font-weight: 800;
+      transition: all 0.25s ease;
+    }
+    .btn-hala-gold:hover {
+      box-shadow: var(--hala-shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .hala-card {
+      background: var(--hala-white);
+      border: 1px solid var(--hala-border);
+      border-radius: 18px;
+      box-shadow: var(--hala-shadow);
+      min-width: 0;
+      transition: all 0.25s ease;
+    }
+    .hala-card:hover {
+      box-shadow: var(--hala-shadow-hover);
+      border-color: var(--hala-gold);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Print Styles for Delivery Voucher */
+    @media print {
+      body * { visibility: hidden; }
+      #voucherPrintArea, #voucherPrintArea * { visibility: visible; }
+      #voucherPrintArea {
+        position: fixed;
+        inset: 0;
+        background: white;
+        padding: 24px;
+        z-index: 99999;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+  <style id="hala-loading-screen-styles">
+    #halaLoadingScreen{position:fixed!important;inset:0!important;z-index:2147483000!important;display:grid!important;place-items:center!important;background:radial-gradient(ellipse at center,#fffdf9 0%,#fff4ed 58%,#f4dfe3 100%)!important;opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s ease,visibility .35s ease}
+    #halaLoadingScreen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+    #halaLoadingScreen{background:#fff6f1!important}
+    #halaLoadingScreen .loading-card{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;text-align:center}
+    #halaLoadingScreen .loading-splash{display:block;width:100%;height:auto;max-height:76dvh;object-fit:contain;object-position:center;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+    #halaLoadingScreen .loading-subtitle{font-family:'Cairo',sans-serif;color:#073B78;font-size:14px;font-weight:700}
+    #halaLoadingScreen .loading-progress{width:min(76vw,390px);margin-top:4px}
+    #halaLoadingScreen .loading-progress-track{height:13px;padding:2px;border:1px solid #12B8C7;border-radius:999px;background:#F8FCFF;box-shadow:0 3px 12px #073B7815;overflow:hidden}
+    #halaLoadingScreen .loading-progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#073B78,#a21c45,#12B8C7);transition:width .22s ease}
+    #halaLoadingScreen .loading-progress-meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:#073B78;font-family:'Cairo',sans-serif;font-size:13px;font-weight:800}
+    #halaLoadingScreen .loading-progress-percent{font-size:20px;color:#073B78;font-variant-numeric:tabular-nums}
+    #halaLoadingScreen .loading-spinner{display:none}
+    @keyframes halaLoadingSpin{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){#halaLoadingScreen,#halaLoadingScreen .loading-spinner{transition:none;animation:none}}
+  </style>
+  <style id="hala-image-editor-styles">
+    #halaImageEditor{position:fixed;inset:0;z-index:2147482500;background:#16070dcc;display:none;align-items:center;justify-content:center;padding:14px}
+    #halaImageEditor.is-open{display:flex}
+    #halaImageEditor .he-panel{width:min(100%,560px);max-height:94dvh;overflow:auto;background:#F8FCFF;border:1px solid #12B8C7;border-radius:22px;padding:16px;box-shadow:0 24px 70px #0006}
+    #halaImageEditor .he-preview{width:100%;height:min(48dvh,390px);min-height:220px;background:#24131a;border-radius:14px;overflow:hidden;touch-action:none;display:grid;place-items:center}
+    #halaImageEditor canvas{display:block;max-width:100%;max-height:100%;touch-action:none}
+    #halaImageEditor button{border-radius:12px;padding:10px 13px;font-weight:800}
+    #halaImageEditor .he-tool{background:#f2e5dc;color:#073B78;border:1px solid #D4E5EA}
+    #halaImageEditor .he-tool[aria-pressed="true"]{background:#073B78;color:#fff;border-color:#073B78}
+    #halaImageEditor input[type=range]{width:100%;accent-color:#073B78}
+  </style>
+</head>
+<body class="pb-20 md:pb-0">
+  <div id="halaLoadingScreen" role="status" aria-live="polite" aria-label="جارٍ تحميل متجر أعشابي">
+    <div class="loading-card">
+      <img id="loadingSplashImg" class="loading-splash" src="assets/aashabi-logo.png" alt="صورة شاشة بداية أعشابي" fetchpriority="high" onerror="this.style.display='none'" onload="this.style.display='block'" />
+      <div class="loading-subtitle">لحظات حلوة تبدأ من هنا</div>
+      <div class="loading-progress" role="progressbar" aria-label="نسبة تحميل المتجر" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="loading-progress-track"><div id="halaLoadingProgressFill" class="loading-progress-fill"></div></div>
+        <div class="loading-progress-meta"><span id="halaLoadingProgressLabel">جارٍ تجهيز المتجر...</span><span id="halaLoadingProgressPercent" class="loading-progress-percent">0%</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <section id="halaImageEditor" aria-modal="true" role="dialog" aria-label="محرر الصور">
+    <div class="he-panel" dir="rtl">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <div><h2 class="text-xl font-black text-[#073B78]">تحرير الصورة</h2><p id="heCounter" class="text-xs text-[#607985] mt-1">عاين الصورة قبل اعتمادها</p></div>
+        <button type="button" class="he-tool" onclick="halaImageEditorCancel()">إلغاء ✕</button>
+      </div>
+      <div class="he-preview"><canvas id="heCanvas" width="900" height="900"></canvas></div>
+      <p class="text-xs text-[#607985] mt-2 text-center">اسحب الصورة لتحريكها، واستخدم إصبعين للتكبير على الهاتف</p>
+      <div class="mt-3">
+        <div class="flex justify-between text-sm font-bold text-[#073B78]"><label for="heZoom">التكبير والتصغير</label><span id="heZoomValue">100%</span></div>
+        <input id="heZoom" type="range" min="100" max="300" value="100" step="1" />
+      </div>
+      <div class="mt-3">
+        <div class="text-sm font-bold text-[#073B78] mb-2">نسبة القص</div>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" class="he-tool" data-ratio="1" aria-pressed="false">مربع</button>
+          <button type="button" class="he-tool" data-ratio="1.333333" aria-pressed="false">4:3</button>
+          <button type="button" class="he-tool" data-ratio="1.777778" aria-pressed="false">16:9</button>
+          <button type="button" class="he-tool" data-ratio="0" aria-pressed="true">أصلية ✓</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 mt-4">
+        <button type="button" class="he-tool" onclick="halaImageEditorReset()">إعادة ضبط</button>
+        <button type="button" class="bg-[#073B78] text-white" onclick="halaImageEditorConfirm()">اعتماد ومعاينة التالي ✓</button>
+      </div>
+      <p class="text-[11px] text-[#607985] mt-3 text-center">لن تُرفع الصورة أو تُستبدل النسخة الحالية إلا بعد اعتمادك</p>
+    </div>
+  </section>
+  <section id="categoryDedicatedPage" class="fixed inset-0 z-[10000] hidden overflow-y-auto bg-[#F8FCFF]" dir="rtl" aria-label="صفحة القسم">
+    <div class="sticky top-0 z-20 bg-[#062B52] border-b-2 border-[#12B8C7] px-4 py-3 flex items-center gap-3 shadow-lg">
+      <button type="button" onclick="closeCategoryPage()" class="w-10 h-10 rounded-full bg-white/10 border border-[#12B8C7]/60 text-white text-xl" aria-label="العودة">→</button>
+      <div class="min-w-0 flex-1"><div class="text-[#BDECEB] text-xs">أعشابي</div><h2 id="categoryDedicatedTitle" class="text-white font-black text-lg truncate">القسم</h2></div>
+      <span id="categoryDedicatedCount" class="text-[#BDECEB] text-xs font-bold"></span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-6">
+      <div class="text-center mb-6"><p class="text-sm text-[#607985]">تصفّح التشكيلة واختر ما يناسبك</p><div class="w-20 h-1 bg-[#12B8C7] rounded-full mx-auto mt-3"></div></div>
+      <div id="categoryDedicatedProducts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div class="text-center mt-8"><button type="button" onclick="closeCategoryPage()" class="px-7 py-3 rounded-full border border-[#12B8C7] text-[#073B78] font-bold">العودة إلى أقسام المنتجات</button></div>
+    </div>
+  </section>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-4 left-4 right-4 md:left-auto md:right-6 md:w-96 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =========================================================
+       1. FULL-WIDTH TOP BANNER (Above Header, Zero Overlapping)
+       ========================================================= -->
+  <section id="topBannerSection" class="w-full bg-[#062B52] border-b-2 border-[#12B8C7]">
+    <div class="w-full max-w-7xl mx-auto">
+      <img id="topBannerImg" alt="بانر أعشابي – صحة من الطبيعة" class="w-full h-auto max-h-[260px] md:max-h-[360px] object-cover block" />
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. MAIN BURGUNDY HEADER & NAVIGATION BAR
+       ========================================================= -->
+  <header class="hala-header sticky top-0 z-40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex items-center justify-between gap-2 sm:gap-4">
+        <!-- Right: Logo (5 taps open secret Admin Gate) -->
+        <div id="brandLogoTrigger" onclick="handleSecretLogoTap()" class="flex items-center gap-2.5 cursor-pointer select-none shrink-0" title="أعشابي AASHABI">
+          <img id="headerLogoImg" alt="شعار أعشابي AASHABI" class="w-12 h-12 md:w-[58px] md:h-[58px] rounded-full border-2 border-[#12B8C7] bg-[#F8FCFF] object-contain p-0.5 shrink-0" />
+          <div class="leading-tight">
+            <div id="headerStoreName" class="font-calligraphy text-xl md:text-2xl text-[#BDECEB] font-bold">أعشابي</div>
+            <div class="font-script text-sm md:text-base text-white/90 -mt-1">AASHABI</div>
+          </div>
+        </div>
+
+        <!-- Center: Search Bar (Desktop) -->
+        <div class="hidden md:flex flex-1 max-w-md mx-4">
+          <div class="relative w-full">
+            <input type="text" id="desktopSearchInput" oninput="handleSearch(this.value)" placeholder="ابحث عن منتج عشبي أو مكمل غذائي..."
+              class="w-full bg-[#F8FCFF] text-[#17364A] placeholder-[#607985] rounded-full py-2 pr-4 pl-10 text-sm border border-[#12B8C7] focus:outline-none" />
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#073B78]">🔍</span>
+          </div>
+        </div>
+
+        <!-- Left: Account, Favorites, Cart -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button type="button" onclick="openCustomerAccountModal()" class="flex items-center gap-1 px-2.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold">
+            <span>👤</span>
+            <span class="hidden sm:inline">حسابي</span>
+          </button>
+
+          <button type="button" onclick="toggleWishlistFilter()" class="relative w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="المفضلة">
+            <span class="text-base">🤍</span>
+            <span id="wishlistBadge" class="absolute -top-1 -left-1 min-w-[20px] h-5 px-1 rounded-full bg-[#12B8C7] text-[#062B52] text-[11px] font-black flex items-center justify-center">0</span>
+          </button>
+
+          <button type="button" onclick="openCartDrawer()" class="relative flex items-center gap-1.5 px-3 py-2 rounded-full btn-hala-gold text-xs sm:text-sm shadow">
+            <span>🛒</span>
+            <span class="hidden sm:inline">السلة</span>
+            <span id="headerCartBadge" class="min-w-[20px] h-5 px-1 rounded-full bg-[#073B78] text-white text-[11px] font-black flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="mt-2 md:hidden">
+        <div class="relative w-full">
+          <input type="text" id="mobileSearchInput" oninput="handleSearch(this.value)" placeholder="ابحث عن منتج..."
+            class="w-full bg-[#F8FCFF] text-[#17364A] placeholder-[#607985] rounded-full py-1.5 pr-4 pl-9 text-xs border border-[#12B8C7] focus:outline-none" />
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[#073B78] text-xs">🔍</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Scrollable Sub-Navigation -->
+    <nav class="bg-[#062B52]/90 border-t border-[#12B8C7]/30">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap">
+        <a href="#topBannerSection" onclick="filterByCategory('الكل')" class="px-3.5 py-1 rounded-full btn-hala-gold text-xs font-extrabold shrink-0">الرئيسية</a>
+        <a href="#customCakeSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[#BDECEB] text-xs font-bold shrink-0">🛍️ استفسار عن منتج</a>
+        <a href="#categoriesSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0">أقسام المنتجات</a>
+        <a href="#productsSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0">المنتجات</a>
+        <a href="#aashabiIdentityBanner" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0">هوية أعشابي</a>
+        <a href="#reviewsSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0">آراء العملاء</a>
+        <a href="#footerSection" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0">تواصل معنا</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       3. HERO SECTION & FULL-WIDTH CHEF HALA PORTRAIT
+       ========================================================= -->
+  <section class="bg-gradient-to-b from-[#E3F5F7]/60 via-[#F8FCFF] to-[#EEF7FA] py-8 px-4 border-b border-[#D4E5EA]">
+    <div class="max-w-4xl mx-auto text-center space-y-4">
+      <button id="pwaInstallButton" type="button" class="mx-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#073B78] text-white border-2 border-[#12B8C7] font-extrabold text-sm shadow-lg hover:brightness-110 active:scale-[.98] transition" aria-label="تثبيت أعشابي كتطبيق على الهاتف">
+        <span aria-hidden="true">📲</span><span>حمّل أعشابي كتطبيق</span>
+      </button>
+      <span class="inline-block px-4 py-1 rounded-full bg-[#E3F5F7] text-[#073B78] border border-[#12B8C7]/50 text-xs sm:text-sm font-extrabold">
+        🌿 منتجات عشبية ومكملات غذائية 🌿
+      </span>
+      <h1 id="heroTitleText" class="font-calligraphy text-4xl sm:text-5xl md:text-6xl text-[#073B78] font-bold leading-tight">
+        أعشابي
+      </h1>
+      <p id="heroSubtitleText" class="text-sm sm:text-base md:text-lg text-[#17364A] font-semibold max-w-2xl mx-auto leading-relaxed">
+        منتجات عشبية ومكملات غذائية مختارة من تهامة للصناعات الدوائية والمستلزمات الطبية
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+        <a href="#productsSection" class="w-full sm:w-auto px-8 py-3.5 btn-hala-primary text-sm sm:text-base flex items-center justify-center gap-2 shadow-md">
+          <span>اطلب الآن</span>
+          <span>🛒</span>
+        </a>
+        <a href="#customCakeSection" class="w-full sm:w-auto px-8 py-3.5 btn-hala-gold text-sm sm:text-base flex items-center justify-center gap-2 shadow-md">
+          <span>استفسارات المنتجات</span>
+          <span>🌿</span>
+        </a>
+      </div>
+
+      <!-- Full-Width Uncropped Chef Hala Portrait -->
+      <div class="pt-4 w-full max-w-2xl mx-auto">
+        <div class="rounded-3xl overflow-hidden border-2 border-[#12B8C7] shadow-xl bg-white">
+          <img id="chefHeroPortraitImg" alt="الطبيب ممثل العلامة" class="w-full h-auto block object-contain" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust Badges Bar -->
+    <div class="max-w-6xl mx-auto mt-8 grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="hala-card p-3.5 flex items-center justify-center gap-2.5 text-center">
+        <span class="text-2xl">🏅</span>
+        <span class="text-xs sm:text-sm font-extrabold text-[#073B78]">بيانات موثقة</span>
+      </div>
+      <div class="hala-card p-3.5 flex items-center justify-center gap-2.5 text-center">
+        <span class="text-2xl">🌿</span>
+        <span class="text-xs sm:text-sm font-extrabold text-[#073B78]">منتجات موثقة البيانات</span>
+      </div>
+      <div class="hala-card p-3.5 flex items-center justify-center gap-2.5 text-center">
+        <span class="text-2xl">🌿</span>
+        <span class="text-xs sm:text-sm font-extrabold text-[#073B78]">مكونات طبيعية</span>
+      </div>
+      <div class="hala-card p-3.5 flex items-center justify-center gap-2.5 text-center">
+        <span class="text-2xl">🚚</span>
+        <span class="text-xs sm:text-sm font-extrabold text-[#073B78]">خدمة الطلبات</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="aashabiIdentityBanner" class="w-full bg-white py-3 px-3">
+    <div class="max-w-7xl mx-auto overflow-hidden rounded-2xl border border-[#D4E5EA] shadow-sm">
+      <img src="assets/banners/1000680333.png" alt="أعشابي – صحة من الطبيعة" class="w-full h-auto block" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. INTERACTIVE VIDEO & EVENTS CAROUSEL
+       ========================================================= -->
+  <section id="reelsSection" class="hidden py-8 px-4 max-w-6xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-black text-[#073B78]">🎬 عروض وفيديوهات أعشابي</h2>
+        <p class="text-xs sm:text-sm text-[#607985]">تعرّف على هوية أعشابي ومنتجات تهامة</p>
+      </div>
+      <div class="flex items-center gap-2 self-end sm:self-auto">
+        <button type="button" onclick="prevReel()" class="w-9 h-9 rounded-full bg-white border border-[#12B8C7] text-[#073B78] font-bold flex items-center justify-center shadow-sm">❯</button>
+        <button type="button" onclick="nextReel()" class="w-9 h-9 rounded-full bg-white border border-[#12B8C7] text-[#073B78] font-bold flex items-center justify-center shadow-sm">❮</button>
+      </div>
+    </div>
+
+    <div id="reelCardContainer" class="hala-card overflow-hidden bg-gradient-to-l from-[#062B52] to-[#073B78] text-white border-2 border-[#12B8C7]">
+      <!-- Rendered dynamically by JS -->
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. CATEGORIES SECTION (أقسام المنتجات)
+       ========================================================= -->
+  <section id="categoriesSection" class="py-8 px-4 bg-[#EEF7FA] border-y border-[#D4E5EA]">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-6">
+        <h2 class="text-2xl sm:text-3xl font-black text-[#073B78]">أقسام المنتجات</h2>
+        <div class="w-24 h-1 bg-[#12B8C7] mx-auto mt-2 rounded-full"></div>
+      </div>
+
+      <div id="categoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. MAIN HEADING 1: منتجات أعشابي
+       ========================================================= -->
+  <section id="productsSection" class="py-10 px-4 max-w-7xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-3 border-b border-[#D4E5EA]">
+      <div class="min-w-0">
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-[#073B78]">1. منتجات أعشابي</h2>
+        <p class="text-xs sm:text-sm text-[#607985] mt-1">استعرض المنتجات العشبية والمكملات الغذائية المدرجة في المتجر.</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="activeCategoryPill" class="px-3.5 py-1.5 rounded-full bg-[#E3F5F7] text-[#073B78] text-xs font-extrabold">جميع التشكيلات</span>
+        <button type="button" id="resetFilterBtn" onclick="filterByCategory('الكل')" class="hidden px-3 py-1.5 rounded-full bg-white border border-[#12B8C7] text-[#073B78] text-xs font-bold">عرض الكل</button>
+      </div>
+    </div>
+
+    <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Rendered dynamically -->
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. MAIN HEADING 2: المنتجات الأكثر طلباً وتميّزاً + زر استفسارات المنتجات الذهبي
+       ========================================================= -->
+  <section id="featuredSection" class="py-10 px-4 bg-[#EEF7FA] border-y border-[#D4E5EA]">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-3 border-b border-[#D4E5EA]">
+        <div class="min-w-0">
+          <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-[#073B78]">2. منتجات من الكتالوج</h2>
+          <p class="text-xs sm:text-sm text-[#607985] mt-1">مجموعة من المنتجات المدرجة في كتالوج أعشابي.</p>
+        </div>
+        <a href="#customCakeSection" class="w-full md:w-auto px-6 py-3 btn-hala-gold text-sm sm:text-base flex items-center justify-center gap-2 shadow shrink-0">
+          <span>✨ استفسارات المنتجات 🌿</span>
+        </a>
+      </div>
+
+      <div id="featuredProductsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. CUSTOM CAKE & EXTENDED ORDER DESIGNER (طلب منتج وطلب موسّع)
+       ========================================================= -->
+  <section id="customCakeSection" class="py-10 px-4 max-w-5xl mx-auto">
+    <div class="hala-card p-5 sm:p-8 border-2 border-[#12B8C7] bg-gradient-to-br from-white via-[#F8FCFF] to-[#E3F5F7]/30">
+      <div class="text-center mb-6">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-[#E3F5F7] text-[#073B78] text-xs font-extrabold mb-2">استفسار عن المنتجات</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#073B78]">🌿 طلب منتج وطلب موسّع</h2>
+        <p class="text-xs sm:text-sm text-[#607985] mt-1">أرسل استفسارك عن المنتج والكمية المطلوبة وبيانات التواصل.</p>
+      </div>
+
+      <form id="customCakeForm" onsubmit="submitCustomCakeToCart(event)" class="space-y-5">
+        <div class="rounded-2xl border-2 border-[#12B8C7] bg-gradient-to-l from-[#fffaf0] to-white p-4 space-y-3">
+          <div class="flex items-center gap-2 text-[#8b6425] font-black"><span class="text-xl">✨</span><div><div>استفسارات المنتجات</div><p class="text-[11px] font-medium text-[#607985]">للاستفسار عن المكونات أو التوفر أو طلب الكميات.</p></div></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-extrabold text-[#073B78] mb-1">نوع الاستفسار</label><select id="customOccasionType" class="w-full p-2.5 text-xs border border-[#12B8C7] rounded-xl bg-white"><option>استفسار عن منتج</option><option>التوفر والسعر</option><option>طلب كمية</option><option>الاستفسار عن المكونات</option><option>معلومات العبوة</option><option>استفسار آخر</option></select></div>
+            <div><label class="block text-xs font-extrabold text-[#073B78] mb-1">الكمية المطلوبة</label><input id="customGuestCount" type="number" min="1" placeholder="أدخل الكمية" class="w-full p-2.5 text-xs border border-[#D4E5EA] rounded-xl bg-white"/></div>
+            <div><label class="block text-xs font-extrabold text-[#073B78] mb-1">موعد مناسب للتواصل</label><input id="customEventDate" type="date" class="w-full p-2.5 text-xs border border-[#D4E5EA] rounded-xl bg-white"/></div>
+            <div><label class="block text-xs font-extrabold text-[#073B78] mb-1">المدينة / المنطقة</label><input id="customEventLocation" type="text" placeholder="المدينة أو المنطقة" class="w-full p-2.5 text-xs border border-[#D4E5EA] rounded-xl bg-white"/></div>
+          </div>
+          <div><div class="text-xs font-extrabold text-[#073B78] mb-2">موضوع الاستفسار</div><div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-bold text-[#17364A]">
+            <label class="flex items-center gap-2"><input type="checkbox" name="customEventService" value="التوفر" class="accent-[#12B8C7]"/> التوفر</label>
+            <label class="flex items-center gap-2"><input type="checkbox" name="customEventService" value="المكونات" class="accent-[#12B8C7]"/> المكونات</label>
+            <label class="flex items-center gap-2"><input type="checkbox" name="customEventService" value="مواصفات العبوة" class="accent-[#12B8C7]"/> مواصفات العبوة</label>
+            <label class="flex items-center gap-2"><input type="checkbox" name="customEventService" value="الأسعار" class="accent-[#12B8C7]"/> الأسعار</label>
+            <label class="flex items-center gap-2"><input type="checkbox" name="customEventService" value="طلبات الكميات" class="accent-[#12B8C7]"/> طلبات الكميات</label>
+            <label class="flex items-center gap-2"><input type="checkbox" name="customEventService" value="معلومات أخرى" class="accent-[#12B8C7]"/> معلومات أخرى</label>
+          </div></div>
+          <div><div class="text-xs font-extrabold text-[#073B78] mb-2">فئات المنتجات المطلوبة</div><div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-bold text-[#17364A]"><label class="flex items-center gap-2"><input type="checkbox" name="customRequestedItems" value="الجهاز الهضمي" class="accent-[#12B8C7]"/> الجهاز الهضمي</label><label class="flex items-center gap-2"><input type="checkbox" name="customRequestedItems" value="المسالك البولية" class="accent-[#12B8C7]"/> المسالك البولية</label><label class="flex items-center gap-2"><input type="checkbox" name="customRequestedItems" value="الجهاز التنفسي" class="accent-[#12B8C7]"/> الجهاز التنفسي</label><label class="flex items-center gap-2"><input type="checkbox" name="customRequestedItems" value="القلب والضغط" class="accent-[#12B8C7]"/> القلب والضغط</label><label class="flex items-center gap-2"><input type="checkbox" name="customRequestedItems" value="صحة المرأة" class="accent-[#12B8C7]"/> صحة المرأة</label><label class="flex items-center gap-2"><input type="checkbox" name="customRequestedItems" value="صحة الرجل" class="accent-[#12B8C7]"/> صحة الرجل</label><label class="flex items-center gap-2"><input type="checkbox" name="customRequestedItems" value="النوم والاسترخاء" class="accent-[#12B8C7]"/> النوم والاسترخاء</label><label class="flex items-center gap-2"><input type="checkbox" name="customRequestedItems" value="العناية العامة" class="accent-[#12B8C7]"/> العناية العامة</label></div></div>
+          <div><label class="block text-xs font-extrabold text-[#073B78] mb-1">تفاصيل الاستفسار</label><textarea id="customEventNotes" rows="2" placeholder="اكتب اسم المنتج أو تفاصيل استفسارك..." class="w-full p-2.5 text-xs border border-[#D4E5EA] rounded-xl bg-white"></textarea></div>
+        </div>
+        <div id="dynamicCustomCakeFields" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Rendered dynamically from Admin Custom Builder config -->
+        </div>
+
+        <!-- Reference Image Upload -->
+        <div class="p-4 rounded-2xl bg-[#EEF7FA] border border-dashed border-[#12B8C7]">
+          <label class="block text-xs sm:text-sm font-extrabold text-[#073B78] mb-2">📸 إرفاق صورة للمنتج أو مستند ذي صلة (اختياري)</label>
+          <input type="file" id="customCakeRefImageInput" accept="image/*" onchange="handleCustomCakeRefImage(event)" class="w-full text-xs text-[#17364A] file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#073B78] file:text-white" />
+          <div id="customCakeRefPreviewBox" class="hidden mt-3 flex items-center gap-3">
+            <img id="customCakeRefPreviewImg" alt="نموذج المنتج" class="w-20 h-20 rounded-xl object-cover border border-[#12B8C7]" />
+            <button type="button" onclick="clearCustomCakeRefImage()" class="text-xs text-red-600 font-bold underline">حذف الصورة</button>
+          </div>
+        </div>
+
+        <!-- Extra Line Items -->
+        <div class="p-4 rounded-2xl bg-white border border-[#D4E5EA]">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs sm:text-sm font-extrabold text-[#073B78]">منتجات إضافية إلى الاستفسار</span>
+            <button type="button" onclick="addCustomExtraRow()" class="px-3 py-1 rounded-lg bg-[#E3F5F7] text-[#073B78] text-xs font-extrabold">+ إضافة صنف</button>
+          </div>
+          <div id="customExtraRowsContainer" class="space-y-2"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-[#D4E5EA]">
+          <div class="text-center sm:text-right">
+            <span class="text-xs text-[#607985] block">التكلفة التقديرية المبدئية:</span>
+            <span id="customCakeEstimatedPrice" class="text-xl sm:text-2xl font-black text-[#073B78]">يحدد بعد اعتماد السعر</span>
+          </div>
+          <button type="submit" class="w-full sm:w-auto px-8 py-3.5 btn-hala-primary text-sm sm:text-base shadow-lg">
+            🛒 إضافة الاستفسار إلى السلة
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       9. ABOUT THE SMILE SECTION & STORE COUNTERS
+       ========================================================= -->
+  <section class="py-10 px-4 bg-[#EEF7FA] border-t border-[#D4E5EA]">
+    <div class="max-w-5xl mx-auto hala-card p-6 sm:p-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-5">
+          <div class="w-full rounded-2xl border-2 border-[#12B8C7] shadow bg-white p-1 flex items-center justify-center overflow-hidden">
+            <img id="aboutSmileChefImg" alt="هوية أعشابي" class="w-full h-auto max-h-[340px] sm:max-h-[440px] object-contain object-center rounded-xl" />
+          </div>
+        </div>
+        <div class="md:col-span-7 space-y-4 text-center md:text-right">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#E3F5F7] text-[#073B78] text-xs font-extrabold">أعشابي | AASHABI</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#073B78]">صحة من الطبيعة</h2>
+          <p class="text-xs sm:text-sm md:text-base text-[#17364A] leading-relaxed">
+            في <strong>أعشابي (AASHABI)</strong> نعرض منتجات عشبية ومكملات غذائية وفق بياناتها التعريفية ومكوناتها الواردة في ملفات تهامة المعتمدة.
+          </p>
+          <!-- Editable Store Counters -->
+          <div id="storeCountersGrid" class="grid grid-cols-3 gap-2.5 pt-2">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       10. CUSTOMER REVIEWS AS SOCIAL MEDIA SCREENSHOTS (قبل الفوتر)
+       ========================================================= -->
+  <section id="reviewsSection" class="hidden py-10 px-4 max-w-7xl mx-auto">
+    <div class="text-center mb-6">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-[#E3F5F7] text-[#073B78] text-xs font-extrabold mb-2">💬 آراء وتجارب موثقة</span>
+      <h2 class="text-2xl sm:text-3xl font-black text-[#073B78]">رأي عملائنا على واتساب والسوشيال ميديا</h2>
+      <p class="text-xs sm:text-sm text-[#607985] mt-1">لقطات حقيقية من رسائل وتعليقات عملائنا الكرام (اضغط على أي صورة للتكبير)</p>
+    </div>
+
+    <div id="customerReviewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Rendered dynamically -->
+    </div>
+  </section>
+
+  <!-- =========================================================
+       11. FOOTER (With Optional Visitor Counter & Hidden Admin Gear)
+       ========================================================= -->
+  <footer id="footerSection" class="bg-[#062B52] text-white border-t-4 border-[#12B8C7] pt-10 pb-24 md:pb-10 px-4">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-right">
+      <div class="space-y-3">
+        <div class="flex items-center justify-center md:justify-start gap-3">
+          <img id="footerLogoImg" alt="أعشابي" class="w-12 h-12 rounded-full border-2 border-[#12B8C7] bg-[#F8FCFF] p-0.5 object-contain" />
+          <div>
+            <div class="font-calligraphy text-2xl text-[#BDECEB]">أعشابي</div>
+            <div class="font-script text-base text-white/80">AASHABI</div>
+          </div>
+        </div>
+        <p class="text-xs text-white/80 leading-relaxed">
+          منتجات عشبية ومكملات غذائية من تهامة للصناعات الدوائية والمستلزمات الطبية.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-base font-extrabold text-[#BDECEB]">روابط سريعة</h3>
+        <div class="flex flex-col gap-1.5 text-xs text-white/85">
+          <a href="#productsSection" class="hover:text-[#BDECEB]">المنتجات العشبية</a>
+          <a href="#customCakeSection" class="hover:text-[#BDECEB]">طلب منتج</a>
+          <a href="#reviewsSection" class="hover:text-[#BDECEB]">آراء العملاء</a>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-base font-extrabold text-[#BDECEB]">تواصل معنا مباشرة</h3>
+        <a id="footerWhatsappLink" href="#" target="_blank" rel="noopener" class="hidden inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#20b968] hover:bg-[#159b54] text-white text-xs font-extrabold shadow">
+          <span>💬</span>
+          <span dir="ltr">00967 771 211 154</span>
+        </a>
+        <!-- Visitor Counter in Footer (Hidden by default unless enabled in Admin) -->
+        <div id="footerVisitorCounterBox" class="hidden pt-2">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-[#12B8C7]/40 text-xs text-[#BDECEB]">
+            <span>👁️ عدد زوار المتجر:</span>
+            <strong id="footerVisitorCountText" class="font-extrabold">0</strong>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-8 pt-5 border-t border-white/15 flex items-center justify-between text-xs text-white/70">
+      <span>جميع الحقوق محفوظة © أعشابي - AASHABI</span>
+      <div class="flex items-center gap-2">
+        <a href="guide.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-white/10 border border-[#12B8C7]/50 text-[#BDECEB] font-bold">📘 دليل الاستخدام والدعم</a>
+        <button type="button" onclick="openAdminGate()" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-white/70 hover:text-[#BDECEB]" title="الإعدادات" aria-label="الإعدادات">
+        ⚙️
+        </button>
+      </div>
+    </div>
+    <div id="footerBannerSection" class="hidden mt-8 -mx-4">
+      <img id="footerBannerImg" alt="بانر أعشابي أسفل الصفحة" class="w-full h-auto max-h-[300px] object-cover block" />
+    </div>
+    <div class="max-w-7xl mx-auto mt-8 pt-5 border-t border-white/20 text-center text-xs leading-7 text-white/85">
+      <strong class="text-white">تهامة للصناعات الدوائية والمستلزمات الطبية</strong><br />
+      TAHAMA Pharmaceutical Industries &amp; Medical Supplies<br />
+      بلد التصنيع: جمهورية مصر العربية
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       12. MOBILE FIXED BOTTOM NAVIGATION BAR
+       ========================================================= -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#062B52] border-t-2 border-[#12B8C7] grid grid-cols-4 text-white text-[11px] font-bold">
+    <a href="#topBannerSection" onclick="filterByCategory('الكل')" class="py-2.5 flex flex-col items-center justify-center gap-0.5 hover:text-[#BDECEB]">
+      <span class="text-base">🏠</span>
+      <span>الرئيسية</span>
+    </a>
+    <a href="#customCakeSection" class="py-2.5 flex flex-col items-center justify-center gap-0.5 hover:text-[#BDECEB]">
+      <span class="text-base">🌿</span>
+      <span>استفسارات المنتجات</span>
+    </a>
+    <button type="button" onclick="openCartDrawer()" class="relative py-2.5 flex flex-col items-center justify-center gap-0.5 hover:text-[#BDECEB]">
+      <span class="text-base">🛒</span>
+      <span>السلة</span>
+      <span id="mobileNavCartBadge" class="absolute top-1.5 right-1/2 translate-x-4 min-w-[18px] h-[18px] px-1 rounded-full bg-[#12B8C7] text-[#062B52] text-[10px] font-black flex items-center justify-center">0</span>
+    </button>
+    <button type="button" onclick="openCustomerAccountModal()" class="py-2.5 flex flex-col items-center justify-center gap-0.5 hover:text-[#BDECEB]">
+      <span class="text-base">👤</span>
+      <span>حسابي</span>
+    </button>
+  </nav>
+
+  <!-- =========================================================
+       13. CART & CHECKOUT DRAWER (KURAIMI, JAIB, RECEIPT, GPS, WHATSAPP)
+       ========================================================= -->
+  <div id="cartDrawerBackdrop" onclick="closeCartDrawer()" class="fixed inset-0 bg-black/60 z-50 hidden"></div>
+  <aside id="cartDrawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-[#F8FCFF] z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col border-r-2 border-[#12B8C7]">
+    <div class="hala-header p-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">🛒</span>
+        <h3 class="font-black text-base sm:text-lg text-white">سلة المشتريات وإتمام الطلب</h3>
+      </div>
+      <button type="button" onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-white/15 text-white font-bold flex items-center justify-center">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 space-y-4">
+      <!-- Cart Items List -->
+      <div id="cartItemsContainer" class="space-y-2.5"></div>
+
+      <!-- Checkout Form -->
+      <form id="checkoutForm" onsubmit="submitOrderViaWhatsApp(event)" class="space-y-3.5 pt-3 border-t border-[#D4E5EA]">
+        <h4 class="font-extrabold text-sm text-[#073B78]">📋 بيانات العميل والتوصيل</h4>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">اسم المشتري الكامل *</label>
+          <input type="text" id="checkoutNameInput" required placeholder="أدخل اسمك الكريم" class="w-full p-2.5 text-xs sm:text-sm border border-[#D4E5EA] rounded-xl" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">رقم الجوال / الواتساب *</label>
+          <input type="tel" id="checkoutPhoneInput" required placeholder="مثال: 77xxxxxxx" class="w-full p-2.5 text-xs sm:text-sm border border-[#D4E5EA] rounded-xl" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold mb-1">اسم المستلم (اختياري)</label>
+            <input type="text" id="checkoutRecipientInput" placeholder="إذا كان هدية لشخص آخر" class="w-full p-2.5 text-xs border border-[#D4E5EA] rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">موعد التسليم المطلوب *</label>
+            <input type="datetime-local" id="checkoutDeliveryTimeInput" required class="w-full p-2.5 text-xs border border-[#D4E5EA] rounded-xl" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">عنوان التوصيل بالتفصيل *</label>
+          <input type="text" id="checkoutAddressInput" required placeholder="المدينة - الحي - الشارع - أقرب معلم" class="w-full p-2.5 text-xs sm:text-sm border border-[#D4E5EA] rounded-xl" />
+        </div>
+
+        <!-- Dynamic Voucher & Delivery Fields Configured by Admin -->
+        <div id="checkoutVoucherFieldsContainer" class="space-y-2.5"></div>
+
+        <!-- GPS Pin Capture -->
+        <div class="p-3 rounded-xl bg-[#EEF7FA] border border-[#12B8C7]/50 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-[#073B78]">📍 تحديد الموقع على الخريطة للتوصيل</div>
+            <div id="gpsStatusText" class="text-[11px] text-[#607985] truncate">اضغط لالتقاط رابط موقعك الجغرافي</div>
+          </div>
+          <button type="button" onclick="captureCustomerGPS()" class="px-3 py-1.5 rounded-lg btn-hala-gold text-xs shrink-0">تحديد موقعي</button>
+        </div>
+
+        <!-- Dynamic Custom Checkout Fields from Admin -->
+        <div id="checkoutDynamicFieldsContainer" class="space-y-2.5"></div>
+
+        <!-- Payment Gateway Selection -->
+        <div class="pt-2 border-t border-[#D4E5EA] space-y-2.5">
+          <label class="block text-xs font-extrabold text-[#073B78]">💳 طريقة السداد:</label>
+          <select id="checkoutPaymentMethod" onchange="handlePaymentMethodChange()" class="w-full p-2.5 text-xs sm:text-sm font-bold border border-[#12B8C7] rounded-xl bg-white">
+            <option value="الكريمي">🏦 بنك الكريمي (إيداع / حاسب)</option>
+            <option value="محفظة جيب">📱 محفظة جيب (Jaib)</option>
+            <option id="split50OptionEl" value="دفع 50% مقدم و 50% عند الاستلام">⚖️ دفع 50% مقدم (عربون) و 50% عند الاستلام</option>
+            <option id="codOptionEl" value="الدفع عند الاستلام">💵 الدفع عند الاستلام</option>
+          </select>
+
+          <div id="paymentAccountDetailsBox" class="p-3 rounded-xl bg-[#E3F5F7]/60 border border-[#12B8C7] text-xs space-y-1">
+            <!-- Dynamic payment account info -->
+          </div>
+
+          <!-- Transfer Receipt Image Upload -->
+          <div id="transferReceiptUploadSection" class="p-3 rounded-xl bg-white border border-dashed border-[#073B78] space-y-2">
+            <label class="block text-xs font-extrabold text-[#073B78]">🧾 إرفاق صورة سند الحوالة لتأكيد السداد:</label>
+            <input type="file" id="checkoutReceiptFileInput" accept="image/*" onchange="handleReceiptImageUpload(event)" class="w-full text-xs" />
+            <img id="checkoutReceiptPreview" alt="معاينة السند" class="hidden w-full max-h-36 object-contain rounded-lg border border-[#D4E5EA]" />
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#062B52] text-white flex items-center justify-between">
+          <span class="text-xs font-bold">الإجمالي الكلي:</span>
+          <span id="cartTotalAmountText" class="text-lg font-black text-[#BDECEB]">0 ر.ي</span>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#20b968] hover:bg-[#159b54] text-white font-black text-sm shadow-lg flex items-center justify-center gap-2">
+          <span>💬 إرسال الطلب وتأكيده عبر واتساب</span>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       14. IMAGE LIGHTBOX MODAL (For Reviews & Transfer Receipts)
+       ========================================================= -->
+  <div id="imageLightboxModal" onclick="closeImageLightbox()" class="fixed inset-0 bg-black/80 z-[60] hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-lg w-full overflow-hidden border-2 border-[#12B8C7] shadow-2xl">
+      <div class="hala-header px-4 py-3 flex items-center justify-between">
+        <span id="lightboxCaption" class="text-xs sm:text-sm font-bold text-white truncate">معاينة الصورة</span>
+        <button type="button" onclick="closeImageLightbox()" class="w-7 h-7 rounded-full bg-white/20 text-white text-xs font-bold">✕</button>
+      </div>
+      <div class="p-3 bg-[#F8FCFF] flex items-center justify-center">
+        <img id="lightboxImg" alt="معاينة" class="max-h-[75vh] w-auto object-contain rounded-xl" />
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       15. CUSTOMER ACCOUNT & ORDER TRACKING MODAL
+       ========================================================= -->
+  <div id="customerAccountModal" onclick="closeCustomerAccountModal()" class="fixed inset-0 bg-black/70 z-[60] hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-[#F8FCFF] rounded-3xl max-w-md w-full overflow-hidden border-2 border-[#12B8C7] shadow-2xl">
+      <div class="hala-header px-4 py-3.5 flex items-center justify-between">
+        <span class="font-black text-sm text-[#BDECEB]">👤 حسابي ومتابعة الطلبات</span>
+        <button type="button" onclick="closeCustomerAccountModal()" class="w-7 h-7 rounded-full bg-white/20 text-white text-xs font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <p class="text-[#17364A] font-semibold">أدخلي رقم الجوال المسجل في الطلب لعرض حالة طلباتك السابقة والحالية:</p>
+        <div class="flex gap-2">
+          <input type="tel" id="lookupCustomerPhoneInput" placeholder="أدخل رقم الجوال (مثال: 77xxxxxxx)" class="flex-1 p-2.5 border border-[#D4E5EA] rounded-xl bg-white" />
+          <button type="button" onclick="lookupCustomerOrders()" class="px-4 py-2.5 btn-hala-primary">بحث</button>
+        </div>
+        <div id="customerLookupResults" class="space-y-2 max-h-64 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       16. SECRET ADMIN GATE MODAL
+       ========================================================= -->
+  <div id="adminGateModal" onclick="closeAdminGate()" class="fixed inset-0 bg-black/80 z-[70] hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-[#F8FCFF] rounded-3xl max-w-sm w-full overflow-hidden border-2 border-[#12B8C7] shadow-2xl">
+      <div class="hala-header px-4 py-3.5 flex items-center justify-between">
+        <span class="font-black text-sm text-[#BDECEB]">🔐 دخول لوحة تحكم الإدارة</span>
+        <button type="button" onclick="closeAdminGate()" class="w-7 h-7 rounded-full bg-white/20 text-white text-xs font-bold">✕</button>
+      </div>
+      <form onsubmit="verifyAdminPassword(event)" class="p-5 space-y-4 text-xs">
+        <div>
+          <label class="block font-extrabold text-[#073B78] mb-1.5">كلمة مرور الإدارة:</label>
+          <input type="password" id="adminPasswordInput" required placeholder="أدخل رمز الدخول السري" class="w-full p-3 border border-[#12B8C7] rounded-xl bg-white text-center font-bold tracking-widest" />
+        </div>
+        <div id="adminGateErrorMsg" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 font-bold text-center"></div>
+        <button type="submit" class="w-full py-3 btn-hala-primary text-sm">دخول لوحة التحكم 👑</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       17. FULL-SCREEN ADMIN DASHBOARD OVERLAY
+       ========================================================= -->
+  <div id="adminDashboardOverlay" class="fixed inset-0 bg-[#F8FCFF] z-[80] hidden flex-col overflow-y-auto">
+    <div class="hala-header px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 shrink-0 shadow-md">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl">👑</span>
+        <div>
+          <h2 class="font-black text-base sm:text-lg text-[#BDECEB]">لوحة تحكم أعشابي الشاملة</h2>
+          <p class="text-[11px] text-white/80">إدارة المتجر، الذكاء الاصطناعي، الطلبات، والعملاء</p>
+        </div>
+        <a href="guide.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-white/15 border border-[#12B8C7] text-[#ffe7b0] text-xs font-extrabold">📘 دليل الاستخدام والدعم</a>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <span class="px-3 py-1.5 rounded-full bg-white/15 border border-[#12B8C7]/60 text-xs font-extrabold text-[#BDECEB]">
+          👁️ الزوار: <strong id="adminTopVisitorCount">0</strong>
+        </span>
+        <button type="button" onclick="closeAdminDashboard()" class="px-4 py-2 rounded-xl btn-hala-gold text-xs font-black">
+          معاينة المتجر 🏬
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Tabs Navigation (Organized Button Grid) -->
+    <div class="bg-[#EEF7FA] border-b border-[#D4E5EA] px-3 py-3">
+      <div class="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+        <button type="button" onclick="switchAdminTab('orders')" data-tab="orders" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center btn-hala-primary">📦 الطلبات والسندات والتوصيل</button>
+        <button type="button" onclick="switchAdminTab('vouchers')" data-tab="vouchers" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">📄 إعدادات السندات والتوصيل</button>
+        <button type="button" onclick="switchAdminTab('products')" data-tab="products" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">🌿 المنتجات وإزالة الخلفية AI</button>
+        <button type="button" onclick="switchAdminTab('reels')" data-tab="reels" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">🎬 الفيديوهات الترويجية</button>
+        <button type="button" onclick="switchAdminTab('aiSocial')" data-tab="aiSocial" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">🚀 Gemini, Flow والسوشيال ميديا</button>
+        <button type="button" onclick="switchAdminTab('pagesFields')" data-tab="pagesFields" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">🗂️ الأقسام وحقول الطلب</button>
+        <button type="button" onclick="switchAdminTab('customBuilder')" data-tab="customBuilder" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">✨ حقول طلب المنتج</button>
+        <button type="button" onclick="switchAdminTab('customers')" data-tab="customers" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">👥 قاعدة بيانات العملاء والمواقع</button>
+        <button type="button" onclick="switchAdminTab('settings')" data-tab="settings" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">⚙️ الهوية، الدفع، والأمان</button>
+        <button type="button" onclick="switchAdminTab('support')" data-tab="support" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">🆘 الدعم الفني</button>
+      </div>
+    </div>
+
+    <!-- Admin Content Body -->
+    <div class="flex-none p-4 sm:p-6 max-w-6xl w-full mx-auto space-y-6">
+
+      <!-- TAB 1: ORDERS & DELIVERY RECEIPT VOUCHERS -->
+      <div id="adminTab-orders" class="admin-tab-panel space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-black text-[#073B78]">📦 إدارة الطلبات وسندات الحوالة والاستلام</h3>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="previewSampleDeliveryVoucher()" class="px-3.5 py-1.5 btn-hala-gold text-xs font-extrabold">📄 معاينة سند استلام تجريبي</button>
+            <span id="adminOrdersCountBadge" class="px-3 py-1 rounded-full bg-[#E3F5F7] text-[#073B78] text-xs font-extrabold">0 طلب</span>
+          </div>
+        </div>
+        <div id="adminOrdersList" class="space-y-4"></div>
+      </div>
+
+      <!-- TAB 1B: VOUCHERS & DELIVERY SETTINGS -->
+      <div id="adminTab-vouchers" class="admin-tab-panel hidden space-y-6">
+        <div class="hala-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#D4E5EA] pb-3">
+            <div>
+              <h3 class="text-lg font-black text-[#073B78]">📄 إعدادات السندات والتوصيل</h3>
+              <p class="text-xs text-[#607985]">إضافة، حذف، تفعيل/إيقاف، والتحكم بإظهار حقول السند للعميل أو للإدارة فقط</p>
+            </div>
+            <button type="button" onclick="previewSampleDeliveryVoucher()" class="px-4 py-2 btn-hala-gold text-xs font-extrabold">👁️ معاينة سند الاستلام وتجربة إصدار سند</button>
+          </div>
+
+          <!-- Voucher Header & Delivery Fee Settings -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div>
+              <label class="block font-bold mb-1">عنوان سند الاستلام الرسمي:</label>
+              <input type="text" id="voucherHeaderTitleInput" class="w-full p-2.5 border border-[#D4E5EA] rounded-xl" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">رسوم التوصيل الافتراضية (ر.ي):</label>
+              <input type="number" id="voucherDefaultFeeInput" class="w-full p-2.5 border border-[#D4E5EA] rounded-xl" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">ملاحظة تذييل السند:</label>
+              <input type="text" id="voucherFooterNoteInput" class="w-full p-2.5 border border-[#D4E5EA] rounded-xl" />
+            </div>
+          </div>
+          <button type="button" onclick="saveVoucherGeneralSettings()" class="px-5 py-2 btn-hala-primary text-xs">💾 حفظ إعدادات السند العامة</button>
+        </div>
+
+        <!-- Add New Voucher/Delivery Field -->
+        <div class="hala-card p-5 space-y-4">
+          <h4 class="font-black text-base text-[#073B78]">➕ إضافة حقل جديد للسند والتوصيل</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            <input type="text" id="newVoucherFieldLabel" placeholder="اسم الحقل (مثال: اسم موظف التوصيل)" class="p-2.5 border border-[#D4E5EA] rounded-xl" />
+            <select id="newVoucherFieldType" class="p-2.5 border border-[#D4E5EA] rounded-xl bg-white">
+              <option value="text">نص قصير</option>
+              <option value="tel">رقم هاتف</option>
+              <option value="datetime">تاريخ ووقت</option>
+              <option value="number">رقم / مبلغ</option>
+            </select>
+            <input type="text" id="newVoucherFieldDefault" placeholder="قيمة افتراضية أو نص توضيحي" class="p-2.5 border border-[#D4E5EA] rounded-xl" />
+            <select id="newVoucherFieldAudience" class="p-2.5 border border-[#D4E5EA] rounded-xl bg-white">
+              <option value="both">يظهر للعميل وفي السند</option>
+              <option value="admin">للإدارة والسند فقط (مخفي عن العميل)</option>
+            </select>
+          </div>
+          <button type="button" onclick="addVoucherDeliveryField()" class="px-5 py-2.5 btn-hala-gold text-xs">+ إضافة الحقل إلى السند والتوصيل</button>
+
+          <!-- Existing Voucher & Delivery Fields List -->
+          <div class="pt-3 border-t border-[#D4E5EA] space-y-2">
+            <div class="text-xs font-extrabold text-[#073B78]">📋 حقول السند والتوصيل الحالية (تفعيل / إظهار للعميل / ترتيب / حذف):</div>
+            <div id="adminVoucherFieldsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PRODUCTS & AI BACKGROUND REMOVAL -->
+      <div id="adminTab-products" class="admin-tab-panel hidden space-y-6">
+        <div class="hala-card p-5 space-y-4">
+          <h3 class="text-lg font-black text-[#073B78]">➕ إضافة منتج جديد مع إزالة الخلفية والذكاء الاصطناعي</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold mb-1">1. صورة المنتج *</label>
+                <input type="file" id="newProdImageInput" accept="image/*" onchange="handleNewProductImageUpload(event)" class="w-full text-xs" />
+              </div>
+              <label class="flex items-center gap-2 text-xs font-extrabold text-[#073B78] cursor-pointer">
+                <input type="checkbox" id="removeBgToggle" checked onchange="reprocessProductImageBg()" class="w-4 h-4 accent-[#073B78]" />
+                <span>✨ إزالة خلفية الصورة تلقائياً (تحويل لصورة منتج بدون خلفية)</span>
+              </label>
+              <div id="newProdImagePreviewWrap" class="hidden p-3 rounded-xl bg-[#EEF7FA] border border-[#12B8C7] text-center">
+                <img id="newProdImagePreview" alt="معاينة المنتج" class="h-40 mx-auto object-contain" />
+              </div>
+              <button type="button" onclick="aiSuggestProductInfo()" class="w-full py-2.5 btn-hala-gold text-xs flex items-center justify-center gap-1.5">
+                <span>🤖 اقتراح اسم ووصف المنتج بالذكاء الاصطناعي</span>
+              </button>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold mb-1">اسم المنتج *</label>
+                <input type="text" id="newProdName" placeholder="أدخل اسم المنتج المعتمد" class="w-full p-2.5 text-xs border border-[#D4E5EA] rounded-xl" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-bold mb-1">السعر (ريال يمني) *</label>
+                  <input type="number" id="newProdPrice" placeholder="18000" class="w-full p-2.5 text-xs border border-[#D4E5EA] rounded-xl" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">القسم *</label>
+                  <select id="newProdCategory" class="w-full p-2.5 text-xs border border-[#D4E5EA] rounded-xl bg-white"></select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">وصف المنتج</label>
+                <textarea id="newProdDesc" rows="3" placeholder="اكتب وصفاً شهياً أو استخدم زر الذكاء الاصطناعي..." class="w-full p-2.5 text-xs border border-[#D4E5EA] rounded-xl"></textarea>
+              </div>
+              <label class="flex items-center gap-2 text-xs font-bold text-[#073B78]">
+                <input type="checkbox" id="newProdFeatured" checked class="w-4 h-4 accent-[#073B78]" />
+                <span>عرض في قسم "الأكثر طلباً وتميّزاً"</span>
