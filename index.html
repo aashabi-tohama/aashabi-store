@@ -913,7 +913,7 @@
       </div>
       <div id="adminTab-consultations" class="admin-tab-panel hidden space-y-5"><div class="hala-card p-5 space-y-4">
        <div><h3 class="text-xl font-black text-[#073B78]">🩺 الاستشارات والاستبيانات الصحية</h3><p class="text-xs text-[#607985] mt-1">عرض الاستبيانات متاح لحساب store_admin فقط.</p></div>
-       <form id="medicalAdminLoginForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3"><input id="medicalAdminEmail" type="email" required autocomplete="username" placeholder="البريد الإلكتروني الإداري" class="rounded-xl border p-3 text-sm"><input id="medicalAdminPassword" type="password" required autocomplete="current-password" placeholder="كلمة مرور Supabase" class="rounded-xl border p-3 text-sm"><button type="submit" class="rounded-xl btn-hala-primary p-3 text-sm">دخول آمن</button></form>
+       <div class="flex flex-wrap items-center gap-2"><span class="text-xs text-emerald-700 font-bold">يتم التحقق برمز دخول لوحة الإدارة فقط.</span><button type="button" onclick="loadAdminMedicalConsultations()" class="rounded-xl btn-hala-primary px-4 py-3 text-sm">تحديث الاستبيانات</button></div>
        <div id="medicalAdminStatus" class="text-sm text-[#607985]" role="status">سجّل الدخول لعرض الاستبيانات.</div><div id="medicalAdminList" class="space-y-3"></div>
       </div></div>
 
@@ -1548,6 +1548,7 @@
     const HALA_SUPABASE_REF = 'epyponxkcoeyerepgvhh';
     const HALA_VIDEO_BUCKET = 'hala-media';
     const AASHABI_IMAGE_BUCKET = 'aashabi-media';
+    const AASHABI_ADMIN_FUNCTION_URL = AASHABI_SUPABASE_URL + '/functions/v1/aashabi-admin';
     const HALA_VIDEO_MAX_BYTES = 50 * 1024 * 1024;
     const halaSupabase = null; // Legacy Hala storage is intentionally disabled; Aashabi images use their own bucket and authenticated client.
 
@@ -1593,13 +1594,10 @@
     }
     function medEscape(v){return String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
     async function loadAdminMedicalConsultations() {
-      const status=document.getElementById('medicalAdminStatus'),list=document.getElementById('medicalAdminList');if(!aashabiSupabase){status.textContent='تعذر الاتصال بقاعدة البيانات.';return;}
-      const {data:sd}=await aashabiSupabase.auth.getSession();if(!sd.session){status.textContent='يلزم تسجيل الدخول بحساب إداري معتمد في Supabase.';list.innerHTML='';return;}
-      const {data:profile,error:pe}=await aashabiSupabase.from('admin_profiles').select('role').eq('user_id',sd.session.user.id).maybeSingle();
-      if(pe||!profile||profile.role!=='store_admin'){status.textContent='الحساب غير مخوّل. يلزم تعيين دور store_admin.';list.innerHTML='';return;}
-      status.textContent='تم التحقق من الصلاحية؛ جارٍ تحميل الاستبيانات...';
-      const {data,error}=await aashabiSupabase.from('medical_consultations').select('*').order('created_at',{ascending:false}).limit(50);if(error){status.textContent='تعذر التحميل: '+error.message;return;}
-      status.textContent='عدد الاستبيانات: '+(data||[]).length;
+      const status=document.getElementById('medicalAdminStatus'),list=document.getElementById('medicalAdminList');
+      if(!sessionStorage.getItem('aashabi_admin_code')){status.textContent='افتح لوحة الإدارة برمز الدخول أولاً.';list.innerHTML='';return;}
+      status.textContent='تم التحقق من رمز الإدارة؛ جارٍ تحميل الاستبيانات...';
+      let data=[];try{const result=await callAashabiAdmin('get_consultations');data=result.data||[];}catch(error){status.textContent='تعذر التحميل: '+error.message;return;}
       list.innerHTML=(data||[]).map(r=>'<article class="rounded-xl border p-4 '+((r.red_flags||[]).length?'border-red-300 bg-red-50':'border-[#D4E5EA] bg-white')+'"><b>'+medEscape(r.customer_name||'بدون اسم')+'</b><span class="text-xs mr-3">'+((r.red_flags||[]).length?'إحالة عاجلة':'مراجعة صيدلانية')+'</span><p class="text-xs mt-2">'+medEscape(new Date(r.created_at).toLocaleString('ar-EG'))+' • '+medEscape(r.age_band)+' • '+medEscape(r.contact_phone||'لا يوجد هاتف')+'</p><p class="text-sm mt-2">'+medEscape((r.symptoms||[]).join('، '))+'</p><p class="text-xs mt-2">الأمراض: '+medEscape(r.medical_conditions||'غير مذكور')+' | الأدوية: '+medEscape(r.current_medications||'غير مذكور')+' | الحساسية: '+medEscape(r.known_allergies||'غير مذكور')+'</p><p class="text-xs mt-2">علامات الخطر: '+medEscape((r.red_flags||[]).join('، ')||'لا توجد')+'</p></article>').join('')||'<p class="text-sm">لا توجد استبيانات.</p>';
     }
     async function signInMedicalAdmin(event) {
@@ -2551,27 +2549,21 @@
       return data?.session || null;
     }
 
-    // Aashabi image uploads use the authenticated Aashabi project only.
-    async function ensureHalaStorageSession() {
-      if (!aashabiSupabase) throw new Error('اتصال قاعدة أعشابي غير متاح.');
-      const { data, error } = await aashabiSupabase.auth.getSession();
-      if (error) throw new Error('تعذر قراءة جلسة المدير: ' + error.message);
-      const session = data?.session;
-      if (!session) throw new Error('سجّل الدخول أولاً من تبويب الاستشارات بحساب مدير المتجر في Supabase، ثم أعد رفع الصورة.');
-      const { data: profile, error: profileError } = await aashabiSupabase.from('admin_profiles').select('role').eq('user_id', session.user.id).maybeSingle();
-      if (profileError || profile?.role !== 'store_admin') throw new Error('الحساب الحالي لا يملك صلاحية مدير المتجر (store_admin) لرفع الصور.');
-      return session;
+    async function callAashabiAdmin(action, fields = {}, codeOverride = null) {
+      const code=codeOverride||sessionStorage.getItem('aashabi_admin_code')||'';
+      if(!code)throw new Error('افتح لوحة الإدارة برمز الدخول أولاً.');
+      const body=new FormData();body.append('action',action);body.append('code',code);
+      Object.entries(fields).forEach(([key,value])=>{if(value instanceof Blob)body.append(key,value);else if(value!==undefined&&value!==null)body.append(key,String(value));});
+      const response=await fetch(AASHABI_ADMIN_FUNCTION_URL,{method:'POST',body});
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(result.error||'تعذر تنفيذ العملية الإدارية.');
+      return result;
     }
-
-    async function uploadHalaImage(file, folder = 'images') {
-      if (!file || !file.type?.startsWith('image/')) throw new Error('الملف المحدد ليس صورة صالحة.');
-      if (file.size > 10 * 1024 * 1024) throw new Error('حجم الصورة يجب ألا يتجاوز 10 ميجابايت.');
-      await ensureHalaStorageSession();
-      const ext = (file.name || '').split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || (file.type.split('/')[1] || 'jpg').replace(/[^a-z0-9]/g, '');
-      const path = folder + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 10) + '.' + ext;
-      const { error } = await aashabiSupabase.storage.from(AASHABI_IMAGE_BUCKET).upload(path, file, { cacheControl: '31536000', upsert: false, contentType: file.type });
-      if (error) throw error;
-      return aashabiSupabase.storage.from(AASHABI_IMAGE_BUCKET).getPublicUrl(path).data.publicUrl;
+    async function ensureHalaStorageSession(){if(!sessionStorage.getItem('aashabi_admin_code'))throw new Error('افتح لوحة الإدارة برمز الدخول أولاً.');await callAashabiAdmin('verify');return true;}
+    async function uploadHalaImage(file,folder='images'){
+      if(!file||!file.type?.startsWith('image/'))throw new Error('الملف المحدد ليس صورة صالحة.');
+      if(file.size>10*1024*1024)throw new Error('حجم الصورة يجب ألا يتجاوز 10 ميجابايت.');
+      const result=await callAashabiAdmin('upload_image',{file,folder});return result.url;
     }
 
     async function uploadHalaImageDataUrl(dataUrl, folder = 'images/migrated') {
@@ -3069,7 +3061,7 @@
     window.addEventListener('DOMContentLoaded', async () => {
       const mf=document.getElementById('medicalQuestionnaireForm');if(mf)mf.addEventListener('submit',submitMedicalQuestionnaire);
       const ma=document.getElementById('medicalHealthArea');if(ma)ma.addEventListener('change',updateMedicalCandidates);
-      const ml=document.getElementById('medicalAdminLoginForm');if(ml)ml.addEventListener('submit',signInMedicalAdmin);
+      // لا يوجد تسجيل دخول بالبريد؛ جميع العمليات الإدارية تستخدم رمز البوابة الموحد.
       try {
         await loadStorefrontIdentitySettings();
         // Show the saved/default AASHABI branding immediately while catalog data loads.
@@ -4022,29 +4014,20 @@
       }
     }
 
-    // لوحة الإدارة بكلمة مرور واحدة يحددها مالك المتجر.
-    // تنبيه: هذه بوابة واجهة أمامية وليست مصادقة آمنة للبيانات الحساسة.
-    const AASHABI_ADMIN_PASSWORD = 'hala2026';
     async function verifyAdminPassword(event) {
       if (event) event.preventDefault();
-      const input = document.getElementById('adminPasswordInput')?.value || '';
-      const err = document.getElementById('adminGateErrorMsg');
-      const submit = document.querySelector('#adminGateModal button[type="submit"]');
-      if (submit) { submit.disabled = true; submit.textContent = 'جارٍ التحقق...'; }
-      if (input === AASHABI_ADMIN_PASSWORD) {
-        if (err) err.classList.add('hidden');
-        closeAdminGate();
-        openAdminDashboard();
-        if (typeof refreshAllAdminViews === 'function') {
-          try { refreshAllAdminViews(); } catch (e) { console.warn('Admin view refresh:', e); }
-        }
-      } else if (err) {
-        err.textContent = 'كلمة المرور غير صحيحة';
-        err.classList.remove('hidden');
-      }
-      if (submit) { submit.disabled = false; submit.textContent = 'دخول لوحة التحكم 👑'; }
-      const inputEl = document.getElementById('adminPasswordInput');
-      if (inputEl) inputEl.value = '';
+      const input=document.getElementById('adminPasswordInput')?.value||'';
+      const err=document.getElementById('adminGateErrorMsg');
+      const submit=document.querySelector('#adminGateModal button[type="submit"]');
+      if(submit){submit.disabled=true;submit.textContent='جارٍ التحقق...';}
+      try {
+        await callAashabiAdmin('verify',{},input);
+        sessionStorage.setItem('aashabi_admin_code',input);
+        if(err)err.classList.add('hidden');
+        closeAdminGate();openAdminDashboard();
+        if(typeof refreshAllAdminViews==='function'){try{refreshAllAdminViews();}catch(e){console.warn(e);}}
+      } catch(e) {if(err){err.textContent=e.message||'رمز الإدارة غير صحيح';err.classList.remove('hidden');}}
+      finally {if(submit){submit.disabled=false;submit.textContent='دخول لوحة التحكم 👑';}const el=document.getElementById('adminPasswordInput');if(el)el.value='';}
     }
 
     function openAdminDashboard() {
@@ -4142,13 +4125,12 @@
     async function saveStorefrontIdentitySettings() {
       const status=document.getElementById('storefrontSettingsStatus');
       try {
-       if(!aashabiSupabase) throw new Error('اتصال قاعدة أعشابي غير متاح.');
-       const {data:userData,error:userError}=await aashabiSupabase.auth.getUser();if(userError||!userData?.user)throw new Error('سجّل الدخول بحساب مدير المتجر أولاً من تبويب الاستشارات.');
-       const {data:profile,error:profileError}=await aashabiSupabase.from('admin_profiles').select('role').eq('user_id',userData.user.id).maybeSingle();if(profileError||profile?.role!=='store_admin')throw new Error('هذا الحساب غير مفعّل بصلاحية store_admin.');
+ 
+       if(!sessionStorage.getItem('aashabi_admin_code')) throw new Error('افتح لوحة الإدارة برمز الدخول أولاً.');
        const q=JSON.parse(document.getElementById('identityContentJson').value);
        const settings={siteName:document.getElementById('identitySiteName').value.trim(),description:document.getElementById('identityDescription').value.trim(),heroTitle:document.getElementById('identityHeroTitle').value,heroSubtitle:document.getElementById('identityHeroSubtitle').value,loadingText:document.getElementById('identityLoadingText').value,loadingSubtext:document.getElementById('identityLoadingSubtext').value,manufacturerArabic:document.getElementById('identityManufacturerArabic').value,manufacturerEnglish:document.getElementById('identityManufacturerEnglish').value,navigation:{questionnaire:document.getElementById('identityNavQuestionnaire').value,productInquiry:document.getElementById('identityNavProductInquiry').value,categories:document.getElementById('identityNavCategories').value,products:document.getElementById('identityNavProducts').value,identity:document.getElementById('identityNavIdentity').value,reviews:document.getElementById('identityNavReviews').value,contact:document.getElementById('identityNavContact').value},colors:{primary:document.getElementById('identityColorPrimary').value,secondary:document.getElementById('identityColorSecondary').value,button:document.getElementById('identityColorButton').value,accent:document.getElementById('identityColorAccent').value,background:document.getElementById('identityColorBackground').value,surface:document.getElementById('identityColorSurface').value,text:document.getElementById('identityColorText').value,muted:document.getElementById('identityColorMuted').value,warning:document.getElementById('identityColorWarning').value,danger:document.getElementById('identityColorDanger').value},questionnaire:q,textOverrides:q.textOverrides||{}};
        delete settings.questionnaire.textOverrides;
-       const {error}=await aashabiSupabase.from('storefront_settings').upsert({id:'main',settings,updated_by:userData.user.id},{onConflict:'id'});if(error)throw error;
+       await callAashabiAdmin('save_identity',{settings:JSON.stringify(settings)});
        aashabiIdentitySettings=mergeAashabiIdentity(AASHABI_IDENTITY_DEFAULTS,settings);applyStorefrontIdentitySettings();if(status)status.textContent='تم حفظ الإعدادات وتطبيقها بنجاح على المتجر.';
       } catch(error) {if(status)status.textContent='تعذر الحفظ: '+(error.message||'تحقق من البيانات والصلاحيات.');}
     }
