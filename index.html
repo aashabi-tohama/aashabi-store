@@ -1083,7 +1083,7 @@
               <select id="newReelProductSelect" class="w-full p-2.5 text-xs border border-[#D4E5EA] rounded-xl bg-white"></select>
             </div>
           </div>
-          <div id="halaVideoUploadProgress" class="space-y-2"></div>
+          <div id="aashabiVideoUploadProgress" class="space-y-2"></div>
           <button id="newReelSaveButton" type="button" onclick="saveNewReel()" class="px-6 py-2.5 btn-hala-primary text-xs sm:text-sm">➕ إضافة / رفع الفيديوهات</button>
         </div>
         <div id="adminReelsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
@@ -1552,9 +1552,9 @@
     const HALA_SUPABASE_URL = 'https://epyponxkcoeyerepgvhh.supabase.co';
     const HALA_SUPABASE_ANON_KEY = 'sb_publishable_-2bgWm5iHmA47Gc2AWB_1Q_UIjZrBbR';
     const HALA_SUPABASE_REF = 'epyponxkcoeyerepgvhh';
-    const HALA_VIDEO_BUCKET = 'hala-media';
+    const AASHABI_MEDIA_BUCKET = 'aashabi-media';
     const AASHABI_IMAGE_BUCKET = 'aashabi-media';
-    const HALA_VIDEO_MAX_BYTES = 50 * 1024 * 1024;
+    const AASHABI_VIDEO_MAX_BYTES = 50 * 1024 * 1024;
     const halaSupabase = null; // Legacy Hala storage is intentionally disabled; Aashabi images use their own bucket and authenticated client.
 
 
@@ -2810,51 +2810,47 @@
     }
 
     async function loadCloudReels() {
-      // AASHABI has no approved video assets yet; never import legacy store reels.
-      return;
-      if (!halaSupabase) return;
+      if (!aashabiSupabase) return;
       try {
-        const { data, error } = await halaSupabase
-          .from('hala_reels')
-          .select('reel, sort_order')
-          .order('sort_order', { ascending: false });
+        const { data, error } = await aashabiSupabase.from('aashabi_reels').select('id,title,badge,description,video_url,video_path,product_id,sort_order').eq('is_active', true).order('sort_order', { ascending: false });
         if (error) throw error;
-        const cloudReels = (data || []).map(row => row.reel).filter(Boolean);
-        if (cloudReels.length) {
-          const localById = new Map((state.reels || []).map(reel => [reel.id, reel]));
-          const cloudIds = new Set(cloudReels.map(reel => reel.id));
-          const mergedCloud = cloudReels.map(cloudReel => {
-            const localReel = localById.get(cloudReel.id);
-            // Keep an older locally stored video until it has been migrated to Storage.
-            if (localReel?.videoUrl && !cloudReel.videoUrl) {
-              return { ...cloudReel, videoUrl: localReel.videoUrl };
-            }
-            return cloudReel;
-          });
-          const localOnly = (state.reels || []).filter(reel => !cloudIds.has(reel.id));
-          state.reels = [...mergedCloud, ...localOnly];
-          saveState();
-        }
-      } catch (error) {
-        console.warn('Could not load cloud reels:', error);
-      }
+        state.reels = (data || []).map(row => ({ id: row.id, title: row.title, badge: row.badge, desc: row.description, videoUrl: row.video_url, videoPath: row.video_path || '', productId: row.product_id || '' }));
+        activeReelIndex = 0; renderActiveReel(); renderAdminReels();
+      } catch (error) { console.warn('Could not load Aashabi reels:', error); }
     }
 
     async function saveReelToCloud(reel) {
-      throw new Error('لم يتم إعداد مساحة فيديو مستقلة لأعشابي؛ لا يمكن استخدام جدول فيديوهات المتجر الأصلي.');
-      if (!halaSupabase) throw new Error('مكتبة التخزين غير متاحة');
       await ensureHalaStorageSession();
-      const { error } = await halaSupabase.from('hala_reels').upsert({
-        id: reel.id,
-        reel,
-        sort_order: Math.floor(Date.now() / 1000),
-        updated_at: new Date().toISOString()
-      }, { onConflict: 'id' });
-      if (error) throw error;
+      const data = await callAashabiAdmin('save_reel', { reel: JSON.stringify(reel) });
+      if (!data?.ok) throw new Error(data?.error || 'تعذر حفظ الفيديو في قاعدة بيانات أعشابي.');
+      return data;
     }
 
-    function makeHalaVideoProgressRow(fileName) {
-      const container = document.getElementById('halaVideoUploadProgress');
+    function makeAashabiVideoProgressRow(fileName) {
+      const container = document.getElementById('aashabiVideoUploadProgress');
+      const row = document.createElement('div'); row.className = 'rounded-lg border border-[#D4E5EA] bg-white p-2 text-xs space-y-1';
+      const name = document.createElement('div'); name.className = 'font-bold text-[#073B78] truncate'; name.textContent = fileName;
+      const bar = document.createElement('progress'); bar.max = 100; bar.value = 0; bar.className = 'w-full h-2';
+      const status = document.createElement('div'); status.className = 'text-[10px] text-[#607985]'; status.textContent = 'في انتظار الرفع...';
+      row.append(name, bar, status); container?.appendChild(row);
+      return { update(percent, message) { bar.value = Math.max(0, Math.min(100, percent)); status.textContent = message || (Math.round(percent) + '%'); } };
+    }
+
+    async function uploadAashabiVideo(file, progress) {
+      if (!file || file.size <= 0 || file.size > AASHABI_VIDEO_MAX_BYTES) throw new Error('حجم كل فيديو يجب ألا يتجاوز 50 ميجابايت.');
+      if (!['video/mp4', 'video/webm', 'video/quicktime'].includes(file.type)) throw new Error('الصيغ المدعومة هي MP4 وWEBM وMOV فقط.');
+      await ensureHalaStorageSession();
+      const signed = await callAashabiAdmin('create_reel_upload', { file_name: file.name, content_type: file.type, file_size: file.size });
+      if (!signed?.ok || !signed.path || !signed.token) throw new Error(signed?.error || 'تعذر إنشاء رابط رفع آمن للفيديو.');
+      const { error } = await aashabiSupabase.storage.from(AASHABI_MEDIA_BUCKET).uploadToSignedUrl(signed.path, signed.token, file, { contentType: file.type, upsert: false });
+      if (error) throw error;
+      const { data } = aashabiSupabase.storage.from(AASHABI_MEDIA_BUCKET).getPublicUrl(signed.path);
+      progress?.update(100, '✓ اكتمل رفع الفيديو إلى مساحة أعشابي السحابية');
+      return { url: data.publicUrl, path: signed.path };
+    }
+
+    function makeAashabiVideoProgressRow(fileName) {
+      const container = document.getElementById('aashabiVideoUploadProgress');
       const row = document.createElement('div');
       row.className = 'rounded-lg border border-[#D4E5EA] bg-white p-2 text-xs space-y-1';
       const name = document.createElement('div');
@@ -2877,8 +2873,8 @@
       };
     }
 
-    async function uploadHalaVideo(file, progress) {
-      if (file.size > HALA_VIDEO_MAX_BYTES) throw new Error('حجم الفيديو يتجاوز 50 ميجابايت');
+    async function uploadAashabiVideo(file, progress) {
+      if (file.size > AASHABI_VIDEO_MAX_BYTES) throw new Error('حجم الفيديو يتجاوز 50 ميجابايت');
       if (!['video/mp4', 'video/webm', 'video/quicktime'].includes(file.type)) throw new Error('الصيغ المدعومة هي MP4 وWEBM وMOV فقط');
       if (!window.tus?.Upload) throw new Error('تعذر تحميل مكتبة الرفع الآمن. أعد تحميل الصفحة.');
       const session = await ensureHalaStorageSession();
@@ -2900,7 +2896,7 @@
           removeFingerprintOnSuccess: true,
           chunkSize: 6 * 1024 * 1024,
           metadata: {
-            bucketName: HALA_VIDEO_BUCKET,
+            bucketName: AASHABI_MEDIA_BUCKET,
             objectName: path,
             contentType: file.type || 'video/mp4',
             cacheControl: '3600'
@@ -2918,7 +2914,7 @@
         }).catch(reject);
       });
 
-      const { data } = halaSupabase.storage.from(HALA_VIDEO_BUCKET).getPublicUrl(path);
+      const { data } = halaSupabase.storage.from(AASHABI_MEDIA_BUCKET).getPublicUrl(path);
       return data.publicUrl;
     }
 
@@ -2929,13 +2925,13 @@
       for (const reel of legacy) {
         try {
           const blob = await (await fetch(reel.videoUrl)).blob();
-          if (blob.size > HALA_VIDEO_MAX_BYTES) {
+          if (blob.size > AASHABI_VIDEO_MAX_BYTES) {
             showToast('الفيديو القديم "' + reel.title + '" أكبر من 50 ميجابايت ولم يتم نقله.', 'warning');
             continue;
           }
           const file = new File([blob], (reel.id || 'legacy-video') + '.mp4', { type: blob.type || 'video/mp4' });
-          const progress = makeHalaVideoProgressRow('نقل فيديو قديم: ' + reel.title);
-          const url = await uploadHalaVideo(file, progress);
+          const progress = makeAashabiVideoProgressRow('نقل فيديو قديم: ' + reel.title);
+          const url = await uploadAashabiVideo(file, progress);
           reel.videoUrl = url;
           await saveReelToCloud(reel);
           saveState();
@@ -4769,7 +4765,7 @@
       try { driveVideoUrl = normalizeGoogleDriveVideoUrl(driveInput?.value || ''); }
       catch (error) { showToast(error.message, 'warning'); return; }
       const button = document.getElementById('newReelSaveButton');
-      const progressContainer = document.getElementById('halaVideoUploadProgress');
+      const progressContainer = document.getElementById('aashabiVideoUploadProgress');
 
       if (!title) {
         showToast('يرجى إدخال عنوان الفيديو الترويجي', 'warning');
@@ -4780,7 +4776,7 @@
         showToast('اختر رفع الملفات أو رابط Google Drive وليس الاثنين معاً.', 'warning');
         return;
       }
-      if (files.some(file => file.size > HALA_VIDEO_MAX_BYTES)) {
+      if (files.some(file => file.size > AASHABI_VIDEO_MAX_BYTES)) {
         showToast('يوجد فيديو يتجاوز الحد الأقصى 50 ميجابايت. احذف الملف الكبير ثم أعد المحاولة.', 'warning');
         return;
       }
@@ -4816,10 +4812,10 @@
         } else {
           for (let index = 0; index < files.length; index++) {
             const file = files[index];
-            const progress = makeHalaVideoProgressRow(file.name);
+            const progress = makeAashabiVideoProgressRow(file.name);
             try {
               progress.update(0, 'جارٍ رفع الفيديو إلى التخزين السحابي...');
-              const videoUrl = await uploadHalaVideo(file, progress);
+              const videoUrl = await uploadAashabiVideo(file, progress);
               const fileTitle = files.length > 1
                 ? title + ' — ' + file.name.replace(/\.[^.]+$/, '')
                 : title;
@@ -5207,18 +5203,18 @@
         if (!await refreshHalaStorageAuthStatus()) throw new Error('سجّل الدخول إلى لوحة الإدارة أولاً.');
         let publicUrl = '';
         if (file.type.startsWith('video/')) {
-          publicUrl = await uploadHalaVideo(file, {
+          publicUrl = await uploadAashabiVideo(file, {
             update(percent, message) { status.textContent = message || Math.round(percent) + '%'; }
           });
         } else if (file.type.startsWith('image/')) {
           if (file.size > 10 * 1024 * 1024) throw new Error('حجم الصورة يجب ألا يتجاوز 10 ميجابايت.');
           const safeName = file.name.replace(/[^a-zA-Z0-9._()-]+/g, '_').slice(-100) || 'image';
           const path = 'ai-media/' + Date.now() + '-' + safeName;
-          const uploadResult = await halaSupabase.storage.from(HALA_VIDEO_BUCKET).upload(path, file, {
+          const uploadResult = await halaSupabase.storage.from(AASHABI_MEDIA_BUCKET).upload(path, file, {
             cacheControl: '3600', upsert: false, contentType: file.type
           });
           if (uploadResult.error) throw uploadResult.error;
-          publicUrl = halaSupabase.storage.from(HALA_VIDEO_BUCKET).getPublicUrl(path).data.publicUrl;
+          publicUrl = halaSupabase.storage.from(AASHABI_MEDIA_BUCKET).getPublicUrl(path).data.publicUrl;
         } else {
           throw new Error('اختر صورة أو فيديو بصيغة مدعومة.');
         }
