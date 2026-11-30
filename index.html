@@ -330,7 +330,7 @@
           <span>استفسارات المنتجات</span>
           <span>🌿</span>
         </a>
-        <button type="button" onclick="openAashabiConsultation()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-l from-[#12B8C7] to-[#073B78] text-white text-sm sm:text-base font-extrabold flex items-center justify-center gap-2 shadow-md"><span>استشارة واختيار المنتج</span><span>🩺</span></button>
+        <button id="aashabiConsultTrigger" type="button" onclick="openAashabiConsultation()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-l from-[#12B8C7] to-[#073B78] text-white text-sm sm:text-base font-extrabold flex items-center justify-center gap-2 shadow-md"><span>استشارة واختيار المنتج</span><span>🩺</span></button>
       </div>
 
       <!-- Full-Width Uncropped Chef Hala Portrait -->
@@ -558,10 +558,10 @@
        11. FOOTER (With Optional Visitor Counter & Hidden Admin Gear)
        ========================================================= -->
   
-<section id="medicalQuestionnaire" class="max-w-5xl mx-auto my-10 px-4 scroll-mt-6" dir="rtl">
+<section id="medicalQuestionnaire" class="max-w-2xl mx-auto my-8 px-3 sm:px-4 scroll-mt-6" dir="rtl">
  <div class="rounded-3xl overflow-hidden border border-[#12B8C7]/50 bg-white shadow-xl">
-  <div class="p-6 bg-gradient-to-l from-[#073B78] to-[#10B6C6] text-white"><h2 id="medicalFormTitle" class="text-2xl font-black">استبيان التوجيه الصحي الذكي</h2><p id="medicalFormSubtitle" class="mt-2 text-sm leading-7">أجب عن الأسئلة لمساعدتنا على فهم احتياجك وتوجيه الاستفسار إلى المراجعة الصيدلانية المناسبة.</p></div>
-  <form id="medicalQuestionnaireForm" class="p-5 sm:p-8 space-y-4">
+  <div class="p-5 sm:p-6 bg-gradient-to-l from-[#10B6C6] to-[#073B78] text-white text-right"><div class="text-[10px] font-bold tracking-wide opacity-90 mb-2">AASHABI • HEALTH GUIDANCE</div><h2 id="medicalFormTitle" class="text-2xl font-black">استبيان التوجيه الصحي الذكي</h2><p id="medicalFormSubtitle" class="mt-2 text-sm leading-7">أجب عن الأسئلة لمساعدتنا على فهم احتياجك وتوجيه الاستفسار إلى المراجعة الصيدلانية المناسبة.</p></div>
+  <form id="medicalQuestionnaireForm" class="p-5 sm:p-7 space-y-4 text-right">
    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
     <label class="text-sm font-bold"><span data-q-label="customer_name">الاسم (اختياري)</span><input name="customer_name" maxlength="120" class="mt-2 w-full rounded-xl border p-3 font-normal"></label>
     <label class="text-sm font-bold"><span data-q-label="contact_phone">رقم الهاتف (اختياري)</span><input name="contact_phone" maxlength="30" inputmode="tel" class="mt-2 w-full rounded-xl border p-3 font-normal"></label>
@@ -810,7 +810,7 @@
   <!-- =========================================================
        16. SECRET ADMIN GATE MODAL
        ========================================================= -->
-  <div id="adminGateModal" onclick="closeAdminGate()" class="fixed inset-0 bg-black/80 z-[70] hidden items-center justify-center p-4">
+  <div id="adminGateModal" onclick="closeAdminGate()" class="fixed inset-0 bg-black/80 z-[110] hidden items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="bg-[#F8FCFF] rounded-3xl max-w-sm w-full overflow-hidden border-2 border-[#12B8C7] shadow-2xl">
       <div class="hala-header px-4 py-3.5 flex items-center justify-between">
         <span class="font-black text-sm text-[#BDECEB]">🔐 دخول لوحة تحكم الإدارة</span>
@@ -896,6 +896,7 @@
           <label class="text-xs font-bold">اسم الشركة بالعربية في التذييل<input id="identityManufacturerArabic" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
           <label class="text-xs font-bold">اسم الشركة بالإنجليزية في التذييل<input id="identityManufacturerEnglish" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
           <label class="text-xs font-bold">بلد التصنيع / النص الظاهر أسفل الصفحة<input id="identityManufacturerCountry" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
+          <div class="sm:col-span-2 rounded-xl border border-[#12B8C7] p-3 space-y-3"><h4 class="font-black text-[#073B78]">عنوان الاستشارة الصحية</h4><label class="block text-xs font-bold">اسم الاستشارة / العنوان<input id="identityQuestionnaireTitle" class="mt-1 w-full p-2.5 border rounded-xl" /></label><label class="block text-xs font-bold">الوصف أسفل العنوان<textarea id="identityQuestionnaireSubtitle" rows="2" class="mt-1 w-full p-2.5 border rounded-xl"></textarea></label><label class="block text-xs font-bold">اسم حقل العميل<input id="identityQuestionnaireCustomerName" class="mt-1 w-full p-2.5 border rounded-xl" /></label></div>
           <div class="sm:col-span-2 rounded-xl border border-[#12B8C7] p-3 space-y-3"><h4 class="font-black text-[#073B78]">أسماء عناصر القائمة العلوية</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><label>الاستبيان الصحي<input id="identityNavQuestionnaire" class="mt-1 w-full p-2.5 border rounded-xl" /></label><label>الاستفسار عن المنتج<input id="identityNavProductInquiry" class="mt-1 w-full p-2.5 border rounded-xl" /></label><label>أقسام المنتجات<input id="identityNavCategories" class="mt-1 w-full p-2.5 border rounded-xl" /></label><label>المنتجات<input id="identityNavProducts" class="mt-1 w-full p-2.5 border rounded-xl" /></label><label>هوية المتجر<input id="identityNavIdentity" class="mt-1 w-full p-2.5 border rounded-xl" /></label><label>آراء العملاء<input id="identityNavReviews" class="mt-1 w-full p-2.5 border rounded-xl" /></label><label>تواصل معنا<input id="identityNavContact" class="mt-1 w-full p-2.5 border rounded-xl" /></label></div></div>
         </div>
         <h4 class="font-black text-[#073B78] pt-2">ألوان الهوية</h4>
@@ -1324,13 +1325,13 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <div class="p-3 rounded-xl bg-[#EEF7FA] space-y-2">
               <label class="block font-extrabold text-[#073B78]">🖼️ البانر الأول أعلى الصفحة (صورة أو فيديو):</label>
-              <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm" onchange="uploadBrandMedia(event, 'topBanner')" class="w-full" />
+              <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm" onchange="previewBrandMedia(event, 'topBanner')" class="w-full" /><button type="button" onclick="savePendingBrandMedia('topBanner')" class="w-full rounded-lg bg-[#073B78] text-white py-2 font-bold">حفظ البانر الأول</button>
               <div class="rounded-lg overflow-hidden bg-white border border-[#D4E5EA]"><img id="topBannerAdminPreview" alt="معاينة البانر الأول" class="block w-full max-h-36 object-contain" /><video id="topBannerAdminVideoPreview" class="hidden block w-full max-h-36" controls muted playsinline preload="metadata"></video></div>
               <p class="text-[11px] text-[#607985]">صورة حتى 10 ميجابايت أو فيديو MP4 / WebM حتى 40 ميجابايت.</p>
             </div>
             <div class="p-3 rounded-xl bg-[#EEF7FA] space-y-2">
               <label class="block font-extrabold text-[#073B78]">🖼️ البانر الثاني بعد المميزات (صورة أو فيديو):</label>
-              <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm" onchange="uploadBrandMedia(event, 'identityBanner')" class="w-full" />
+              <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm" onchange="previewBrandMedia(event, 'identityBanner')" class="w-full" /><button type="button" onclick="savePendingBrandMedia('identityBanner')" class="w-full rounded-lg bg-[#073B78] text-white py-2 font-bold">حفظ البانر الثاني</button>
               <div class="rounded-lg overflow-hidden bg-white border border-[#D4E5EA]"><img id="identityBannerAdminPreview" alt="معاينة البانر الثاني" class="block w-full max-h-36 object-contain" /><video id="identityBannerAdminVideoPreview" class="hidden block w-full max-h-36" controls muted playsinline preload="metadata"></video></div>
               <p class="text-[11px] text-[#607985]">صورة حتى 10 ميجابايت أو فيديو MP4 / WebM حتى 40 ميجابايت.</p>
             </div>
@@ -4062,6 +4063,7 @@
       if (!overlay) return;
       overlay.classList.remove('hidden');
       overlay.classList.add('flex');
+      document.body.classList.add('aashabi-admin-open');
       try {
         refreshAllAdminViews();
       } catch (err) {
@@ -4075,6 +4077,7 @@
       if (!overlay) return;
       overlay.classList.add('hidden');
       overlay.classList.remove('flex');
+      document.body.classList.remove('aashabi-admin-open');
     }
 
     const AASHABI_IDENTITY_DEFAULTS = {
@@ -4148,7 +4151,7 @@
     }
     function loadStorefrontIdentityEditor() {
       const cfg=aashabiIdentitySettings, c=cfg.colors, q=cfg.questionnaire;
-      const fields={identitySiteName:cfg.siteName,identityDescription:cfg.description,identityHeroTitle:cfg.heroTitle,identityHeroSubtitle:cfg.heroSubtitle,identityLoadingText:cfg.loadingText,identityLoadingSubtext:cfg.loadingSubtext,identityManufacturerArabic:cfg.manufacturerArabic,identityManufacturerEnglish:cfg.manufacturerEnglish,identityManufacturerCountry:cfg.manufacturerCountry,identityNavQuestionnaire:cfg.navigation.questionnaire,identityNavProductInquiry:cfg.navigation.productInquiry,identityNavCategories:cfg.navigation.categories,identityNavProducts:cfg.navigation.products,identityNavIdentity:cfg.navigation.identity,identityNavReviews:cfg.navigation.reviews,identityNavContact:cfg.navigation.contact,identityColorPrimary:c.primary,identityColorSecondary:c.secondary,identityColorButton:c.button,identityColorAccent:c.accent,identityColorBackground:c.background,identityColorSurface:c.surface,identityColorText:c.text,identityColorMuted:c.muted,identityColorWarning:c.warning,identityColorDanger:c.danger,identityContentJson:JSON.stringify({...q,textOverrides:cfg.textOverrides||{}},null,2)};
+      const fields={identitySiteName:cfg.siteName,identityDescription:cfg.description,identityHeroTitle:cfg.heroTitle,identityHeroSubtitle:cfg.heroSubtitle,identityLoadingText:cfg.loadingText,identityLoadingSubtext:cfg.loadingSubtext,identityManufacturerArabic:cfg.manufacturerArabic,identityManufacturerEnglish:cfg.manufacturerEnglish,identityManufacturerCountry:cfg.manufacturerCountry,identityQuestionnaireTitle:q.formTitle,identityQuestionnaireSubtitle:q.formSubtitle,identityQuestionnaireCustomerName:q.labels?.customer_name,identityNavQuestionnaire:cfg.navigation.questionnaire,identityNavProductInquiry:cfg.navigation.productInquiry,identityNavCategories:cfg.navigation.categories,identityNavProducts:cfg.navigation.products,identityNavIdentity:cfg.navigation.identity,identityNavReviews:cfg.navigation.reviews,identityNavContact:cfg.navigation.contact,identityColorPrimary:c.primary,identityColorSecondary:c.secondary,identityColorButton:c.button,identityColorAccent:c.accent,identityColorBackground:c.background,identityColorSurface:c.surface,identityColorText:c.text,identityColorMuted:c.muted,identityColorWarning:c.warning,identityColorDanger:c.danger,identityContentJson:JSON.stringify({...q,textOverrides:cfg.textOverrides||{}},null,2)};
       Object.entries(fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value ?? '';});
       const status=document.getElementById('storefrontSettingsStatus');if(status)status.textContent='الإعدادات الحالية محمّلة. بعد الحفظ تُطبّق على جميع الزوار.';
     }
@@ -4162,6 +4165,9 @@
        const jsonField=document.getElementById('identityContentJson');
        const q=JSON.parse(jsonField.value);
        if(!q||typeof q!=='object'||Array.isArray(q)) throw new Error('قاموس المحتوى يجب أن يكون كائن JSON صالحاً.');
+       q.formTitle=document.getElementById('identityQuestionnaireTitle').value.trim()||AASHABI_IDENTITY_DEFAULTS.questionnaire.formTitle;
+       q.formSubtitle=document.getElementById('identityQuestionnaireSubtitle').value.trim();
+       q.labels=q.labels||{};q.labels.customer_name=document.getElementById('identityQuestionnaireCustomerName').value.trim()||'الاسم (اختياري)';
        const settings={siteName:document.getElementById('identitySiteName').value.trim(),description:document.getElementById('identityDescription').value.trim(),heroTitle:document.getElementById('identityHeroTitle').value,heroSubtitle:document.getElementById('identityHeroSubtitle').value,loadingText:document.getElementById('identityLoadingText').value,loadingSubtext:document.getElementById('identityLoadingSubtext').value,manufacturerArabic:document.getElementById('identityManufacturerArabic').value,manufacturerEnglish:document.getElementById('identityManufacturerEnglish').value,manufacturerCountry:document.getElementById('identityManufacturerCountry').value,navigation:{questionnaire:document.getElementById('identityNavQuestionnaire').value,productInquiry:document.getElementById('identityNavProductInquiry').value,categories:document.getElementById('identityNavCategories').value,products:document.getElementById('identityNavProducts').value,identity:document.getElementById('identityNavIdentity').value,reviews:document.getElementById('identityNavReviews').value,contact:document.getElementById('identityNavContact').value},colors:{primary:document.getElementById('identityColorPrimary').value,secondary:document.getElementById('identityColorSecondary').value,button:document.getElementById('identityColorButton').value,accent:document.getElementById('identityColorAccent').value,background:document.getElementById('identityColorBackground').value,surface:document.getElementById('identityColorSurface').value,text:document.getElementById('identityColorText').value,muted:document.getElementById('identityColorMuted').value,warning:document.getElementById('identityColorWarning').value,danger:document.getElementById('identityColorDanger').value},questionnaire:q,textOverrides:q.textOverrides||{}};
        delete settings.questionnaire.textOverrides;
        const result=await callAashabiAdmin('save_identity',{settings:JSON.stringify(settings)});
@@ -4189,7 +4195,7 @@
         }
       });
       if(tabName==='identity') loadStorefrontIdentityEditor();
-      if(tabName==='consultations') loadAdminMedicalConsultations().catch(e=>{const el=document.getElementById('medicalAdminStatus');if(el)el.textContent='تعذر التحميل: '+e.message;});
+      if(tabName==='consultations') {const status=document.getElementById('medicalAdminStatus');if(status)status.textContent='جارٍ فتح سجل الاستبيانات...';loadAdminMedicalConsultations().catch(e=>{if(status)status.textContent='تعذر فتح سجل الاستبيانات: '+(e.message||'خطأ غير معروف');});}
     }
 
     function refreshAllAdminViews() {
@@ -5460,9 +5466,35 @@
       }
     }
 
-    async function uploadBrandMedia(event, assetKey) {
-      const file = event.target.files?.[0]; if (!file) return;
-      const input = event.target, isVideo = file.type.startsWith('video/');
+    const pendingBrandMedia={topBanner:null,identityBanner:null};
+    const pendingBrandMediaUrls={topBanner:null,identityBanner:null};
+    function previewBrandMedia(event,assetKey){
+      const file=event.target.files?.[0];if(!file)return;
+      const isVideo=file.type.startsWith('video/');
+      const allowedImages=['image/jpeg','image/png','image/webp','image/gif','image/avif'];
+      const allowedVideos=['video/mp4','video/webm'];
+      if(!(allowedImages.includes(file.type)||allowedVideos.includes(file.type))){showToast('اختر صورة مدعومة أو فيديو MP4 / WebM.','warning');event.target.value='';return;}
+      if(file.size>(isVideo?40:10)*1024*1024){showToast(isVideo?'حجم الفيديو يتجاوز 40 ميجابايت.':'حجم الصورة يتجاوز 10 ميجابايت.','warning');event.target.value='';return;}
+      pendingBrandMedia[assetKey]=file;
+      if(pendingBrandMediaUrls[assetKey])URL.revokeObjectURL(pendingBrandMediaUrls[assetKey]);
+      const url=URL.createObjectURL(file);pendingBrandMediaUrls[assetKey]=url;
+      const img=document.getElementById(assetKey==='topBanner'?'topBannerAdminPreview':'identityBannerAdminPreview');
+      const video=document.getElementById(assetKey==='topBanner'?'topBannerAdminVideoPreview':'identityBannerAdminVideoPreview');
+      if(isVideo){if(img)img.classList.add('hidden');if(video){video.src=url;video.classList.remove('hidden');video.load();}}
+      else{if(video){video.pause();video.removeAttribute('src');video.load();video.classList.add('hidden');}if(img){img.src=url;img.classList.remove('hidden');}}
+      showToast('تمت معاينة الملف. اضغط «حفظ البانر» لاعتماده.');
+    }
+    async function savePendingBrandMedia(assetKey){
+      const file=pendingBrandMedia[assetKey];if(!file){showToast('اختر صورة أو فيديو أولاً لمعاينته.','warning');return;}
+      const expected="previewBrandMedia(event, '"+assetKey+"')";
+      const input=Array.from(document.querySelectorAll('input[type=file]')).find(el=>el.getAttribute('onchange')===expected);
+      await uploadBrandMediaFile(file,assetKey,input);
+      pendingBrandMedia[assetKey]=null;
+      if(pendingBrandMediaUrls[assetKey]){URL.revokeObjectURL(pendingBrandMediaUrls[assetKey]);pendingBrandMediaUrls[assetKey]=null;}
+    }
+    async function uploadBrandMediaFile(file, assetKey, input=null) {
+      if (!file) return;
+      const isVideo = file.type.startsWith('video/');
       const allowedImages = ['image/jpeg','image/png','image/webp','image/gif','image/avif'];
       const allowedVideos = ['video/mp4','video/webm'];
       if (!(allowedImages.includes(file.type) || allowedVideos.includes(file.type))) { showToast('اختر صورة مدعومة أو فيديو MP4 / WebM.', 'warning'); input.value=''; return; }
@@ -5476,7 +5508,7 @@
         saveState(); scheduleHalaPublicStateSave(); applyBranding();
         showToast('تم تحديث البانر وحفظه بنجاح ✓');
       } catch(error) { console.error('Banner media upload failed:',error); showToast('تعذر رفع البانر: '+(error.message||'خطأ غير معروف'),'error'); }
-      finally { input.disabled=false; input.value=''; }
+      finally { if(input){input.disabled=false;input.value='';} }
     }
 
     function resetLoadingSplashImage() {
@@ -5814,6 +5846,26 @@
 .aashabi-consult-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .aashabi-consult-note{font-size:11px;line-height:1.8;color:#607985;background:#F2FAFC;border:1px solid #D4E5EA;padding:10px;border-radius:12px}
 #aashabiConsultResult{display:none;padding:12px;border-radius:12px;margin-top:12px;font-size:12px;line-height:1.8}
+/* Focused health-form layout and prevent overlays from covering admin controls */
+#medicalQuestionnaire{max-width:640px!important}
+#medicalQuestionnaire>div{border-radius:24px}
+#medicalQuestionnaire>div>div:first-child{background:linear-gradient(110deg,#10B6C6,#073B78)!important;text-align:right}
+#medicalQuestionnaireForm{display:flex;flex-direction:column;gap:14px}
+#medicalQuestionnaireForm>.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#medicalQuestionnaireForm>label{display:block;text-align:right;color:#073B78;font-size:13px;font-weight:800}
+#medicalQuestionnaireForm [data-q-label]{display:block;margin-bottom:7px}
+#medicalQuestionnaireForm input:not([type=checkbox]),#medicalQuestionnaireForm select,#medicalQuestionnaireForm textarea{display:block;width:100%;min-height:46px;border:1px solid #d6e4e8;border-radius:13px;background:#fff;color:#17364A;padding:11px 13px;font:500 14px Cairo,Tahoma,sans-serif;text-align:right}
+#medicalQuestionnaireForm select{background-color:#f3f4f6}
+#medicalQuestionnaireForm textarea{min-height:76px;resize:vertical}
+#medicalQuestionnaireForm label.flex{display:flex;align-items:flex-start;gap:10px;text-align:right}
+#medicalQuestionnaireForm label.flex input[type=checkbox],#medicalQuestionnaireForm fieldset input[type=checkbox]{width:18px;height:18px;min-height:18px;flex:0 0 18px;margin-top:2px;accent-color:#10B6C6}
+#medicalQuestionnaireForm fieldset{border-radius:16px;background:#fffaf0;padding:14px;border-color:#f3c65d}
+#medicalQuestionnaireForm fieldset label{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.7}
+#medicalQuestionnaireForm #medicalQuestionnaireSubmit{border-radius:12px;min-height:48px}
+#aashabiConsultTrigger{position:static!important;inset:auto!important;transform:none!important;z-index:auto!important}
+body.aashabi-admin-open #aashabiConsultOverlay,body.aashabi-admin-open #aashabiConsultTrigger{display:none!important}
+body.aashabi-admin-open{overflow:hidden}
+
 @media(max-width:560px){.aashabi-consult-grid{grid-template-columns:1fr}#aashabiConsultPanel{padding:15px}}
 </style>
 <div id="aashabiConsultOverlay" role="dialog" aria-modal="true" aria-labelledby="aashabiConsultTitle">
@@ -5898,8 +5950,8 @@
     return String(s.settings?.whatsappNumber||'').replace(/\D/g,'');
   }
   window.openAashabiConsultation=function(){
-    const el=document.getElementById('aashabiConsultOverlay');
-    if(el) el.style.display='flex';
+    const section=document.getElementById('medicalQuestionnaire');
+    if(section){section.scrollIntoView({behavior:'smooth',block:'start'});const heading=document.getElementById('medicalFormTitle');if(heading){heading.setAttribute('tabindex','-1');setTimeout(()=>heading.focus({preventScroll:true}),450);}}
   };
   window.closeAashabiConsultation=function(){
     const el=document.getElementById('aashabiConsultOverlay');
