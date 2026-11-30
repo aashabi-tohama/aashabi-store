@@ -142,7 +142,7 @@
     #halaLoadingScreen{position:fixed!important;inset:0!important;z-index:2147483000!important;display:grid!important;place-items:center!important;background:radial-gradient(ellipse at center,#fffdf9 0%,#fff4ed 58%,#f4dfe3 100%)!important;opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s ease,visibility .35s ease}
     #halaLoadingScreen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
     #halaLoadingScreen{background:#FFFFFF!important}
-    #halaLoadingScreen .loading-card{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;text-align:center}
+    #halaLoadingScreen .loading-card{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
     #halaLoadingScreen .loading-splash{display:block;width:100%;height:auto;max-height:76dvh;object-fit:contain;object-position:center;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
     #halaLoadingScreen .loading-subtitle{font-family:'Cairo',sans-serif;color:#073B78;font-size:14px;font-weight:700}
     #halaLoadingScreen .loading-progress{width:min(76vw,390px);margin-top:4px}
@@ -169,7 +169,6 @@
 <body class="pb-20 md:pb-0">
   <div id="halaLoadingScreen" role="status" aria-live="polite" aria-label="جارٍ تحميل متجر أعشابي">
     <div class="loading-card">
-      <img id="loadingSplashImg" class="loading-splash" src="image_001.png" alt="صورة شاشة بداية أعشابي" fetchpriority="high" onerror="this.style.display='none'" onload="this.style.display='block'" />
       <div id="loadingSubtitleText" class="loading-subtitle">صحة من الطبيعة</div>
       <div class="loading-progress" role="progressbar" aria-label="نسبة تحميل المتجر" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div class="loading-progress-track"><div id="halaLoadingProgressFill" class="loading-progress-fill"></div></div>
@@ -1334,27 +1333,6 @@
             <div class="p-3 rounded-xl bg-[#EEF7FA] space-y-2">
               <label class="block font-extrabold text-[#073B78]">🏷️ تغيير شعار المتجر:</label>
               <input type="file" accept="image/*" onchange="uploadBrandAsset(event, 'logo')" class="w-full" />
-            </div>
-            <div class="p-3 rounded-xl bg-[#fffaf0] border-2 border-[#12B8C7] space-y-2 md:col-span-2">
-              <label class="block font-extrabold text-[#8b6425]">✨ صورة شاشة البداية (الصورة التي تظهر أول ما يفتح العميل المتجر)</label>
-              <p class="text-[11px] text-[#607985]">ارفعي صورة التابلت والموبايل التي تريدينها. ستظهر هنا للمعاينة، ويمكنك تغييرها متى شئت.</p>
-              <img id="loadingSplashAdminPreview" alt="معاينة صورة شاشة البداية" class="w-full max-h-48 object-contain rounded-xl bg-white border border-[#D4E5EA]" />
-              <input type="file" accept="image/*" onchange="uploadBrandAsset(event, 'loadingSplash')" class="w-full text-xs" />
-              <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="resetLoadingSplashImage()" class="px-4 py-2 rounded-xl border border-[#12B8C7] text-[#073B78] text-xs font-bold">استعادة الصورة الافتراضية</button>
-                <span class="text-[10px] text-[#607985] self-center">تُحفظ الصورة في Supabase وتظهر لكل الزوار</span>
-              </div>
-            </div>
-            <div class="p-3 rounded-xl bg-[#fff8e9] border-2 border-[#12B8C7] space-y-2 md:col-span-2">
-              <label class="block font-extrabold text-[#8b6425]">✨ صورة شاشة البداية (التابلت والهاتف)</label>
-              <p class="text-[11px] text-[#607985]">اختر الصورة التي تريد ظهورها أول ما يفتح المتجر. ستُرفع إلى Supabase وتُحفظ تلقائياً، ويمكنك تغييرها في أي وقت.</p>
-              <div class="flex flex-col sm:flex-row items-center gap-3">
-                <img id="loadingSplashAdminPreview" src="image_001.png" alt="شعار أعشابي" class="w-full sm:w-56 aspect-video object-contain rounded-xl border border-[#D4E5EA] bg-white" />
-                <div class="flex-1 w-full space-y-2">
-                  <input type="file" accept="image/*" onchange="uploadBrandAsset(event, 'loadingSplash')" class="w-full text-xs" />
-                  <button type="button" onclick="resetLoadingSplashImage()" class="px-4 py-2 rounded-xl border border-[#12B8C7] text-[#073B78] text-xs font-bold">استعادة صورة البداية الافتراضية</button>
-                </div>
-              </div>
             </div>
             <div class="p-3 rounded-xl bg-[#EEF7FA] grid grid-cols-3 gap-2">
               <div>
