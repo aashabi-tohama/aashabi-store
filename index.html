@@ -861,6 +861,7 @@
         <button type="button" onclick="switchAdminTab('settings')" data-tab="settings" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">⚙️ الهوية، الدفع، والأمان</button>
         <button type="button" onclick="switchAdminTab('support')" data-tab="support" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">🆘 الدعم الفني</button>
         <button type="button" onclick="switchAdminTab('consultations')" data-tab="consultations" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">🩺 الاستشارات الطبية</button>
+        <button type="button" onclick="switchAdminTab('identity')" data-tab="identity" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">🎨 إعدادات الهوية</button>
         <button type="button" onclick="switchAdminTab('guide')" data-tab="guide" class="admin-tab-btn px-3 py-2.5 rounded-xl text-xs font-extrabold text-center bg-white text-[#073B78] border border-[#D4E5EA]">📘 دليل المستخدم</button>
       </div>
     </div>
@@ -877,6 +878,36 @@
         <div class="rounded-xl bg-[#F2FAFA] p-4"><b>الاستشارات الطبية</b><p>افتح تبويب الاستشارات وسجّل الدخول بحساب Supabase المصرح له بدور store_admin. الحالات العاجلة لا تُعرض لها منتجات.</p></div>
         <div class="rounded-xl bg-[#F2FAFA] p-4"><b>الخصوصية والأمان</b><p>تعامل مع البيانات الصحية بسرية ولا تنسخها إلى قنوات غير معتمدة. لا تطلب كلمات مرور العملاء أو رموز التحقق.</p></div>
        </div></div></div>
+      <div id="adminTab-identity" class="admin-tab-panel hidden space-y-5">
+       <div class="hala-card p-5 space-y-4">
+        <div><h3 class="text-xl font-black text-[#073B78]">🎨 إعدادات الهوية والمحتوى</h3><p class="text-xs text-[#607985] mt-1">تُحفظ الإعدادات في Supabase الخاص بأعشابي وتُحمّل تلقائياً لجميع الزوار عند فتح الموقع.</p></div>
+        <div id="storefrontSettingsStatus" class="text-sm text-[#607985]" role="status">جارٍ تحميل الإعدادات...</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+         <label class="text-xs font-bold">اسم الموقع<input id="identitySiteName" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
+         <label class="text-xs font-bold">وصف الموقع<input id="identityDescription" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
+         <label class="text-xs font-bold">عنوان البداية<input id="identityHeroTitle" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
+         <label class="text-xs font-bold">النص التعريفي في البداية<input id="identityHeroSubtitle" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
+         <label class="text-xs font-bold">نص شاشة التحميل<input id="identityLoadingText" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
+         <label class="text-xs font-bold">النص الثانوي للتحميل<input id="identityLoadingSubtext" class="mt-1 w-full p-2.5 border rounded-xl" /></label>
+        </div>
+        <h4 class="font-black text-[#073B78] pt-2">ألوان الهوية</h4>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+         <label>اللون الأساسي<input type="color" id="identityColorPrimary" class="mt-1 w-full h-11 rounded-lg"></label>
+         <label>اللون الثانوي<input type="color" id="identityColorSecondary" class="mt-1 w-full h-11 rounded-lg"></label>
+         <label>لون الأزرار<input type="color" id="identityColorButton" class="mt-1 w-full h-11 rounded-lg"></label>
+         <label>لون التمييز<input type="color" id="identityColorAccent" class="mt-1 w-full h-11 rounded-lg"></label>
+         <label>الخلفية<input type="color" id="identityColorBackground" class="mt-1 w-full h-11 rounded-lg"></label>
+         <label>سطح البطاقات<input type="color" id="identityColorSurface" class="mt-1 w-full h-11 rounded-lg"></label>
+         <label>النصوص<input type="color" id="identityColorText" class="mt-1 w-full h-11 rounded-lg"></label>
+         <label>النص الثانوي<input type="color" id="identityColorMuted" class="mt-1 w-full h-11 rounded-lg"></label>
+         <label>التنبيه<input type="color" id="identityColorWarning" class="mt-1 w-full h-11 rounded-lg"></label>
+         <label>الخطر<input type="color" id="identityColorDanger" class="mt-1 w-full h-11 rounded-lg"></label>
+        </div>
+        <label class="block text-xs font-bold">قاموس نصوص الموقع وخيارات الاستبيان (JSON)<textarea id="identityContentJson" rows="22" dir="ltr" spellcheck="false" class="mt-1 w-full p-3 border rounded-xl font-mono text-[11px] leading-5"></textarea></label>
+        <p class="text-[11px] text-[#607985] leading-6">يحتوي القاموس على عناوين الاستبيان وتسميات الحقول والتنبيه القانوني والقوائم والخيارات. عدّل النصوص أو ترتيب الخيارات مع الحفاظ على بنية JSON.</p>
+        <div class="flex flex-wrap gap-2"><button type="button" onclick="saveStorefrontIdentitySettings()" class="px-5 py-3 btn-hala-primary text-sm">💾 حفظ وتطبيق الإعدادات</button><button type="button" onclick="loadStorefrontIdentityEditor()" class="px-5 py-3 btn-hala-gold text-sm">إعادة تحميل المحفوظ</button></div>
+       </div>
+      </div>
       <div id="adminTab-consultations" class="admin-tab-panel hidden space-y-5"><div class="hala-card p-5 space-y-4">
        <div><h3 class="text-xl font-black text-[#073B78]">🩺 الاستشارات والاستبيانات الصحية</h3><p class="text-xs text-[#607985] mt-1">عرض الاستبيانات متاح لحساب store_admin فقط.</p></div>
        <form id="medicalAdminLoginForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3"><input id="medicalAdminEmail" type="email" required autocomplete="username" placeholder="البريد الإلكتروني الإداري" class="rounded-xl border p-3 text-sm"><input id="medicalAdminPassword" type="password" required autocomplete="current-password" placeholder="كلمة مرور Supabase" class="rounded-xl border p-3 text-sm"><button type="submit" class="rounded-xl btn-hala-primary p-3 text-sm">دخول آمن</button></form>
