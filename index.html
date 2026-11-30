@@ -5574,24 +5574,27 @@
       state.settings.jaibAccount = document.getElementById('settingJaibAccount').value.trim();
       const newPass = document.getElementById('newAdminPasswordInput').value.trim();
       if (newPass) {
-        const session = await refreshHalaStorageAuthStatus();
-        if (!session) {
-          showToast('لا يمكن توحيد كلمة المرور حالياً. سجّل الدخول أولاً بكلمة المرور الحالية نفسها في لوحة التحكم وSupabase.', 'error');
+        if (newPass.length < 8) {
+          showToast('رمز الإدارة الجديد يجب ألا يقل عن 8 أحرف.', 'error');
           return;
         }
-        const { error } = await halaSupabase.auth.updateUser({ password: newPass });
-        if (error) {
-          showToast('تعذر تحديث كلمة مرور الحساب: ' + error.message, 'error');
+        try {
+          await callAashabiAdmin('change_code', { new_code: newPass });
+          sessionStorage.setItem('aashabi_admin_code', newPass);
+          delete state.settings.adminPassword;
+          document.getElementById('newAdminPasswordInput').value = '';
+          showToast('تم تحديث رمز الإدارة في قاعدة بيانات Supabase بنجاح. استخدم الرمز الجديد في الدخول القادم.', true);
+        } catch (error) {
+          showToast('تعذر تحديث رمز الإدارة: ' + (error.message || 'خطأ غير معروف'), 'error');
           return;
         }
-        state.settings.adminPassword = btoa(newPass);
-        document.getElementById('newAdminPasswordInput').value = '';
       }
+      delete state.settings.adminPassword;
       saveState();
       syncPaymentSettingsUI();
-      showToast('تم حفظ إعدادات السداد وكلمة مرور الدخول الموحدة بنجاح 🔒');
+      if (!newPass) showToast('تم حفظ إعدادات السداد بنجاح.');
     }
-  
+
     // Unified image crop editor: intercept image selections before their existing upload handlers.
     const halaImageEditorState = { input:null, files:[], results:[], index:0, image:null, ratio:0, zoom:1, minZoom:1, offsetX:0, offsetY:0, pointers:new Map(), start:null, pinch:null, cancelled:false };
     function heCanvasBox(){ const c=document.getElementById('heCanvas'); return {canvas:c,w:c.width,h:c.height}; }
