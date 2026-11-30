@@ -4780,10 +4780,12 @@
         showToast('يوجد فيديو يتجاوز الحد الأقصى 50 ميجابايت. احذف الملف الكبير ثم أعد المحاولة.', 'warning');
         return;
       }
-      if ((files.length || driveVideoUrl) && !await refreshHalaStorageAuthStatus()) {
-        showToast('تعذر حفظ الفيديو. تأكد من أن كلمة مرور لوحة التحكم هي نفسها كلمة مرور حساب الإدارة في Supabase.', 'error');
+      if (!files.length && !driveVideoUrl) {
+        showToast('اختر ملفات الفيديو أو أدخل رابط Google Drive أولاً.', 'warning');
         return;
       }
+      try { await ensureHalaStorageSession(); }
+      catch (error) { showToast('تعذر التحقق من صلاحية لوحة الإدارة: ' + error.message, 'error'); return; }
 
       if (progressContainer) progressContainer.innerHTML = '';
       if (button) {
@@ -4803,11 +4805,9 @@
             videoUrl: driveVideoUrl,
             productId
           };
+          await saveReelToCloud(reel);
           state.reels.unshift(reel);
           saveState();
-          try { await saveReelToCloud(reel); } catch (error) {
-            console.warn('Reel saved locally only:', error);
-          }
           successCount = 1;
         } else {
           for (let index = 0; index < files.length; index++) {
@@ -4815,21 +4815,22 @@
             const progress = makeAashabiVideoProgressRow(file.name);
             try {
               progress.update(0, 'جارٍ رفع الفيديو إلى التخزين السحابي...');
-              const videoUrl = await uploadAashabiVideo(file, progress);
+              const uploaded = await uploadAashabiVideo(file, progress);
               const fileTitle = files.length > 1
                 ? title + ' — ' + file.name.replace(/\.[^.]+$/, '')
                 : title;
               const reel = {
                 id: 'reel-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
                 title: fileTitle,
-                badge: badge || 'عرض أعشابي ✨',
+                badge: badge || 'منتج أعشابي ✨',
                 desc,
-                videoUrl,
+                videoUrl: uploaded.url,
+                videoPath: uploaded.path,
                 productId
               };
+              await saveReelToCloud(reel);
               state.reels.unshift(reel);
               saveState();
-              await saveReelToCloud(reel);
               progress.update(100, '✓ اكتمل الرفع والحفظ في المتجر');
               successCount++;
             } catch (error) {
@@ -4868,7 +4869,9 @@
 
     function renderAdminReels() {
       const prodSel = document.getElementById('newReelProductSelect');
-      prodSel.innerHTML = state.products.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+      const selectedProduct = prodSel.value;
+      prodSel.innerHTML = '<option value="">اختر المنتج المرتبط بالفيديو</option>' + state.products.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+      if (state.products.some(p => String(p.id) === String(selectedProduct))) prodSel.value = selectedProduct;
 
       const list = document.getElementById('adminReelsList');
       list.innerHTML = state.reels.map((r, idx) => `
@@ -4885,22 +4888,18 @@
     async function deleteReel(idx) {
       const reel = state.reels[idx];
       if (!reel) return;
-      if (!halaSupabase) {
-        showToast('اتصال التخزين السحابي غير متاح. لم يتم حذف الفيديو.', 'error');
-        return;
-      }
       try {
         await ensureHalaStorageSession();
-        const { error } = await halaSupabase.from('hala_reels').delete().eq('id', reel.id);
-        if (error) throw error;
+        const result = await callAashabiAdmin('delete_reel', { id: reel.id, video_path: reel.videoPath || '' });
+        if (!result?.ok) throw new Error(result?.error || 'تعذر حذف الفيديو من أعشابي.');
         state.reels.splice(idx, 1);
         activeReelIndex = 0;
         saveState();
         renderActiveReel();
         renderAdminReels();
-        showToast('تم حذف الفيديو بنجاح ✓');
+        showToast('تم حذف الفيديو من أعشابي بنجاح ✓');
       } catch (error) {
-        console.error('Reel delete failed:', error);
+        console.error('Aashabi reel delete failed:', error);
         showToast('تعذر حذف الفيديو: ' + error.message, 'error');
       }
     }
