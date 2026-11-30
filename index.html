@@ -1510,7 +1510,7 @@
   <script>
     // Supabase Storage: large video uploads are sent directly in resumable chunks.
     const HALA_SUPABASE_URL = 'https://epyponxkcoeyerepgvhh.supabase.co';
-    const HALA_SUPABASE_ANON_KEY = 'sb_publishable_yx2MstMbhRkHFDc64fNM6Q_PfBNqDEc';
+    const HALA_SUPABASE_ANON_KEY = 'sb_publishable_-2bgWm5iHmA47Gc2AWB_1Q_UIjZrBbR';
     const HALA_SUPABASE_REF = 'epyponxkcoeyerepgvhh';
     const HALA_VIDEO_BUCKET = 'hala-media';
     const HALA_VIDEO_MAX_BYTES = 50 * 1024 * 1024;
@@ -2602,6 +2602,66 @@
       return payload;
     }
 
+    // AASHABI catalog adapter: public catalog data is read only from the AASHABI project.
+    // Product imagery remains on the existing approved storefront assets unless Supabase
+    // provides a complete HTTPS URL; relative paths are not assumed to exist on GitHub Pages.
+    async function loadAashabiStoreCatalog() {
+      if (!aashabiSupabase) throw new Error('اتصال قاعدة بيانات أعشابي غير متاح.');
+      const [categoryResult, productResult] = await Promise.all([
+        aashabiSupabase.from('categories')
+          .select('legacy_id,name,image_url,sort_order')
+          .eq('is_active', true).order('sort_order'),
+        aashabiSupabase.from('products')
+          .select('legacy_id,name,name_en,description,short_description,price,currency,stock_quantity,image_url,is_featured,sort_order,ingredients,directions,warnings,storage_instructions,sku,categories(name)')
+          .eq('is_active', true).order('sort_order')
+      ]);
+      if (categoryResult.error) throw categoryResult.error;
+      if (productResult.error) throw productResult.error;
+
+      const existingCategories = new Map((state.categories || []).map(item => [String(item.id), item]));
+      const categoriesByName = new Map((categoryResult.data || []).map(item => [item.name, item]));
+      const categoryRows = categoryResult.data || [];
+      if (categoryRows.length) {
+        state.categories = categoryRows.map(item => {
+          const id = item.legacy_id || item.id;
+          const old = existingCategories.get(String(id)) || {};
+          const imageUrl = typeof item.image_url === 'string' && /^https?:\\/\\//i.test(item.image_url) ? item.image_url : old.img;
+          return { ...old, id, name: item.name, icon: old.icon || '🌿', img: imageUrl || old.img || '' };
+        });
+      }
+
+      const existingProducts = new Map((state.products || []).map(item => [String(item.id), item]));
+      const productRows = productResult.data || [];
+      if (productRows.length) {
+        state.products = productRows.map(item => {
+          const id = item.legacy_id || item.id;
+          const old = existingProducts.get(String(id)) || {};
+          const imageUrl = typeof item.image_url === 'string' && /^https?:\\/\\//i.test(item.image_url) ? item.image_url : old.image;
+          return {
+            ...old,
+            id,
+            name: item.name,
+            englishName: item.name_en || old.englishName || '',
+            category: item.categories?.name || old.category || '',
+            desc: item.short_description || item.description || old.desc || '',
+            description: item.description || old.description || '',
+            price: item.price == null ? null : Number(item.price),
+            currency: item.currency || 'EGP',
+            stockQuantity: Number(item.stock_quantity || 0),
+            sku: item.sku || '',
+            image: imageUrl || old.image || '',
+            featured: Boolean(item.is_featured),
+            ingredients: Array.isArray(item.ingredients) ? item.ingredients : [],
+            directions: item.directions || '',
+            warnings: item.warnings || '',
+            storageInstructions: item.storage_instructions || ''
+          };
+        });
+      }
+      console.info('AASHABI catalog loaded:', state.products.length, 'products,', state.categories.length, 'categories.');
+      return { products: state.products.length, categories: state.categories.length };
+    }
+
     async function loadCloudStoreState() {
       if (!halaSupabase) return false;
       try {
@@ -2949,6 +3009,7 @@
         applyBranding();
         setHalaLoadingProgress(12,'جارٍ تحميل بيانات المتجر...');
         await loadCloudStoreState();
+        await loadAashabiStoreCatalog();
         setHalaLoadingProgress(48,'جارٍ تجهيز المنتجات والأقسام...');
         await loadCloudReels();
         setHalaLoadingProgress(66,'جارٍ تجهيز العروض والصور...');
