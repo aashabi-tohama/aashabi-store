@@ -1548,12 +1548,12 @@
     const HALA_SUPABASE_REF = 'epyponxkcoeyerepgvhh';
     const HALA_VIDEO_BUCKET = 'hala-media';
     const AASHABI_IMAGE_BUCKET = 'aashabi-media';
-    const AASHABI_ADMIN_FUNCTION_URL = AASHABI_SUPABASE_URL + '/functions/v1/aashabi-admin';
     const HALA_VIDEO_MAX_BYTES = 50 * 1024 * 1024;
     const halaSupabase = null; // Legacy Hala storage is intentionally disabled; Aashabi images use their own bucket and authenticated client.
 
 
     const AASHABI_SUPABASE_URL = 'https://epyponxkcoeyerepgvhh.supabase.co';
+    const AASHABI_ADMIN_FUNCTION_URL = AASHABI_SUPABASE_URL + '/functions/v1/aashabi-admin';
     const AASHABI_SUPABASE_PUBLISHABLE_KEY = HALA_SUPABASE_ANON_KEY;
     const aashabiSupabase = (window.supabase && AASHABI_SUPABASE_PUBLISHABLE_KEY) ? window.supabase.createClient(AASHABI_SUPABASE_URL, AASHABI_SUPABASE_PUBLISHABLE_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}) : null;
     let aashabiMedicalProducts = [];
